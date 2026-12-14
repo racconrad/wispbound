@@ -24,20 +24,6 @@ Playable in English and Spanish.
 - Sky islands, a sky temple, fairy grottoes and reworked caves
 - New nights and weather, and new attacks for vanilla bosses
 
-## A look inside
-
-![Content](.github/readme/02_content.png)
-
-![Explore](.github/readme/03_explore.png)
-
-![Investigate](.github/readme/04_investigate.png)
-
-![Uncover its secrets](.github/readme/05_secrets.png)
-
-![New challenges](.github/readme/06_challenges.png)
-
-![A living world](.github/readme/07_living_world.png)
-
 ## Guardians
 
 ![Guardians](.github/readme/guardians.png)
@@ -181,8 +167,6 @@ refine.
 
 **Do I need a new world?**
 For the sky islands and the cave changes, yes.
-
-![Enjoy, play, explore](.github/readme/08_enjoy.png)
 
 ## License
 
