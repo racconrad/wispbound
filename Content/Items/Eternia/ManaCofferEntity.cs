@@ -8,7 +8,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using Wispbound.Common.Resonance;
+using Wispbound.Common.Net;
 
 namespace Wispbound.Content.Items.Eternia;
 
@@ -70,7 +70,7 @@ public class ManaCofferEntity : ModTileEntity
 				if (Stored > 0) CombatText.NewText(player.getRect(), Color.LightGreen, Language.GetTextValue("Mods.Wispbound.Items.ManaCoffer.Fades"));
 				return;
 			}
-			Send(ResonancePacket.ManaTake, player, 0);
+			Send(PacketType.ManaTake, player, 0);
 			return;
 		}
 		int given = Math.Min(held, (Coffer?.Capacity ?? 0) - Stored);
@@ -78,30 +78,29 @@ public class ManaCofferEntity : ModTileEntity
 		player.HeldItem.stack -= given;
 		if (player.HeldItem.stack <= 0) player.HeldItem.TurnToAir();
 		if (player.selectedItem == 58) Main.mouseItem = player.HeldItem.Clone();
-		Send(ResonancePacket.ManaGive, player, given);
+		Send(PacketType.ManaGive, player, given);
 	}
 
-	private void Send(ResonancePacket kind, Player player, int amount) {
+	private void Send(PacketType kind, Player player, int amount) {
 		if (Main.netMode != NetmodeID.MultiplayerClient) {
 			Apply(kind, player, amount);
 			return;
 		}
-		ModPacket packet = ModContent.GetInstance<Wispbound>().GetPacket();
-		packet.Write((byte)kind);
+		ModPacket packet = Packets.Begin(kind);
 		packet.Write(ID);
 		packet.Write(amount);
 		packet.Send();
 	}
 
-	internal static void Read(ResonancePacket kind, BinaryReader reader, int whoAmI) {
+	internal static void Read(PacketType kind, BinaryReader reader, int whoAmI) {
 		int id = reader.ReadInt32(), amount = reader.ReadInt32();
 		if (TileEntity.ByID.TryGetValue(id, out TileEntity found) && found is ManaCofferEntity coffer)
 			coffer.Apply(kind, Main.player[whoAmI], amount);
 	}
 
-	private void Apply(ResonancePacket kind, Player player, int amount) {
+	private void Apply(PacketType kind, Player player, int amount) {
 		if (player.dead || Coffer is not { } coffer) return;
-		if (kind == ResonancePacket.ManaGive) {
+		if (kind == PacketType.ManaGive) {
 			amount = Math.Clamp(amount, 0, coffer.Capacity);
 			int fits = player.Distance(Mouth) > Arm ? 0 : Math.Min(amount, coffer.Capacity - Stored);
 			if (fits > 0) {

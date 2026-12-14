@@ -6,9 +6,9 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Wispbound.Common.Resonance;
 using Wispbound.Common.Systems.Events;
 using Wispbound.Content.Items.Moon;
+using Wispbound.Common.Net;
 
 namespace Wispbound.Common.Moon;
 
@@ -45,8 +45,7 @@ public class WorldTravelPlayer : ModPlayer
 			return;
 		}
 		next = Main.GameUpdateCount + Cooldown;
-		ModPacket packet = Mod.GetPacket();
-		packet.Write((byte)ResonancePacket.WorldTravel);
+		ModPacket packet = Packets.Begin(PacketType.WorldTravel);
 		packet.WriteVector2(target);
 		packet.Send();
 	}

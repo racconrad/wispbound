@@ -2,8 +2,8 @@ using System.IO;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Wispbound.Common.Resonance;
 using Wispbound.Common.VanillaEvents.Eternia;
+using Wispbound.Common.Net;
 
 namespace Wispbound.Common.VanillaEvents;
 
@@ -17,8 +17,7 @@ internal static class EventRequests
 			Apply(request);
 			return;
 		}
-		ModPacket packet = ModContent.GetInstance<Wispbound>().GetPacket();
-		packet.Write((byte)ResonancePacket.EventRequest);
+		ModPacket packet = Packets.Begin(PacketType.EventRequest);
 		packet.Write((byte)request);
 		packet.Send();
 	}

@@ -3,8 +3,8 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using Wispbound.Common.Resonance;
 using Wispbound.Content.NPCs.Town;
+using Wispbound.Common.Net;
 
 namespace Wispbound.Common.Moon;
 
@@ -46,8 +46,7 @@ public class MoonPurchases : ModPlayer
 	}
 
 	private void Send() {
-		ModPacket packet = Mod.GetPacket();
-		packet.Write((byte)ResonancePacket.MoonPurchases);
+		ModPacket packet = Packets.Begin(PacketType.MoonPurchases);
 		packet.Write(Lantern);
 		packet.Send();
 	}

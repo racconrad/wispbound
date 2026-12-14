@@ -1,35 +1,29 @@
-using System.IO;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Wispbound.Common.Resonance;
+using Wispbound.Common.Net;
 
 namespace Wispbound.Common.Systems.Sky;
 
 internal static class IriySummonNet
 {
-    public static bool Request(Player player, int tileX = -1, int tileY = -1) {
+    public static bool Request(Player player) {
         if (!IriyAltar.CanSummon(player)) return false;
         if (Main.netMode == NetmodeID.MultiplayerClient) {
-            ModPacket packet = ModContent.GetInstance<Wispbound>().GetPacket();
-            packet.Write((byte)ResonancePacket.IriySummon);
-            packet.Write((short)tileX);
-            packet.Write((short)tileY);
+            ModPacket packet = Packets.Begin(PacketType.IriySummon);
             packet.Send();
             return true;
         }
-        return Summon(player, tileX, tileY);
+        return Summon(player);
     }
 
-    public static void Read(BinaryReader reader, int sender) {
-        if (reader.BaseStream.Length - reader.BaseStream.Position < 4) return;
-        int x = reader.ReadInt16(), y = reader.ReadInt16();
+    public static void Read(int sender) {
         if (Main.netMode != NetmodeID.Server || (uint)sender >= Main.maxPlayers) return;
-        Summon(Main.player[sender], x, y);
+        Summon(Main.player[sender]);
     }
 
-    private static bool Summon(Player player, int x, int y) {
+    private static bool Summon(Player player) {
         if (!IriyAltar.CanSummon(player)) return false;
         return IriyAltar.TrySummon(player, player.Center + new Vector2(0f, -120f));
     }

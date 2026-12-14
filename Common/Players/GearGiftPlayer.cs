@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using Wispbound.Common.Resonance;
+using Wispbound.Common.Net;
 
 namespace Wispbound.Common.Players;
 
@@ -25,8 +25,7 @@ public class GearGiftPlayer : ModPlayer
 
 	// The other clients and the server must know too, or the slot reads as locked on their copy of this player.
 	public override void SyncPlayer(int toWho, int fromWho, bool newPlayer) {
-		ModPacket packet = Mod.GetPacket();
-		packet.Write((byte)ResonancePacket.GearGift);
+		ModPacket packet = Packets.Begin(PacketType.GearGift);
 		packet.Write((byte)Player.whoAmI);
 		packet.Write(received);
 		packet.Send(toWho, fromWho);

@@ -3,13 +3,14 @@ using System.IO;
 using Terraria;
 using Terraria.ModLoader;
 using Wispbound.Common.Resonance;
+using Wispbound.Common.Net;
 
 namespace Wispbound
 {
 	public class Wispbound : Mod
 	{
 		public override void HandlePacket(BinaryReader reader, int whoAmI) =>
-			ResonanceNet.HandlePacket(reader, whoAmI);
+			Packets.Handle(reader, whoAmI);
 
 		public override object Call(params object[] args) {
 			if (args == null || args.Length < 3 || args[0] is not string cmd || !cmd.Equals("RegisterMark", StringComparison.OrdinalIgnoreCase))

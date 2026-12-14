@@ -4,8 +4,8 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using Wispbound.Common.Resonance;
 using Wispbound.Content.Items.Temple;
+using Wispbound.Common.Net;
 
 namespace Wispbound.Common.Systems.Temple;
 
@@ -27,8 +27,7 @@ public class TempleSeal : ModSystem
 	public static void Insert(Player player, bool wantsMoon) {
 		// The packet goes before the inventory sync, so the server still sees the key.
 		if (Main.netMode == NetmodeID.MultiplayerClient) {
-			ModPacket packet = ModContent.GetInstance<Wispbound>().GetPacket();
-			packet.Write((byte)ResonancePacket.SanctumOpen);
+			ModPacket packet = Packets.Begin(PacketType.SanctumOpen);
 			packet.Write(wantsMoon);
 			packet.Send();
 		}
