@@ -13,7 +13,7 @@ namespace Wispbound.Common.Systems.Temple;
 
 /// <summary>
 /// The temple swallows light: lamps reach less and darkness closes around the player. It loosens for the Golem, whose
-/// attacks have to be seen.
+/// attacks have to be seen, and once the seal is open.
 /// </summary>
 public class TempleGloom : ModSystem
 {
@@ -29,6 +29,8 @@ public class TempleGloom : ModSystem
 		if (player.ZoneLihzhardTemple) {
 			bool sanctum = StructureRooms.At(player.Center) == RoomKind.Sanctum;
 			(target, shade) = TempleUnlock.Dark ? (0.55f, 0f) : NPC.AnyNPCs(NPCID.Golem) ? (0.95f, 0.25f)
+				// A woken temple lights itself.
+				: TempleSeal.Open ? (0.94f, 0.35f)
 				: sanctum ? (0.84f, 0.75f) : (0.78f, 1f);
 		}
 		light = MathHelper.Lerp(light, target, 0.04f);

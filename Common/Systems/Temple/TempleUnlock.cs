@@ -24,6 +24,8 @@ public class TempleUnlock : ModSystem
 	public static bool Running => tick >= 0;
 	/// <summary>From the first tremor until the light strikes the altar.</summary>
 	public static bool Dark => tick is >= 40 and < Fade;
+	/// <summary>From 0 at the first tremor to 1 when the light strikes.</summary>
+	public static float Charge => MathHelper.Clamp((tick - 40f) / (Impact - 40f), 0f, 1f);
 	public static bool Eclipsed => tick is >= Meet and < Over;
 	public static Vector2 Meeting => TempleCelestials.AltarCenter - new Vector2(0f, 19 * 16f);
 

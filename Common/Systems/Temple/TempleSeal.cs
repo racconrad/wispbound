@@ -36,6 +36,19 @@ public class TempleSeal : ModSystem
 		TempleUnlock.Inserted(wantsMoon);
 	}
 
+	/// <summary>Testing: turns both pillars on or off without keys. Single player only.</summary>
+	internal static void Force(bool open) {
+		if (!open) {
+			(sun, moon) = (false, false);
+			return;
+		}
+		foreach (bool wantsMoon in new[] { false, true })
+			if (!Inserted(wantsMoon)) {
+				Set(wantsMoon);
+				TempleUnlock.Inserted(wantsMoon);
+			}
+	}
+
 	private static void Set(bool wantsMoon) {
 		bool before = Open;
 		if (wantsMoon)

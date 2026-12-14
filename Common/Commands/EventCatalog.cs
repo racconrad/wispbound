@@ -7,6 +7,7 @@ using Wispbound.Common.Moon;
 using Wispbound.Common.Systems;
 using Wispbound.Common.Systems.Events;
 using Wispbound.Common.Systems.Sky;
+using Wispbound.Common.Systems.Temple;
 using Wispbound.Common.Systems.Underworld;
 
 namespace Wispbound.Common.Commands;
@@ -41,6 +42,7 @@ internal static class EventCatalog
 		["poludnitsa"] = World(EventId.PoludnitsaHour, true),
 		["barrier"] = new(() => InfernalSeal.Holds, on => InfernalSealOverride.Forced = on),
 
+		["pillars"] = new(() => TempleSeal.Open, TempleSeal.Force),
 		["hardmode"] = new(() => Main.hardMode, on => Main.hardMode = on),
 		["kingslime"] = new(() => NPC.downedSlimeKing, on => NPC.downedSlimeKing = on),
 		["eye"] = new(() => NPC.downedBoss1, on => NPC.downedBoss1 = on),
