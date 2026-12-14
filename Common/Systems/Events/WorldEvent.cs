@@ -3,7 +3,7 @@ using Terraria;
 
 namespace Wispbound.Common.Systems.Events;
 
-public enum EventId : byte { None, KupalaNight, MillFlood, SkyStorm, WildHunt, PoludnitsaHour }
+public enum EventId : byte { None, KupalaNight, SkyStorm, PoludnitsaHour }
 
 /// <summary>One world event. Every hook runs on the server (or single player) only.</summary>
 internal abstract class WorldEvent
@@ -12,8 +12,6 @@ internal abstract class WorldEvent
 
 	/// <summary>Called once per second while no event runs.</summary>
 	public virtual bool RollTrigger() => false;
-
-	public virtual bool CanSummon(Player player) => false;
 
 	public virtual void Begin() => emptyTicks = 0;
 

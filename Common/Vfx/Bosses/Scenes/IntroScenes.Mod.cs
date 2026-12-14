@@ -115,23 +115,6 @@ internal static partial class IntroScenes
 		}
 	}
 
-	// Arrows close in from both flanks and three claw marks tear across the screen.
-	public static void HuntMaster(IntroStage s) {
-		for (int i = 0; i < 14; i++) {
-			int side = i % 2 == 0 ? -1 : 1;
-			float p = s.P(i * 3, 40 + i * 3);
-			Vector2 spot = s.Boss + new Vector2(side * (90f + i * 7f), (i / 2 - 3) * 42f);
-			s.Item(ItemID.WoodenArrow, Vector2.Lerp(spot + new Vector2(side * 800f, 0f), spot, p), side < 0 ? -MathHelper.PiOver2 : MathHelper.PiOver2);
-		}
-		for (int i = 0; i < 3; i++) {
-			float tear = s.P(60 + i * 5, 68 + i * 5);
-			if (tear <= 0f) continue;
-			Vector2 from = s.Boss + new Vector2(-300f + i * 100f, -280f), to = from + new Vector2(360f, 520f);
-			s.Line(from, Vector2.Lerp(from, to, tear), 20f, new Color(150, 220, 255), 0.7f * (1f - s.P(95, 115)));
-			s.Line(from, Vector2.Lerp(from, to, tear), 6f, Color.White, 1f - s.P(95, 115));
-		}
-	}
-
 	// High noon: the sun stands straight above, the air wavers, and the sickle swings.
 	public static void Poludnitsa(IntroStage s) {
 		Color glare = new(255, 235, 150);

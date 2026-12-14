@@ -102,16 +102,6 @@ internal struct BossAfterimage
 				VfxTextures.ProjGlow(batch, ProjectileID.CultistBossLightningOrb, pos, color, t * 3f, radius * 0.024f * pulse, op * 0.62f);
 				break;
 
-			case ReedBailiff:
-				VfxTextures.Bloom(batch, pos, color, radius * 1.35f * pulse, op * 0.42f);
-				VfxArt.Ring(batch, pos, color, t * 0.7f, radius * 1.05f * pulse, op * 0.42f);
-				break;
-
-			case HuntMaster:
-				VfxTextures.FlameAura(batch, 0, pos, color, MathF.Sin(t * 3f) * 0.15f, radius * 0.024f * pulse, op * 0.48f);
-				float dir = npc.velocity.LengthSquared() > 2f ? npc.velocity.ToRotation() : (npc.spriteDirection == 1 ? 0f : MathHelper.Pi);
-				VfxTextures.Lance(batch, pos, color, dir, new Vector2(radius * 2.4f, radius * 0.55f), op * 0.44f);
-				break;
 		}
 	}
 }

@@ -9,18 +9,9 @@ namespace Wispbound.Common.Vfx.Bosses;
 internal static partial class BossProjectileVfx
 {
 	private static void Events(Projectile p) {
-		Color frost = new(145, 225, 240);
 		Color noon = new(255, 218, 105);
 		Color storm = new(255, 240, 145);
-		Color water = new(110, 205, 205);
 		switch (p.ModProjectile) {
-			case HuntArrow:
-				new RibbonParticle(p.Center, -p.velocity * 0.15f, frost, 2f, 10, curl: 0f).Emit(); break;
-			case HuntHound:
-				new SmokeParticle(p.Bottom, p.localAI[0] < 38 ? -Vector2.UnitY : -p.velocity * 0.12f,
-					frost, 0.4f, 0.9f, 10, additive: true).Emit(); break;
-			case EchoRider when p.ai[0] > 0:
-				new RibbonParticle(p.Bottom, -p.velocity * 0.18f, frost * 0.6f, 4f, 14, curl: -0.06f).Emit(); break;
 			case NoonSickle:
 				Vector2 rim = p.rotation.ToRotationVector2() * 16f;
 				new ShardParticle(p.Center + rim, -p.velocity * 0.08f, noon, 0.7f, 8, gravity: 0f).Emit(); break;
@@ -41,13 +32,6 @@ internal static partial class BossProjectileVfx
 				float stripX = ((Main.GameUpdateCount / 6 % 9) - 4f) * 110f;
 				new SparkParticle(p.Center + new Vector2(stripX, -6f), new Vector2(2f, 0f),
 					storm * (p.ai[0] <= 0 ? 0.8f : 0.25f), 0.45f, 6).Emit(); break;
-			case BailiffMillstone:
-				new SmokeParticle(p.Bottom, new Vector2(-p.ai[0], -0.5f), new Color(130, 160, 130),
-					0.35f, p.localAI[0] >= 42 ? 0.9f : 0.5f, 8).Emit(); break;
-			case SeizureNet:
-				Vector2 weight = p.rotation.ToRotationVector2() * 15f;
-				new ShardParticle(p.Center + weight, -p.velocity * 0.1f, new Color(170, 190, 120),
-					0.49f, 6, gravity: 0f).Emit(); break;
 		}
 	}
 }

@@ -44,8 +44,6 @@ internal static class VfxPalette
 			Sirin or SirinAcolyte or SirinCantor or SorrowTearProj or SorrowDirgeProj or SorrowBellProj => BossColors.Sirin,
 			Poludnitsa or NoonSickle or MirageFlare => BossColors.Alkonost,
 			RaijuBeast or ThunderBall or SparkAftershock => Storm,
-			ReedBailiff or BailiffMillstone => Mire,
-			HuntMaster or HuntHound => Spirit,
 			HollowShade or VoidOrb or SpiritRift => Hollow,
 			VeilWanderer => Veil,
 			SerpentCoil => Storm,

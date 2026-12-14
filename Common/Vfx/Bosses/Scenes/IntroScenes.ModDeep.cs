@@ -24,22 +24,6 @@ internal static partial class IntroScenes
 		}
 	}
 
-	// The marsh floods up, reeds grow through it, and the account book opens.
-	public static void ReedBailiff(IntroStage s) {
-		float level = MathHelper.Lerp(Main.screenHeight + 10f, s.Boss.Y + 80f, s.P(0, 55));
-		s.Box(0f, level, Main.screenWidth, Main.screenHeight - level, new Color(40, 80, 60), 0.5f);
-		for (int i = 0; i < 40; i++) {
-			float x = (i + IntroStage.Seed(i)) * Main.screenWidth / 40f, tall = (110f + IntroStage.Seed(i + 5) * 190f) * s.P(i % 7 * 4, 55 + i % 7 * 4);
-			Vector2 foot = new(x, Main.screenHeight), tip = new(x + MathF.Sin(s.T * 0.06f + i) * 16f, Main.screenHeight - tall - (Main.screenHeight - level));
-			s.Line(foot, tip, 5f, new Color(115, 145, 70));
-			s.Line(tip, tip + new Vector2(0f, 26f), 12f, new Color(100, 70, 40));
-		}
-		for (int i = 0; i < 6; i++) {
-			float p = s.P(48 + i * 6, 62 + i * 6);
-			s.Item(ItemID.Book, s.Boss + IntroStage.Around(i * MathHelper.Pi / 3f + s.T * 0.02f, 150f), MathF.Sin(s.T * 0.1f + i) * 0.3f, p);
-		}
-	}
-
 	// His sword falls and stands upright, and his empty gauntlets rise to guard it.
 	public static void HollowSovereign(IntroStage s) {
 		Color cyan = new(90, 220, 255);

@@ -37,13 +37,10 @@ internal static class EventCatalog
 		["starnight"] = Night(() => StarNight.Active, StarNight.Set),
 		["veil"] = Night(() => SpiritVeilSystem.VeilActive, SpiritVeilSystem.SetActive),
 		["kupala"] = World(EventId.KupalaNight, false),
-		["millflood"] = World(EventId.MillFlood, null),
 		["skystorm"] = World(EventId.SkyStorm, null),
-		["wildhunt"] = World(EventId.WildHunt, false),
 		["poludnitsa"] = World(EventId.PoludnitsaHour, true),
 		["barrier"] = new(() => InfernalSeal.Holds, on => InfernalSealOverride.Forced = on),
 
-		["lagmeter"] = new(() => LagMeter.Enabled, on => LagMeter.Enabled = on),
 		["hardmode"] = new(() => Main.hardMode, on => Main.hardMode = on),
 		["kingslime"] = new(() => NPC.downedSlimeKing, on => NPC.downedSlimeKing = on),
 		["eye"] = new(() => NPC.downedBoss1, on => NPC.downedBoss1 = on),

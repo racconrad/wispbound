@@ -53,8 +53,6 @@ Mods: {
 			EchoSingularity.DisplayName: Echo Singularity
 		}
 		Commands: {
-			MarkNoTarget: No valid hostile NPC found nearby.
-			MarkApplied: Applied {0} mark to {1}.
 		}
 		Resonance: {
 			ConcordTag: Concord

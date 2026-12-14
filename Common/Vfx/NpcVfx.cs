@@ -122,11 +122,10 @@ public sealed class NpcVfx : GlobalNPC
 	private Color Tint(NPC npc) => palette ??= VfxPalette.For(npc.ModNPC);
 	private VfxStyle Style(NPC npc) => resolvedStyle ??= ResolveStyle(npc.ModNPC);
 	private static VfxStyle ResolveStyle(ModNPC modNpc) {
-		if (modNpc is ElderWisp or Sirin or SirinAcolyte or SirinCantor or HuntMaster) return VfxStyle.Haunt;
+		if (modNpc is ElderWisp or Sirin or SirinAcolyte or SirinCantor) return VfxStyle.Haunt;
 		if (modNpc is HollowSovereign or HollowShade) return VfxStyle.Void;
 		if (modNpc is Alkonost or AlkonostAcolyte or RaijuBeast) return VfxStyle.Static;
 		if (modNpc is Poludnitsa) return VfxStyle.Shard;
-		if (modNpc is ReedBailiff) return VfxStyle.Spore;
 
 		string ns = modNpc?.GetType().Namespace ?? string.Empty;
 		if (ns.Contains(".Abyss") || ns.Contains(".Corruption") || ns.Contains(".Crimson")) return VfxStyle.Void;

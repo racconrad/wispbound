@@ -63,8 +63,6 @@ public sealed class BossAtmosphereSystem : ModSystem
 		Alkonost => ("MonolithSolar", p2 ? 0.32f : 0.22f, new Color(255, 228, 165), p2 ? 0.42f : 0.28f),
 		Sirin => ("MonolithStardust", p2 ? 0.42f : 0.28f, new Color(102, 112, 205), p2 ? 0.48f : 0.32f),
 		RaijuBeast => ("MonolithVortex", p2 ? 0.42f : 0.28f, new Color(88, 128, 162), p2 ? 0.45f : 0.3f),
-		ReedBailiff => ("WaterDistortion", p2 ? 0.65f : 0.45f, new Color(110, 162, 112), p2 ? 0.42f : 0.28f),
-		HuntMaster => ("Blizzard", p2 ? 0.36f : 0.24f, new Color(92, 152, 188), p2 ? 0.5f : 0.34f),
 		_ => (null, 0f, Color.White, 0f),
 	};
 

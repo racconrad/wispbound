@@ -7,9 +7,6 @@ Mods: {
 			EventState: "{0}: {1}"
 			On: on
 			Off: off
-			MarkDescription: Applies a Resonance mark to the hostile NPC closest to the cursor.
-			MarkUsage: Usage: /mark <Haunt|Spore|Shard|Static|Void>
-			VfxTestDescription: Plays a sky effect, pattern or creature at the cursor (single player only). /vfxtest list shows the options.
 		}
 	}
 }

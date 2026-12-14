@@ -7,9 +7,6 @@ Mods: {
 			EventState: "{0}: {1}"
 			On: activado
 			Off: desactivado
-			MarkDescription: Aplica una marca de resonancia al enemigo más cercano al cursor.
-			MarkUsage: Uso: /mark <Haunt|Spore|Shard|Static|Void>
-			VfxTestDescription: Prueba un efecto, patrón o criatura del cielo junto al cursor (solo un jugador). /vfxtest list muestra las opciones.
 		}
 	}
 }

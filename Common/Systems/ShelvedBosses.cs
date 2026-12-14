@@ -17,8 +17,6 @@ internal static class ShelvedBosses
 		["KoscheiDeathless"] = "NeedleEgg",
 		["BabaYaga"] = "YagaMortar",
 		["ZmeyGorynych"] = "GorynychHorn",
-		["ReedBailiff"] = "SluiceKey",
-		["HuntMaster"] = "CrackedHuntHorn",
 		["Poludnitsa"] = "",
 		["RaijuBeast"] = "",
 	};

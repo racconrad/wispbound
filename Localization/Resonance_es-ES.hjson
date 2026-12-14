@@ -53,8 +53,6 @@ Mods: {
 			EchoSingularity.DisplayName: Singularidad de eco
 		}
 		Commands: {
-			MarkNoTarget: No se encontró ningún enemigo válido.
-			MarkApplied: Marca {0} aplicada a {1}.
 		}
 		Resonance: {
 			ConcordTag: Concordia

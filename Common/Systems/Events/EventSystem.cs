@@ -13,14 +13,11 @@ public class EventSystem : ModSystem
 	public static float Progress;
 
 	// Indexed by EventId.
-	private static readonly WorldEvent[] Events = [null, new KupalaNight(), new MillFlood(), new SkyStorm(), new WildHunt(), new PoludnitsaHour()];
+	private static readonly WorldEvent[] Events = [null, new KupalaNight(), new SkyStorm(), new PoludnitsaHour()];
 
 	/// <summary>True while anything that must not overlap an event is going on. Safe on clients.</summary>
 	public static bool Busy => Current != EventId.None || SpiritVeilSystem.VeilActive || EventWorld.AnyBoss()
 		|| Main.invasionType != InvasionID.None || Main.pumpkinMoon || Main.snowMoon;
-
-	public static bool CanSummon(EventId id, Player player) =>
-		id > EventId.None && (int)id < Events.Length && !Busy && Events[(int)id].CanSummon(player);
 
 	public static bool Start(EventId id, Vector2 anchor) {
 		if (Main.netMode == NetmodeID.MultiplayerClient || Busy)

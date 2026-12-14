@@ -12,7 +12,7 @@ public class ApprovedSpawns : GlobalNPC
 	private static readonly HashSet<string> Final = new() {
 		"Knocker", "VeilWanderer", "PrismBat", "Shardback", "Alkonost", "Sirin", "ElderWisp", "HollowSovereign",
 		"CloudFae", "FireflyFae", "FoamFae", "FrostFae", "Kodama", "MirageFae", "PrismFae", "QuartzFae", "SporeFae",
-		"BloodFae", "EmberFae", "MisfortuneFae", "ShroudFae",
+		"BloodFae", "EmberFae", "MisfortuneFae", "ShroudFae", "PetrifiedMaiden", "MarbleSerpentHead",
 	};
 
 	// Whole folders whose art is final.

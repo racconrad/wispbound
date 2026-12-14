@@ -37,8 +37,8 @@ internal static class VfxProfile
 
 		// Main boss and biome hostile projectiles get the mark profile matching their theme.
 		return p.ModProjectile switch {
-			// Elder Wisp & Wild Hunt (spectral spirit)
-			SpiritBolt or HuntArrow or HuntHound or EchoRider or GaleGust or FairyTetherBeam => VfxStyle.Haunt,
+			// Elder Wisp (spectral spirit)
+			SpiritBolt or GaleGust or FairyTetherBeam => VfxStyle.Haunt,
 			// Sirin (weeping twilight haunt)
 			SorrowTearProj or SorrowDirgeProj or SorrowBellProj or SirinArrowProj or SirinWispProj or AcolyteLamentBladeProj => VfxStyle.Haunt,
 			// Hollow Sovereign & Abyss (collapsing void)
@@ -48,8 +48,8 @@ internal static class VfxProfile
 				or ThunderBall or SparkAftershock or StaticBoltHostile or StormChargeNode => VfxStyle.Static,
 			// Poludnitsa, Glass Rain & Geode (angular facets)
 			NoonSickle or ShardBurstHostile or PrismBounceBeam => VfxStyle.Shard,
-			// Reed Bailiff & Mire (billowing spores)
-			BailiffMillstone or SporeCloud or SporeRingShroom => VfxStyle.Spore,
+			// Mire (billowing spores)
+			SporeCloud or SporeRingShroom => VfxStyle.Spore,
 			_ => VfxStyle.Neutral,
 		};
 	}

@@ -20,10 +20,8 @@ internal static class BossVfx
 			case HollowSovereign: BossVfxForestAbyss.SovereignIntro(npc, color); break;
 			case Alkonost: BossVfxSky.AlkonostIntro(npc, color); break;
 			case Sirin: BossVfxSky.SirinIntro(npc, color); break;
-			case HuntMaster: BossVfxHuntNoon.HuntIntro(npc, color); break;
-			case Poludnitsa: BossVfxHuntNoon.PoludnitsaIntro(npc, color); break;
-			case RaijuBeast: BossVfxStormMill.RaijuIntro(npc, color); break;
-			case ReedBailiff: BossVfxStormMill.BailiffIntro(npc, color); break;
+			case Poludnitsa: BossVfxNoon.PoludnitsaIntro(npc, color); break;
+			case RaijuBeast: BossVfxStorm.RaijuIntro(npc, color); break;
 		}
 	}
 
@@ -35,10 +33,8 @@ internal static class BossVfx
 			case HollowSovereign: BossVfxForestAbyss.SovereignPhase(npc, color); break;
 			case Alkonost: BossVfxSky.AlkonostPhase(npc, color); break;
 			case Sirin: BossVfxSky.SirinPhase(npc, color); break;
-			case HuntMaster: BossVfxHuntNoon.HuntPhase(npc, color); break;
-			case Poludnitsa: BossVfxHuntNoon.PoludnitsaPhase(npc, color); break;
-			case RaijuBeast: BossVfxStormMill.RaijuPhase(npc, color); break;
-			case ReedBailiff: BossVfxStormMill.BailiffPhase(npc, color); break;
+			case Poludnitsa: BossVfxNoon.PoludnitsaPhase(npc, color); break;
+			case RaijuBeast: BossVfxStorm.RaijuPhase(npc, color); break;
 		}
 	}
 
@@ -50,10 +46,8 @@ internal static class BossVfx
 			case HollowSovereign: BossVfxForestAbyss.SovereignDeath(npc, color); break;
 			case Alkonost: BossVfxSky.AlkonostDeath(npc, color); break;
 			case Sirin: BossVfxSky.SirinDeath(npc, color); break;
-			case HuntMaster: BossVfxHuntNoon.HuntDeath(npc, color); break;
-			case Poludnitsa: BossVfxHuntNoon.PoludnitsaDeath(npc, color); break;
-			case RaijuBeast: BossVfxStormMill.RaijuDeath(npc, color); break;
-			case ReedBailiff: BossVfxStormMill.BailiffDeath(npc, color); break;
+			case Poludnitsa: BossVfxNoon.PoludnitsaDeath(npc, color); break;
+			case RaijuBeast: BossVfxStorm.RaijuDeath(npc, color); break;
 		}
 	}
 
@@ -64,10 +58,8 @@ internal static class BossVfx
 			case HollowSovereign: BossVfxForestAbyss.SovereignTick(npc, color, phase2); break;
 			case Alkonost: BossVfxSky.AlkonostTick(npc, trail, color, phase2); break;
 			case Sirin: BossVfxSky.SirinTick(npc, trail, color, phase2); break;
-			case HuntMaster: BossVfxHuntNoon.HuntTick(npc, trail, color, phase2); break;
-			case Poludnitsa: BossVfxHuntNoon.PoludnitsaTick(npc, color, phase2); break;
-			case RaijuBeast: BossVfxStormMill.RaijuTick(npc, trail, color, phase2); break;
-			case ReedBailiff: BossVfxStormMill.BailiffTick(npc, color, phase2); break;
+			case Poludnitsa: BossVfxNoon.PoludnitsaTick(npc, color, phase2); break;
+			case RaijuBeast: BossVfxStorm.RaijuTick(npc, trail, color, phase2); break;
 		}
 	}
 

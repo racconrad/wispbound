@@ -18,7 +18,6 @@ public class SolidShots : GlobalProjectile
 {
 	public override bool AppliesToEntity(Projectile projectile, bool lateInstantiation) => projectile.ModProjectile is
 		BossDart or WhirlFlame or LanternSkull or
-		HuntArrow or SeizureNet or
 		ChoirBell or ChoirFeather or JoyNoteProj or SorrowDirgeProj or SorrowTearProj or SorrowBellProj or
 		SirenSongWave or
 		KodamaHostilePulse or LikhoGlanceBolt or MoltedPlume or VoidOrb or EmberFaeTrail;

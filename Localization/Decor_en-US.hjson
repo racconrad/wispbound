@@ -1,10 +1,6 @@
 Mods: {
 	Wispbound: {
 		Items: {
-			DebugLight: {
-				DisplayName: Debug Light
-				Tooltip: Lights the whole screen while in your inventory
-			}
 			GraniteGeodeItem: {
 				DisplayName: Granite Geode
 				Tooltip: ""
