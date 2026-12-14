@@ -6,6 +6,7 @@ using Wispbound.Common.Vfx;
 using Wispbound.Common.Audio;
 using Wispbound.Common.Vfx.Kit;
 using Wispbound.Common.Systems.Events;
+using Wispbound.Common.Vanilla.Bosses;
 
 namespace Wispbound.Content.NPCs.Events;
 
@@ -20,7 +21,7 @@ public partial class ReedBailiff
 				float side = target.Center.X >= NPC.Center.X ? -1f : 1f;
 				for (int i = 0; i < count; i++) {
 					Vector2 ground = EventWorld.Ground(target.Center.X + side * (count / 2 - i) * 110f, target.Bottom.Y - 80f);
-					Common.GlobalNPCs.VanillaBosses.BossPatternNPC.Line(NPC, Projectiles.VanillaBoss.BossStyles.Geyser, ground, -Vector2.UnitY, 220f, 45 + i * 14, 13);
+					BossPatternNPC.Line(NPC, Projectiles.VanillaBoss.BossStyles.Geyser, ground, -Vector2.UnitY, 220f, 45 + i * 14, 13);
 				}
 			}
 		}

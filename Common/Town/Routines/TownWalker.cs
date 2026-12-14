@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
-using Wispbound.Common.GlobalNPCs.Temple;
+using Wispbound.Common.Vanilla.Temple;
 
 namespace Wispbound.Common.Town.Routines;
 

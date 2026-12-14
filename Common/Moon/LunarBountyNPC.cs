@@ -5,11 +5,11 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using Wispbound.Common.GlobalNPCs.VanillaBosses;
 using Wispbound.Content.Buffs;
 using Wispbound.Content.Items.Moon;
 using Wispbound.Content.NPCs.Sky;
 using Wispbound.Content.Projectiles.VanillaBoss;
+using Wispbound.Common.Vanilla.Bosses;
 
 namespace Wispbound.Common.Moon;
 

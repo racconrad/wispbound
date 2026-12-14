@@ -7,9 +7,9 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Common.Config;
-using Wispbound.Common.GlobalNPCs.VanillaBosses;
 using Wispbound.Common.Vfx;
 using Wispbound.Common.Vfx.Kit;
+using Wispbound.Common.Vanilla.Bosses;
 
 namespace Wispbound.Content.Projectiles.VanillaBoss;
 

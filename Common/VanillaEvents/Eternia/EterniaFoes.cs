@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.GameContent.Events;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Wispbound.Common.GlobalNPCs.VanillaBosses;
+using Wispbound.Common.Vanilla.Bosses;
 
 namespace Wispbound.Common.VanillaEvents.Eternia;
 

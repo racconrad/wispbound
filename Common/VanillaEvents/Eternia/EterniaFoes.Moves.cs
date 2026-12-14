@@ -4,7 +4,6 @@ using Terraria;
 using Terraria.GameContent.Events;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Wispbound.Common.GlobalNPCs.VanillaBosses;
 using Wispbound.Content.Projectiles.Events;
 using Wispbound.Content.Projectiles.VanillaBoss;
 

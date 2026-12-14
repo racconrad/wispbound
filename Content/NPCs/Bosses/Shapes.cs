@@ -1,7 +1,7 @@
 using Microsoft.Xna.Framework;
 using Terraria;
-using Wispbound.Common.GlobalNPCs.VanillaBosses;
 using Wispbound.Content.NPCs.Abyss;
+using Wispbound.Common.Vanilla.Bosses;
 
 namespace Wispbound.Content.NPCs.Bosses;
 

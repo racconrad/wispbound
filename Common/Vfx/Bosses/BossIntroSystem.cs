@@ -8,8 +8,8 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 using Wispbound.Common.Config;
-using Wispbound.Common.GlobalNPCs;
 using Wispbound.Common.Vfx.Kit;
+using Wispbound.Common.Vanilla.Bosses;
 
 namespace Wispbound.Common.Vfx.Bosses;
 

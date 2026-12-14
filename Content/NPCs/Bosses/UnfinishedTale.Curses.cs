@@ -1,8 +1,8 @@
 using Microsoft.Xna.Framework;
 using Terraria;
-using Wispbound.Common.GlobalNPCs.VanillaBosses;
 using Wispbound.Content.Projectiles.Oracle;
 using Style = Wispbound.Content.Projectiles.VanillaBoss.BossStyles;
+using Wispbound.Common.Vanilla.Bosses;
 
 namespace Wispbound.Content.NPCs.Bosses;
 

@@ -2,8 +2,8 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Wispbound.Common.GlobalNPCs.VanillaBosses;
 using Wispbound.Content.Projectiles.VanillaBoss;
+using Wispbound.Common.Vanilla.Bosses;
 
 namespace Wispbound.Common.VanillaEvents;
 

@@ -9,10 +9,10 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using Wispbound.Common.GlobalNPCs.VanillaBosses;
 using Wispbound.Common.Vfx;
 using Wispbound.Common.Vfx.Kit;
 using Wispbound.Content.Projectiles.VanillaBoss;
+using Wispbound.Common.Vanilla.Bosses;
 
 namespace Wispbound.Common.Moon;
 

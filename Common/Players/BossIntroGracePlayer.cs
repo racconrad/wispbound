@@ -1,6 +1,6 @@
 using Terraria;
 using Terraria.ModLoader;
-using Wispbound.Common.GlobalNPCs;
+using Wispbound.Common.Vanilla.Bosses;
 
 namespace Wispbound.Common.Players;
 

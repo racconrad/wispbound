@@ -8,6 +8,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Common.Moon.Ui;
 using Wispbound.Common.Vfx;
+using Wispbound.Common.Vanilla.Bosses;
 
 namespace Wispbound.Common.VanillaEvents.Eternia;
 
@@ -93,7 +94,7 @@ public class EterniaBarriers : ModSystem
 
 	// A turning seal where the wall meets the floor.
 	private static void Emblem(SpriteBatch sb, int x, float time, float glow) {
-		Vector2 foot = GlobalNPCs.VanillaBosses.BossPatternNPC.Ground(new Vector2(x, EterniaArena.Area.Center.Y)) - Main.screenPosition;
+		Vector2 foot = BossPatternNPC.Ground(new Vector2(x, EterniaArena.Area.Center.Y)) - Main.screenPosition;
 		VfxArt.Flare(sb, foot, Gold, 0f, new Vector2(150f, 46f), 0.6f * glow);
 		for (int i = 0; i < 9; i++) {
 			Vector2 ring = (time * 0.02f + i * MathHelper.TwoPi / 9f).ToRotationVector2();

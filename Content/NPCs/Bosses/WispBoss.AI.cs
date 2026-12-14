@@ -4,8 +4,8 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
-using Wispbound.Common.GlobalNPCs.VanillaBosses;
 using Wispbound.Content.Projectiles.VanillaBoss;
+using Wispbound.Common.Vanilla.Bosses;
 
 namespace Wispbound.Content.NPCs.Bosses;
 
