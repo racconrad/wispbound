@@ -1,5 +1,8 @@
 Mods: {
 	Wispbound: {
+		Easter: {
+			Raccooned: Ahora estás mapacheado.
+		}
 		Items: {
 			SpiritEssence: {
 				DisplayName: Esencia espiritual

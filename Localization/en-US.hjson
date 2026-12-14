@@ -1,5 +1,8 @@
 Mods: {
 	Wispbound: {
+		Easter: {
+			Raccooned: You have been raccooned.
+		}
 		Items: {
 			SpiritEssence: {
 				DisplayName: Spirit Essence
