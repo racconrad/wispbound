@@ -8,10 +8,13 @@ using Terraria.ModLoader;
 namespace Wispbound.Common.Systems;
 
 // Writes every hitch to client.log with what was going on, so a stutter can be traced instead of guessed.
+// Off until /event lagmeter.
 public class LagMeter : ModSystem
 {
 	private const double Hitch = 80.0, Quiet = 1000.0;
 	private const int MaxReports = 200;
+
+	internal static bool Enabled;
 
 	private static readonly Stopwatch Clock = Stopwatch.StartNew();
 	private double lastFrame, lastReport, update, draw;
@@ -32,12 +35,20 @@ public class LagMeter : ModSystem
 	}
 
 	private void TimeUpdate(On_Main.orig_DoUpdate orig, Main self, ref GameTime gameTime) {
+		if (!Enabled) {
+			orig(self, ref gameTime);
+			return;
+		}
 		double start = Clock.Elapsed.TotalMilliseconds;
 		orig(self, ref gameTime);
 		update = Clock.Elapsed.TotalMilliseconds - start;
 	}
 
 	private void TimeDraw(On_Main.orig_DoDraw orig, Main self, GameTime gameTime) {
+		if (!Enabled) {
+			orig(self, gameTime);
+			return;
+		}
 		double start = Clock.Elapsed.TotalMilliseconds;
 		orig(self, gameTime);
 		double now = Clock.Elapsed.TotalMilliseconds;

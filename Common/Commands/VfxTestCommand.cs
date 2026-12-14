@@ -16,11 +16,10 @@ namespace Wispbound.Common.Commands;
 
 // /vfxtest <name>: plays one sky effect, boss pattern or creature at the cursor without fighting the bosses.
 // Boss hazards stay alive for a short preview and the player is immune meanwhile.
-public class VfxTestCommand : ModCommand
+public class VfxTestCommand : DevCommand
 {
 	private const int PreviewTicks = 600;
 
-	public override CommandType Type => CommandType.Chat;
 	public override string Command => "vfxtest";
 	public override string Usage => "/vfxtest <name|list>";
 	public override string Description => Language.GetTextValue("Mods.Wispbound.Commands.VfxTestDescription");
@@ -60,14 +59,14 @@ public class VfxTestCommand : ModCommand
 		["acolyte-moon"] = (n, p) => SpawnNpc(n.Center, ModContent.NPCType<SirinAcolyte>()),
 	};
 
-	public override void Action(CommandCaller caller, string input, string[] args) {
+	protected override void Run(CommandCaller caller, string[] args) {
 		string name = args.Length > 0 ? args[0].ToLowerInvariant() : "list";
 		if (!Tests.TryGetValue(name, out Action<NPC, Player> test)) {
 			caller.Reply("/vfxtest " + string.Join(", ", Tests.Keys));
 			return;
 		}
-		if (Main.netMode != NetmodeID.SinglePlayer || IriyEncounter.Living(true) != null || IriyEncounter.Living(false) != null) {
-			caller.Reply("/vfxtest: single player only, and not during the Alkonost and Sirin fight.");
+		if (IriyEncounter.Living(true) != null || IriyEncounter.Living(false) != null) {
+			caller.Reply("/vfxtest: not during the Alkonost and Sirin fight.");
 			return;
 		}
 		Player player = caller.Player;

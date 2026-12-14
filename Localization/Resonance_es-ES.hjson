@@ -53,9 +53,6 @@ Mods: {
 			EchoSingularity.DisplayName: Singularidad de eco
 		}
 		Commands: {
-			VfxTestDescription: Prueba un efecto, patrón o criatura del cielo junto al cursor (solo un jugador). /vfxtest list muestra las opciones.
-			MarkDescription: Aplica una marca de resonancia al enemigo más cercano al cursor.
-			MarkUsage: Uso: /mark <Haunt|Spore|Shard|Static|Void>
 			MarkNoTarget: No se encontró ningún enemigo válido.
 			MarkApplied: Marca {0} aplicada a {1}.
 		}

@@ -8,14 +8,13 @@ using ResonanceEngine = Wispbound.Common.Resonance.Resonance;
 
 namespace Wispbound.Common.Commands
 {
-	public class MarkCommand : ModCommand
+	public class MarkCommand : DevCommand
 	{
-		public override CommandType Type => CommandType.Chat;
 		public override string Command => "mark";
 		public override string Usage => "/mark <Haunt|Spore|Shard|Static|Void>";
 		public override string Description => Language.GetTextValue("Mods.Wispbound.Commands.MarkDescription");
 
-		public override void Action(CommandCaller caller, string input, string[] args) {
+		protected override void Run(CommandCaller caller, string[] args) {
 			if (args.Length < 1 || !Enum.TryParse(args[0], true, out Mark mark) || mark is < Mark.Haunt or > Mark.Void) {
 				caller.Reply(Language.GetTextValue("Mods.Wispbound.Commands.MarkUsage"));
 				return;

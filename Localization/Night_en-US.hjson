@@ -9,8 +9,6 @@ Mods: {
 			StarRises: A starry night. The sky fills with light and the surface grows calm.
 			StarFades: The stars withdraw.
 			StarCondition: During a starry night
-			StarCommandDescription: Starts or ends the starry night (night only).
-			CommandDescription: Starts or ends the blue moon (night only).
 		}
 	}
 }

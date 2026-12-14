@@ -53,9 +53,6 @@ Mods: {
 			EchoSingularity.DisplayName: Echo Singularity
 		}
 		Commands: {
-			VfxTestDescription: Plays a sky effect, pattern or creature at the cursor (single player only). /vfxtest list shows the options.
-			MarkDescription: Applies a Resonance mark to the hostile NPC closest to the cursor.
-			MarkUsage: Usage: /mark <Haunt|Spore|Shard|Static|Void>
 			MarkNoTarget: No valid hostile NPC found nearby.
 			MarkApplied: Applied {0} mark to {1}.
 		}

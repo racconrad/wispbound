@@ -1,0 +1,15 @@
+Mods: {
+	Wispbound: {
+		Commands: {
+			DevOnly: Solo en un jugador, con un personaje llamado test.
+			EventDescription: Activa o desactiva un evento o fase del mundo (pruebas).
+			EventUsage: "Uso: /event <nombre>. Nombres: {0}"
+			EventState: "{0}: {1}"
+			On: activado
+			Off: desactivado
+			MarkDescription: Aplica una marca de resonancia al enemigo más cercano al cursor.
+			MarkUsage: Uso: /mark <Haunt|Spore|Shard|Static|Void>
+			VfxTestDescription: Prueba un efecto, patrón o criatura del cielo junto al cursor (solo un jugador). /vfxtest list muestra las opciones.
+		}
+	}
+}

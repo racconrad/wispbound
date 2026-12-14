@@ -9,8 +9,6 @@ Mods: {
 			StarRises: Noche de estrellas. El cielo se llena de luz y la superficie se calma.
 			StarFades: Las estrellas se retiran.
 			StarCondition: Durante una noche de estrellas
-			StarCommandDescription: Inicia o termina la noche de estrellas (solo de noche).
-			CommandDescription: Inicia o termina la luna azul (solo de noche).
 		}
 	}
 }

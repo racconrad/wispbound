@@ -5,12 +5,6 @@ Mods: {
 			VeilFades: The Spirit Veil fades with the dawn.
 			VeilDropCondition: During the Spirit Veil
 		}
-		Commands: {
-			VeilDescription: Toggles the Spirit Veil for testing; it ends at dawn.
-			BarrierDescription: Turns the Underworld barrier on or off for testing.
-			BarrierOn: Barrier on
-			BarrierOff: Barrier off
-		}
 		Items: {
 			VeilShard: {
 				DisplayName: Veil Shard

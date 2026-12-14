@@ -5,12 +5,6 @@ Mods: {
 			VeilFades: El Velo Espiritual se desvanece con el alba.
 			VeilDropCondition: Durante el Velo Espiritual
 		}
-		Commands: {
-			VeilDescription: Alterna el Velo Espiritual para pruebas; termina al amanecer.
-			BarrierDescription: Activa o desactiva la barrera del Inframundo para pruebas.
-			BarrierOn: Barrera activada
-			BarrierOff: Barrera desactivada
-		}
 		Items: {
 			VeilShard: {
 				DisplayName: Fragmento del velo
