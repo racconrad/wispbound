@@ -37,16 +37,13 @@ public class DrownedSailor : ModProjectile, IMarkSource
 
 	public override void AI() {
 		Player owner = Main.player[Projectile.owner];
-		if (!owner.active || owner.dead || !owner.HasBuff(ModContent.BuffType<DrownedSailorBuff>())) {
-			Projectile.Kill();
+		if (!Minions.Keep(Projectile, ModContent.BuffType<DrownedSailorBuff>()))
 			return;
-		}
-		Projectile.timeLeft = 2;
 		bool wetBoost = owner.wet || Projectile.wet || Main.raining;
 		Projectile.localNPCHitCooldown = wetBoost ? 22 : 30;
 		Projectile.frame = ((int)++Projectile.frameCounter / (wetBoost ? 8 : 12)) % 2;
 
-		NPC target = FindTarget(owner, 520f);
+		NPC target = Minions.Target(Projectile, Projectile.Center, 520f, 520f);
 		Vector2 goal = target != null
 			? target.Center
 			: owner.Center + new Vector2(-owner.direction * (36 + Projectile.minionPos * 20), -18);
@@ -58,26 +55,5 @@ public class DrownedSailor : ModProjectile, IMarkSource
 		Projectile.spriteDirection = Projectile.velocity.X >= 0f ? 1 : -1;
 		if (!Main.dedServ && Main.rand.NextBool(12))
 			Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Water, 0f, 0.6f);
-	}
-
-	private NPC FindTarget(Player owner, float range) {
-		if (owner.HasMinionAttackTargetNPC) {
-			NPC t = Main.npc[owner.MinionAttackTargetNPC];
-			if (t.CanBeChasedBy(this) && t.DistanceSQ(owner.Center) < range * range)
-				return t;
-		}
-		NPC best = null;
-		float bestSq = range * range;
-		for (int i = 0; i < Main.maxNPCs; i++) {
-			NPC n = Main.npc[i];
-			if (!n.CanBeChasedBy(this))
-				continue;
-			float d = n.DistanceSQ(Projectile.Center);
-			if (d < bestSq) {
-				bestSq = d;
-				best = n;
-			}
-		}
-		return best;
 	}
 }

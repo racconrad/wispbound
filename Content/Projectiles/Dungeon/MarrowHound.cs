@@ -41,18 +41,13 @@ public class MarrowHound : ModProjectile, IMarkSource
 
 	public override void AI() {
 		Player owner = Main.player[Projectile.owner];
-		if (!owner.active || owner.dead) {
-			owner.ClearBuff(ModContent.BuffType<MarrowHoundBuff>());
-			Projectile.Kill();
+		if (!Minions.Keep(Projectile, ModContent.BuffType<MarrowHoundBuff>()))
 			return;
-		}
-		if (owner.HasBuff(ModContent.BuffType<MarrowHoundBuff>()))
-			Projectile.timeLeft = 2;
 
 		if (LeapCooldown > 0f)
 			LeapCooldown--;
 
-		NPC target = FindTarget(owner);
+		NPC target = Minions.Target(Projectile, owner.Center, SearchRange, SearchRange * 1.4f);
 		if (target != null) {
 			Vector2 toTarget = target.Center - Projectile.Center;
 			if (LeapCooldown <= 0f && toTarget.Length() < 240f) {
@@ -78,20 +73,4 @@ public class MarrowHound : ModProjectile, IMarkSource
 
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) =>
 		BoneReassembly.Tag(target, Main.player[Projectile.owner], ReassembledBoneAlly.StyleSummon, Projectile.damage);
-
-	private NPC FindTarget(Player owner) {
-		NPC marked = Projectile.OwnerMinionAttackTargetNPC;
-		if (marked != null && marked.CanBeChasedBy(Projectile) && marked.Distance(owner.Center) < SearchRange * 1.4f)
-			return marked;
-		NPC best = null;
-		float bestDist = SearchRange;
-		foreach (NPC npc in Main.ActiveNPCs) {
-			float d = npc.Distance(owner.Center);
-			if (d < bestDist && npc.CanBeChasedBy(Projectile)) {
-				bestDist = d;
-				best = npc;
-			}
-		}
-		return best;
-	}
 }

@@ -40,15 +40,10 @@ public class RingSprite : ModProjectile, IMarkSource
 
 	public override void AI() {
 		Player owner = Main.player[Projectile.owner];
-		if (!owner.active || owner.dead) {
-			owner.ClearBuff(ModContent.BuffType<RingSpriteBuff>());
-			Projectile.Kill();
+		if (!Minions.Keep(Projectile, ModContent.BuffType<RingSpriteBuff>()))
 			return;
-		}
-		if (owner.HasBuff(ModContent.BuffType<RingSpriteBuff>()))
-			Projectile.timeLeft = 2;
 
-		NPC target = FindTarget(owner);
+		NPC target = Minions.Target(Projectile, owner.Center, SearchRange, SearchRange * 1.4f);
 		if (target != null) {
 			OrbitTicks++;
 			if (OrbitTicks >= 95f) {
@@ -75,21 +70,5 @@ public class RingSprite : ModProjectile, IMarkSource
 
 		Projectile.frame = (int)(Main.GameUpdateCount / 10 % 2);
 		Lighting.AddLight(Projectile.Center, 0.2f, 0.45f, 0.8f);
-	}
-
-	private NPC FindTarget(Player owner) {
-		NPC marked = Projectile.OwnerMinionAttackTargetNPC;
-		if (marked != null && marked.CanBeChasedBy(Projectile) && marked.Distance(owner.Center) < SearchRange * 1.4f)
-			return marked;
-		NPC best = null;
-		float bestDist = SearchRange;
-		foreach (NPC npc in Main.ActiveNPCs) {
-			float d = npc.Distance(owner.Center);
-			if (d < bestDist && npc.CanBeChasedBy(Projectile)) {
-				bestDist = d;
-				best = npc;
-			}
-		}
-		return best;
 	}
 }

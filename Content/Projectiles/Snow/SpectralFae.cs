@@ -47,7 +47,8 @@ public partial class SpectralFae : ModProjectile, IMarkSource
 		else if (Main.myPlayer == Projectile.owner)
 			Projectile.Kill();
 
-		NPC target = FindTarget(owner);
+		NPC target = Minions.Target(Projectile, owner.Center, Range, Range * 1.5f,
+			npc => Collision.CanHitLine(owner.position, owner.width, owner.height, npc.position, npc.width, npc.height));
 		float phase = Main.GameUpdateCount * 0.05f + Projectile.minionPos * 2.4f;
 		// Each fairy aims at its own spot so a group does not fly as one.
 		Vector2 goal = target == null
@@ -69,23 +70,5 @@ public partial class SpectralFae : ModProjectile, IMarkSource
 			Projectile.frame = (Projectile.frame + 1) % Main.projFrames[Type];
 		}
 		Haunt();
-	}
-
-	private NPC FindTarget(Player owner) {
-		NPC marked = Projectile.OwnerMinionAttackTargetNPC;
-		if (marked != null && marked.CanBeChasedBy(Projectile) && marked.Distance(owner.Center) < Range * 1.5f)
-			return marked;
-
-		NPC best = null;
-		float range = Range;
-		foreach (NPC npc in Main.ActiveNPCs) {
-			float distance = npc.Distance(owner.Center);
-			if (distance < range && npc.CanBeChasedBy(Projectile)
-				&& Collision.CanHitLine(owner.position, owner.width, owner.height, npc.position, npc.width, npc.height)) {
-				range = distance;
-				best = npc;
-			}
-		}
-		return best;
 	}
 }

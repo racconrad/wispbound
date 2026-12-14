@@ -40,15 +40,10 @@ public class SongbirdDuo : ModProjectile, IMarkSource
 
 	public override void AI() {
 		Player owner = Main.player[Projectile.owner];
-		if (!owner.active || owner.dead) {
-			owner.ClearBuff(ModContent.BuffType<SongbirdDuoBuff>());
-			Projectile.Kill();
+		if (!Minions.Keep(Projectile, ModContent.BuffType<SongbirdDuoBuff>()))
 			return;
-		}
-		if (owner.HasBuff(ModContent.BuffType<SongbirdDuoBuff>()))
-			Projectile.timeLeft = 2;
 
-		NPC target = FindTarget(owner);
+		NPC target = Minions.Target(Projectile, owner.Center, SearchRange, SearchRange * 1.4f);
 		float angle = Main.GameUpdateCount * 0.055f + Projectile.minionPos * 1.6f;
 		Vector2 goal = target == null
 			? owner.Center + new Vector2((float)Math.Cos(angle) * 52f, -46f + (float)Math.Sin(angle) * 14f)
@@ -74,21 +69,5 @@ public class SongbirdDuo : ModProjectile, IMarkSource
 		float facing = target != null ? target.Center.X - Projectile.Center.X : owner.direction;
 		Projectile.spriteDirection = facing >= 0f ? -1 : 1;
 		Lighting.AddLight(Projectile.Center, 0.4f, 0.5f, 0.6f);
-	}
-
-	private NPC FindTarget(Player owner) {
-		NPC marked = Projectile.OwnerMinionAttackTargetNPC;
-		if (marked != null && marked.CanBeChasedBy(Projectile) && marked.Distance(owner.Center) < SearchRange * 1.4f)
-			return marked;
-		NPC best = null;
-		float bestDist = SearchRange;
-		foreach (NPC npc in Main.ActiveNPCs) {
-			float d = npc.Distance(owner.Center);
-			if (d < bestDist && npc.CanBeChasedBy(Projectile)) {
-				bestDist = d;
-				best = npc;
-			}
-		}
-		return best;
 	}
 }

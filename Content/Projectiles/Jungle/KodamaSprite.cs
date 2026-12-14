@@ -38,11 +38,8 @@ public class KodamaSprite : ModProjectile, IMarkSource
 
 	public override void AI() {
 		Player owner = Main.player[Projectile.owner];
-		if (!owner.active || owner.dead || !owner.HasBuff(ModContent.BuffType<KodamaColonyBuff>())) {
-			Projectile.Kill();
+		if (!Minions.Keep(Projectile, ModContent.BuffType<KodamaColonyBuff>()))
 			return;
-		}
-		Projectile.timeLeft = 2;
 		// Near trees, each Kodama occupies only half a minion slot so the colony doubles.
 		if (++Projectile.localAI[0] >= 20f) {
 			Projectile.localAI[0] = 0f;
@@ -51,7 +48,7 @@ public class KodamaSprite : ModProjectile, IMarkSource
 		}
 		Projectile.frame = ((int)++Projectile.frameCounter / 12) % 2;
 
-		NPC target = FindTarget(owner, 480f);
+		NPC target = Minions.Target(Projectile, Projectile.Center, 480f, 480f);
 		Vector2 goal = target != null
 			? target.Center
 			: owner.Center + new Vector2(-owner.direction * (32 + Projectile.minionPos * 16), -26 - (Projectile.minionPos % 2) * 14);
@@ -61,26 +58,5 @@ public class KodamaSprite : ModProjectile, IMarkSource
 		if (dist > 14f)
 			Projectile.velocity = Vector2.Lerp(Projectile.velocity, toGoal / dist * speed, 0.12f);
 		Projectile.spriteDirection = Projectile.velocity.X >= 0f ? 1 : -1;
-	}
-
-	private NPC FindTarget(Player owner, float range) {
-		if (owner.HasMinionAttackTargetNPC) {
-			NPC t = Main.npc[owner.MinionAttackTargetNPC];
-			if (t.CanBeChasedBy(this) && t.DistanceSQ(owner.Center) < range * range)
-				return t;
-		}
-		NPC best = null;
-		float bestSq = range * range;
-		for (int i = 0; i < Main.maxNPCs; i++) {
-			NPC n = Main.npc[i];
-			if (!n.CanBeChasedBy(this))
-				continue;
-			float d = n.DistanceSQ(Projectile.Center);
-			if (d < bestSq) {
-				bestSq = d;
-				best = n;
-			}
-		}
-		return best;
 	}
 }

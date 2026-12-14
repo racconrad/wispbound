@@ -44,16 +44,11 @@ namespace Wispbound.Content.Projectiles
 
 		public override void AI() {
 			Player owner = Main.player[Projectile.owner];
-			if (!owner.active || owner.dead) {
-				owner.ClearBuff(ModContent.BuffType<WispMinionBuff>());
-				Projectile.Kill();
+			if (!Minions.Keep(Projectile, ModContent.BuffType<WispMinionBuff>()))
 				return;
-			}
-			if (owner.HasBuff(ModContent.BuffType<WispMinionBuff>())) {
-				Projectile.timeLeft = 2;
-			}
 
-			NPC target = FindTarget(owner);
+			NPC target = Minions.Target(Projectile, Projectile.Center, TargetRange, TargetRange * 1.5f,
+				n => n.Distance(owner.Center) < TargetRange * 1.5f);
 			Vector2 goal;
 			float speed;
 			if (target != null) {
@@ -85,26 +80,6 @@ namespace Wispbound.Content.Projectiles
 			if (!Main.dedServ) {
 				Lighting.AddLight(Projectile.Center, 0.3f, 0.45f, 0.55f);
 			}
-		}
-
-		private NPC FindTarget(Player owner) {
-			NPC marked = owner.HasMinionAttackTargetNPC ? Main.npc[owner.MinionAttackTargetNPC] : null;
-			if (marked != null && marked.CanBeChasedBy(this) && Vector2.Distance(marked.Center, owner.Center) < TargetRange * 1.5f) {
-				return marked;
-			}
-			NPC best = null;
-			float bestDist = TargetRange;
-			foreach (NPC n in Main.ActiveNPCs) {
-				if (!n.CanBeChasedBy(this)) {
-					continue;
-				}
-				float d = Vector2.Distance(n.Center, Projectile.Center);
-				if (d < bestDist && Vector2.Distance(n.Center, owner.Center) < TargetRange * 1.5f) {
-					bestDist = d;
-					best = n;
-				}
-			}
-			return best;
 		}
 
 		public override bool PreDraw(ref Color lightColor) =>
