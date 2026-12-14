@@ -38,7 +38,7 @@ internal static partial class MarbleRuinLayout
         "#..F....#..........",
         "#.......C....C.....",
         "#.......C....C.....",
-        "#..k..H.C..x.C..x..",
+        "#.k...H.C..x.C..x..",
         "GGGGGGGGGGGGGGGGGGG",
         "###################",
     };

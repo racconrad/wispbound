@@ -20,7 +20,7 @@ internal static partial class MarbleRuinLayout
         ".C...............C.",
         ".C...............C.",
         ".C...........x...C.",
-        ".C..P.......xxH..C.",
+        ".C.P........xxH..C.",
         "GGGGG~~~~~~~~~GGGGG",
         "GGGGG~~~~~~~~~GGGGG",
         "###################",
