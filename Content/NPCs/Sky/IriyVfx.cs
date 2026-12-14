@@ -91,7 +91,7 @@ internal static class IriyVfx
         }
         Rectangle frame = new(0, npc.frame.Y, texture.Width, texture.Height / IriyAnimation.ImageCount);
         Vector2 origin = frame.Size() * 0.5f;
-        float death = npc.ModNPC is Alkonost a ? a.DeathProgress : npc.ModNPC is Sirin s ? s.DeathProgress : 0f;
+        float death = npc.ModNPC is IriySister fading ? fading.DeathProgress : 0f;
         float appearance = IriyEncounter.Phase == 0 && clock < 0 ? Math.Clamp((clock + 120f) / 45f, 0f, 1f) : 1f;
         float opacity = appearance * (1f - death);
         float scale = npc.scale;
@@ -99,7 +99,7 @@ internal static class IriyVfx
         // Alkonost's sheet faces right and Sirin's faces left; flip when the way she faces is not the sheet's.
         SpriteEffects effects = (npc.spriteDirection > 0) == solar ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
         IriyAura.Draw(batch, pos, solar, opacity);
-        Vector2 nudge = npc.ModNPC is Alkonost dawn ? dawn.Nudge : npc.ModNPC is Sirin dusk ? dusk.Nudge : Vector2.Zero;
+        Vector2 nudge = npc.ModNPC is IriySister sister ? sister.Nudge : Vector2.Zero;
         // The sheet faces one way; flipped, its sideways nudges flip too.
         if (effects == SpriteEffects.FlipHorizontally) nudge.X = -nudge.X;
         MysticGlow.Draw(batch, npc, texture, frame, pos + nudge * scale, effects, color, opacity, IriyEncounter.Phase == 2 ? 1.4f : 1f);
