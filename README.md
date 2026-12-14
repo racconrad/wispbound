@@ -167,3 +167,13 @@ refine.
 
 **Do I need a new world?**
 For the sky islands and the cave changes, yes.
+
+## License
+
+Copyright (C) 2026 randly. Wispbound is free software under the
+[GNU General Public License, version 2.0](LICENSE).
+
+## Notice
+
+Terraria, its art, its sounds and its names belong to Re-Logic. Wispbound is an unofficial fan mod and is
+not affiliated with or endorsed by Re-Logic. The license above does not cover anything owned by Re-Logic.
