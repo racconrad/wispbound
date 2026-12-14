@@ -1,31 +1,31 @@
 [h1]Wispbound[/h1]
-Spirits wake in your world: elemental guardians, a boss that hides in the dark, new creatures, fairies and livelier caves.
+Spirits wake in your world. An expansion of vanilla Terraria: more things in the world and more ways to grow.
+[b]Beta.[/b]
 
-[h2]Seven Guardians[/h2]
-Peaceful until you give them a reason to fight, each with its own attacks and loot.
+[h2]Explore[/h2]
 [list]
-[*][b]Forest[/b]: among the giant trees
-[*][b]Ocean[/b]: on the shore after midnight
-[*][b]Desert[/b]: at the oases on clear days
-[*][b]Storm[/b]: in hardmode, when it rains
-[*][b]Will-o'-Wisp[/b]: roaming the Underworld
-[*][b]Crystal[/b]: in the widest caverns
-[*][b]Threshold[/b]: at the mouth of the Underworld
+[*]Sky islands and a sky temple
+[*]Fairy grottoes, hidden sanctuaries and reworked caves
+[*]New nights and weather: Spirit Veil, Blue Moon, Starry Night, Kupala Night, Sky Storm
 [/list]
 
-[h2]Creatures[/h2]
+[h2]Fight[/h2]
 [list]
-[*][b]Shrouded Lanternist[/b] (boss): summon it at night with the Extinguished Lantern (6 Spirit Essence, 5 Veil Shard, 1 Torch).
-[*][b]Knocker[/b]: an undead miner in the lower caverns, after the Eye of Cthulhu.
-[*][b]Veil Wanderer[/b]: a little hooded ghost of the Spirit Veil. It does no harm.
-[*][b]Fairies[/b]: catch the kind ones, beware the others.
+[*]6 new boss fights and 7 elemental Guardians
+[*]New attacks for vanilla bosses
 [/list]
 
-[h2]Also[/h2]
+[h2]Grow[/h2]
 [list]
-[*][b]Resonance[/b]: hit an enemy with two different weapon marks to trigger a reaction.
-[*]New attacks for vanilla bosses.
-[*]Richer granite, marble and moss caves (new worlds only).
+[*]More than 300 items: 95 weapons and over 100 accessories
+[*][b]Resonance[/b]: hit an enemy with two different weapon marks to trigger a reaction. Press K for the codex.
+[*][b]Lunar blessings[/b]: after the Wall of Flesh, the Moon Priestess blesses your weapons
 [/list]
+
+Talk to the Guide and press Help to see your next step.
+Use a new world for the sky islands and the cave changes.
 
 Requires [b]Luminance[/b]. English and Spanish.
+Suggestions and bug reports: https://github.com/racconrad/wispbound/issues
+
+Terraria, its art, its sounds and its names belong to Re-Logic. Wispbound is an unofficial fan mod.
