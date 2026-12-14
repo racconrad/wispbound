@@ -67,7 +67,7 @@ public class MoonPriestess : ModNPC
 		else if (NPC.ai[0] == 10f) frame = Talk;
 		else if (NPC.GetGlobalNPC<TownInteractions>().Acting) frame = Raise;
 		else if (NPC.ai[0] == 5f) frame = Sit;
-		else if (BeingTalkedTo()) frame = Main.GameUpdateCount / 40 % 2 == 0 ? Talk : Blinking ? Blink : Stand;
+		else if (Neighbours.TalkedTo(NPC)) frame = Main.GameUpdateCount / 40 % 2 == 0 ? Talk : Blinking ? Blink : Stand;
 		else frame = Blinking ? Blink : Stand;
 		NPC.frame.Y = frame * frameHeight;
 	}
@@ -85,12 +85,6 @@ public class MoonPriestess : ModNPC
 		foreach (Projectile projectile in Main.ActiveProjectiles)
 			if (projectile.type == ModContent.ProjectileType<MoonRiteProj>() && (int)projectile.ai[0] == NPC.whoAmI) return projectile;
 		return null;
-	}
-
-	private bool BeingTalkedTo() {
-		foreach (Player player in Main.ActivePlayers)
-			if (player.talkNPC == NPC.whoAmI) return true;
-		return false;
 	}
 
 	// She does not move in like the others: MoonArrival brings her down at night.

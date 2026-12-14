@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Terraria.GameContent.UI;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Content.NPCs.Town;
@@ -18,6 +19,12 @@ internal static class Neighbours
 	private static Dictionary<int, int> partners;
 
 	public static bool TryGet(int type, out Neighbour neighbour) => All.TryGetValue(type, out neighbour);
+
+	public static bool TalkedTo(NPC npc) {
+		foreach (Player player in Main.ActivePlayers)
+			if (player.talkNPC == npc.whoAmI) return true;
+		return false;
+	}
 
 	public static bool TryPartner(int type, out int partner) {
 		if (partners == null) {

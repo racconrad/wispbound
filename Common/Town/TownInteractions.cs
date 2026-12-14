@@ -94,9 +94,7 @@ public class TownInteractions : GlobalNPC
 	private static bool Idle(NPC npc) {
 		if (npc.velocity != Vector2.Zero || npc.ai[0] is not (0f or 5f)) return false;
 		if (npc.TryGetGlobalNPC(out TownRoutine routine) && routine.Busy) return false;
-		foreach (Player player in Main.ActivePlayers)
-			if (player.talkNPC == npc.whoAmI) return false;
-		return true;
+		return !Neighbours.TalkedTo(npc);
 	}
 
 	private static bool Watched(NPC npc) {

@@ -84,6 +84,11 @@ public class TownRoutine : GlobalNPC
 			return;
 		}
 		Activity activity = Activities.All[current];
+		// A sleeper has no gravity, so a broken bed has to wake them.
+		if (activity.Where == Place.Bed && !TownSpots.Matches(activity.Tiles, spot.X, spot.Y)) {
+			Stop(npc);
+			return;
+		}
 		npc.velocity.X = 0f;
 		if (activity.Where == Place.Here) Fidget(npc);
 		int beat = current == Activities.Sleep ? 150 : 360;
@@ -123,12 +128,7 @@ public class TownRoutine : GlobalNPC
 		npc.netUpdate = true;
 	}
 
-	private bool Interrupted(NPC npc) {
-		if (npc.justHit || Danger(npc)) return true;
-		foreach (Player player in Main.ActivePlayers)
-			if (player.talkNPC == npc.whoAmI) return true;
-		return false;
-	}
+	private static bool Interrupted(NPC npc) => npc.justHit || Danger(npc) || Neighbours.TalkedTo(npc);
 
 	private static bool Danger(NPC npc) {
 		if (Main.bloodMoon || Main.eclipse || Main.invasionType > 0) return true;

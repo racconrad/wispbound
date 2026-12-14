@@ -69,8 +69,7 @@ internal class TownWalker
 	}
 
 	public void Close() {
-		if (door is not { } open || !WorldGen.CloseDoor(open.X, open.Y, false)) return;
-		NetMessage.SendData(MessageID.ToggleDoorState, -1, -1, null, 1, open.X, open.Y);
+		if (door is { } open) TownDoors.Shut(open);
 		door = null;
 	}
 }

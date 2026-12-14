@@ -69,7 +69,7 @@ internal static class TownSpots
 		return false;
 	}
 
-	private static bool Matches(int[] tiles, int x, int y) =>
+	internal static bool Matches(int[] tiles, int x, int y) =>
 		Main.tile[x, y].HasTile && Array.IndexOf(tiles, Main.tile[x, y].TileType) >= 0;
 
 	private static bool OpenSky(int x, int y) {
