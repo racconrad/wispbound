@@ -5,11 +5,12 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Wispbound.Common.Systems.Sky.Weather;
 using Wispbound.Common.Vfx;
 
 namespace Wispbound.Content.NPCs.Events;
 
-/// <summary>Sparks gather on a point, then lightning strikes it. ai[0] counts the warning down.</summary>
+/// <summary>Sparks gather on a point, then lightning strikes whoever stands there. ai[0] counts the warning down.</summary>
 public class StormBolt : ModProjectile
 {
 	public const int WarningTicks = 60;
@@ -21,7 +22,11 @@ public class StormBolt : ModProjectile
 
 	public override void SetDefaults() {
 		Projectile.width = Projectile.height = 80;
-		Projectile.hostile = true;
+		// A trap: it spares no one, players and creatures alike.
+		Projectile.hostile = Projectile.friendly = Projectile.trap = true;
+		Projectile.penetrate = -1;
+		Projectile.usesLocalNPCImmunity = true;
+		Projectile.localNPCHitCooldown = -1;
 		Projectile.tileCollide = false;
 		Projectile.timeLeft = WarningTicks + StrikeTicks;
 		Projectile.aiStyle = -1;
@@ -29,7 +34,10 @@ public class StormBolt : ModProjectile
 
 	public override bool ShouldUpdatePosition() => false;
 
-	public override bool CanHitPlayer(Player target) => Projectile.ai[0] <= 0f;
+	public override bool? CanDamage() => Projectile.ai[0] <= 0f ? null : false;
+
+	// Creatures have far more life than a player for the same bolt.
+	public override void ModifyHitNPC(NPC target, ref NPC.HitModifiers modifiers) => modifiers.SourceDamage *= 3f;
 
 	public override void AI() {
 		if (Projectile.ai[0] > 0f) {
@@ -49,6 +57,7 @@ public class StormBolt : ModProjectile
 		if (Main.dedServ)
 			return;
 		SoundEngine.PlaySound(SoundID.Item122 with { Volume = 0.6f }, Projectile.Center);
+		if (VfxArt.Visible(Projectile.Center, 600f)) SkyWeather.Lightning(1f);
 		for (int i = 0; i < 24; i++)
 			VfxArt.SpawnDust(Projectile.Center, Main.rand.NextVector2Circular(7f, 7f), DustID.Electric, default, 1.2f, ambient: false);
 	}

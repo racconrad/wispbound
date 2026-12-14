@@ -13,7 +13,7 @@ namespace Wispbound.Common.Systems.Events;
 internal sealed class SkyStorm : WorldEvent
 {
 	private const int Duration = 60 * 120;
-	private int timer;
+	private int timer, nextBolt;
 	private bool rolled;
 
 	private static List<Player> Exposed() => EventWorld.Players(Vector2.Zero)
@@ -36,6 +36,7 @@ internal sealed class SkyStorm : WorldEvent
 	public override void Begin() {
 		base.Begin();
 		timer = 0;
+		nextBolt = 90;
 	}
 
 	public override void Update() {
@@ -58,16 +59,26 @@ internal sealed class SkyStorm : WorldEvent
 			return;
 
 		Anchor = players[0].Center;
-		if (timer % 40 == 0) {
-			foreach (Player player in players) {
-				Vector2 at = player.Center + player.velocity * 30f + Main.rand.NextVector2Circular(220f, 140f);
-				Projectile.NewProjectile(new EntitySource_WorldEvent(), at, Vector2.Zero,
-					ModContent.ProjectileType<StormBolt>(), Main.hardMode ? 35 : 18, 2f, Main.myPlayer, StormBolt.WarningTicks);
-			}
+		if (--nextBolt <= 0) {
+			nextBolt = Main.rand.Next(90, 200);
+			Strike(Main.rand.Next(players));
 		}
 		if (timer == Duration / 2 && !ShelvedBosses.Is<RaijuBeast>() && Main.rand.NextBool(3)
 			&& EventWorld.Spawn(raiju, Main.rand.Next(players).Center - new Vector2(0f, 480f)) != null)
 			EventWorld.Announce("SkyStorm.Raiju");
+	}
+
+	// Anywhere around someone, never aimed; it earths itself on whatever ground lies below.
+	private static void Strike(Player near) {
+		Vector2 at = near.Center + new Vector2(Main.rand.NextFloat(-1100f, 1100f), Main.rand.NextFloat(-350f, 350f));
+		Point tile = at.ToTileCoordinates();
+		for (int down = 0; down < 30; down++)
+			if (WorldGen.InWorld(tile.X, tile.Y + down, 2) && WorldGen.SolidTile(tile.X, tile.Y + down)) {
+				at.Y = (tile.Y + down) * 16f;
+				break;
+			}
+		Projectile.NewProjectile(new EntitySource_WorldEvent(), at, Vector2.Zero,
+			ModContent.ProjectileType<StormBolt>(), Main.hardMode ? 35 : 18, 2f, Main.myPlayer, StormBolt.WarningTicks);
 	}
 
 	public override void Cleanup(bool won) {

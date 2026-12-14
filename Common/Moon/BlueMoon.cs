@@ -6,8 +6,10 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Wispbound.Common.Config;
 using Wispbound.Common.Systems;
 using Wispbound.Common.Systems.Events;
+using Wispbound.Common.Vfx.Kit;
 
 namespace Wispbound.Common.Moon;
 
@@ -15,7 +17,7 @@ namespace Wispbound.Common.Moon;
 public class BlueMoon : ModSystem
 {
 	// The odds vanilla gives the blood moon each dusk.
-	private const int Odds = 9, StarOdds = 5;
+	private const int Odds = 9, StarOdds = 3;
 	private static readonly Color Blue = new(90, 140, 255);
 
 	public static bool Active;
@@ -73,8 +75,18 @@ public class BlueMoon : ModSystem
 
 	public override void ModifySunLightColor(ref Color tileColor, ref Color backgroundColor) {
 		if (!Active) return;
-		tileColor = Color.Lerp(tileColor, new Color(60, 100, 210), 0.3f);
-		backgroundColor = Color.Lerp(backgroundColor, new Color(30, 60, 160), 0.45f);
+		tileColor = Color.Lerp(tileColor, new Color(50, 110, 255), 0.55f);
+		backgroundColor = Color.Lerp(backgroundColor, new Color(20, 60, 210), 0.7f);
+	}
+
+	// Moonlight you can see: blue motes rising across the whole surface.
+	public override void PostUpdateEverything() {
+		if (Main.dedServ || Main.gameMenu || !Active || !Effects.Ambient || !Main.LocalPlayer.ZoneOverworldHeight) return;
+		for (int i = 0; i < 2; i++) {
+			Vector2 at = Main.screenPosition + new Vector2(Main.rand.Next(Main.screenWidth), Main.rand.Next(Main.screenHeight));
+			new SparkParticle(at, new Vector2(Main.windSpeedCurrent, -Main.rand.NextFloat(0.3f, 1.1f)),
+				Color.Lerp(Blue, Color.White, Main.rand.NextFloat(0.5f)), Main.rand.NextFloat(0.5f, 1f), 90, 0.99f).Emit();
+		}
 	}
 
 	public override void SaveWorldData(TagCompound tag) {

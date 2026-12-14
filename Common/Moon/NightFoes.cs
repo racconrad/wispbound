@@ -20,7 +20,7 @@ namespace Wispbound.Common.Moon;
 // hand one the lunar blessing, which makes it far sturdier and lets it spit moonlight.
 public class NightFoes : GlobalNPC
 {
-	private const int BlessedOdds = 12, BlueBlessedOdds = 5, DartEvery = 210;
+	private const int BlessedOdds = 8, BlueBlessedOdds = 3, DartEvery = 210;
 
 	private bool moonlit, blessed;
 	private int dart;
@@ -110,13 +110,13 @@ public class NightFoes : GlobalNPC
 	// Ghosts walk the surface under a blue moon, and wraiths once the world has turned.
 	public override void EditSpawnPool(IDictionary<int, float> pool, NPCSpawnInfo spawnInfo) {
 		if (!BlueMoon.Active || !spawnInfo.Player.ZoneOverworldHeight || spawnInfo.PlayerInTown || spawnInfo.Invasion) return;
-		pool[NPCID.Ghost] = 0.35f;
-		if (Main.hardMode) pool[NPCID.Wraith] = 0.35f;
+		pool[NPCID.Ghost] = 1f;
+		if (Main.hardMode) pool[NPCID.Wraith] = 0.8f;
 	}
 
 	public override void EditSpawnRate(Player player, ref int spawnRate, ref int maxSpawns) {
 		if (!BlueMoon.Active || !player.ZoneOverworldHeight) return;
-		spawnRate = (int)(spawnRate * 0.7f);
-		maxSpawns = (int)(maxSpawns * 1.3f);
+		spawnRate = (int)(spawnRate * 0.55f);
+		maxSpawns = (int)(maxSpawns * 1.6f);
 	}
 }
