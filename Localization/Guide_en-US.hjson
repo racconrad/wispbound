@@ -1,0 +1,146 @@
+Mods: {
+	Wispbound: {
+		Guide: {
+			VoidFocus:
+				'''
+				What: locks a Void reticle onto the enemy nearest your cursor.
+				How: hitting the focused enemy deals +20% damage and applies Void, then relocks after 3 seconds.
+				Tip: pair with a Haunt or Spore weapon for Soul Rend or Rot.
+				Core: only one core at a time.
+				'''
+			ChaosDice:
+				'''
+				What: a random buff that changes every 10 seconds.
+				How: two of the eight rolls affect reactions: Resonance (+50% reaction damage) and Reckless (double reaction damage, -15% defense).
+				Tip: push reactions hard while one of those two is active.
+				Core: only one core at a time.
+				'''
+			ResonancePrism:
+				'''
+				What: refracts reactions into Shard beams across crowds.
+				How: +15% reaction damage, and every 2s a reaction shoots 3 Shard beams (16 tiles) for 35% reaction damage and a Shard mark.
+				Tip: sets up chain reactions across nearby enemies automatically.
+				Core: only one core at a time.
+				'''
+			EchoCore:
+				'''
+				What: echoes reactions and leaves pulling Void singularities.
+				How: 25% chance to echo a pair reaction; echoes or every 3rd reaction spawn a 1.5s pull singularity that bursts for 35% reaction damage and Void (3s cooldown).
+				Tip: echoes only repeat pair reactions.
+				Core: only one core at a time.
+				'''
+			PrismaticCatalyst:
+				'''
+				What: a Hardmode resonance engine that unleashes novas.
+				How: +25% reaction damage and +25% echo; every 3rd reaction releases a 14-tile nova that applies Static, resets the cooldown and forces an echo (4 s cooldown).
+				Tip: follow the nova with a non-Static weapon to chain reactions across the group.
+				Core: only one core at a time.
+				'''
+			VoidHeart:
+				'''
+				What: reactions heal you and charge a defensive Void burst.
+				How: reactions siphon 8 life and store 1 Hollow Charge (max 3, 2.5s cooldown); heavy hits spend charges to heal 12 each and knock foes back with Void.
+				Tip: stacks with the Haunt Sigil healing.
+				Core: only one core at a time.
+				'''
+			SpiritCharm:
+				'''
+				What: charm that gathers fae fires to hunt for you.
+				How: +40 max mana, +8% magic damage, and up to 3 Haunt fires (22 damage) that attack on their own; one recharges every 2.5s.
+				Tip: works for any class; pair it with a non-Haunt weapon to trigger reactions for free.
+				Core: only one core at a time.
+				'''
+			FaeSlippers:
+				'''
+				What: floaty double jump that marks enemies beneath you.
+				How: +6% speed, and double-jumping bursts an 8-tile fairy ring that applies Haunt to nearby enemies (3s cooldown).
+				Tip: leap over crowds to prime Haunt before landing a reaction hit.
+				Core: only one core at a time.
+				'''
+			HauntForm:
+				'''
+				What: a ghost echo repeats your hit from behind the enemy.
+				How: the echo deals I 40% / II 60% / III 80% damage, every 0.75 / 0.6 / 0.45 s. The attack applies Haunt.
+				Tip: pair it with a weapon of another mark to react with one hand.
+				'''
+			SporeForm:
+				'''
+				What: a pod sticks to the enemy and bursts.
+				How: the pod deals I 50% / II 70% / III 90% damage, every 1 / 0.8 / 0.65 s. The attack applies Spore.
+				Tip: pair it with a weapon of another mark to react with one hand.
+				'''
+			ShardForm:
+				'''
+				What: your hits plant crystals and the next hit shatters them.
+				How: the shatter deals I 60% / II 80% / III 100% damage. The attack applies Shard.
+				Tip: pair it with a weapon of another mark to react with one hand.
+				'''
+			StaticForm:
+				'''
+				What: your hits arc to nearby enemies.
+				How: arcs to I 2 / II 3 / III 4 enemies for I 35% / II 50% / III 65% damage. The attack applies Static.
+				Tip: pair it with a weapon of another mark to react with one hand.
+				'''
+			VoidForm:
+				'''
+				What: every few hits an implosion pulls enemies in.
+				How: triggers every I 6 / II 5 / III 4 hits for I 120% / II 150% / III 180% damage. The attack applies Void.
+				Tip: pair it with a weapon of another mark to react with one hand.
+				'''
+			VanguardLens:
+				'''
+				What: boosts reactions triggered by melee hits.
+				How: +10% / 20% / 30% reaction damage (I / II / III), and each reaction strips 8 / 12 / 16 armor for 4 s.
+				Tip: strong against high-defense enemies.
+				'''
+			MarksmanLens:
+				'''
+				What: boosts reactions triggered by ranged hits.
+				How: +10% / 20% / 30% reaction damage and +10% / 20% / 30% area (I / II / III), and the cooldown shrinks by 10 / 20 / 30 ticks (0.17 / 0.33 / 0.5 s).
+				Tip: best with fast weapons that re-mark quickly.
+				'''
+			ArcanistLens:
+				'''
+				What: boosts reactions triggered by magic hits.
+				How: +10% / 20% / 30% reaction damage (I / II / III), marks from magic hits last 25% / 50% / 75% longer, and each reaction restores 10 / 20 / 30 mana.
+				Tip: lets mages keep casting through long fights.
+				'''
+			ShepherdLens:
+				'''
+				What: boosts reactions triggered by summons and whips.
+				How: +10% / 20% / 30% reaction damage (I / II / III), and each reaction releases 1 / 2 / 3 homing wisp bolts for 30% of its damage.
+				Tip: the wisps also seek out nearby enemies.
+				'''
+			HauntSigil:
+				'''
+				What: reactions with Haunt hit harder and heal you.
+				How: +12% / 24% / 36% damage (I / II / III), and each reaction heals 2 life plus 1% / 2% / 3% of max life (1 s cooldown).
+				Tip: stacks with the Void Heart healing.
+				'''
+			SporeSigil:
+				'''
+				What: reactions with Spore hit harder and may re-mark the enemy.
+				How: +12% / 24% / 36% damage (I / II / III), and 40% / 70% / 100% chance to put the triggering mark back on the enemy.
+				Tip: the next different hit reacts again as soon as the wait ends.
+				'''
+			ShardSigil:
+				'''
+				What: reactions with Shard hit harder and shred armor.
+				How: +12% / 24% / 36% damage (I / II / III), and each reaction strips 8 / 12 / 16 armor for 5 s.
+				Tip: strong against high-defense enemies.
+				'''
+			StaticSigil:
+				'''
+				What: reactions with Static hit harder and spread the mark.
+				How: +12% / 24% / 36% damage (I / II / III), and each reaction copies the triggering mark to 1 / 2 / 3 nearby enemies.
+				Tip: chains reactions through crowds.
+				'''
+			VoidSigil:
+				'''
+				What: reactions with Void hit harder and detonate again.
+				How: +12% / 24% / 36% damage (I / II / III), and one second later the reaction detonates again for 30% / 40% / 50% damage.
+				Tip: does not trigger while an echo is already pending.
+				'''
+		}
+	}
+}

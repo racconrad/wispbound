@@ -1,0 +1,57 @@
+Mods: {
+	Wispbound: {
+		NPCs: {
+			FrostWight.DisplayName: Frost Wight
+		}
+		Bestiary: {
+			FrostWight: A winter spirit wrapped in fur and hoarfrost. Its breath chills to the bone, and the night quickens its step.
+		}
+		Items: {
+			MorozkoStaff: {
+				DisplayName: Morozko's Staff
+				Tooltip:
+					'''
+					Hits add Frost stacks; 5 stacks freeze foes for 1s (50% slow on bosses)
+					The next frost hit shatters it for double damage; applies the Haunt mark
+					'''
+			}
+			IcicleSling: {
+				DisplayName: Icicle Sling
+				Tooltip:
+					'''
+					Forms a falling icicle on the ceiling above the cursor (or high above in open sky)
+					Hits up to 2 enemies; applies the Haunt mark
+					'''
+			}
+			YukiBreath: {
+				DisplayName: Yuki Breath
+				Tooltip:
+					'''
+					Hold to breathe snow that adds Frost stacks (5 freeze for 1s; shatters for 2x damage)
+					Applies the Haunt mark
+					'''
+			}
+			SnowMaidenStaff: {
+				DisplayName: Snow Maiden Staff
+				Tooltip:
+					'''
+					Summons a spectral frost fairy that darts through your foes
+					Applies the Haunt mark
+					'''
+			}
+		}
+		Projectiles: {
+			FrostBreath.DisplayName: Frost Breath
+			FrostRime.DisplayName: Frost
+			IcicleDrop.DisplayName: Icicle
+			YukiPuff.DisplayName: Yuki Breath
+			SpectralFae.DisplayName: Spectral Fairy
+		}
+		Buffs: {
+			SnowMaidenBuff: {
+				DisplayName: Spectral Fairy
+				Description: The spectral fairy fights for you
+			}
+		}
+	}
+}

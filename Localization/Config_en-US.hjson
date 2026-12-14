@@ -1,0 +1,49 @@
+Mods: {
+	Wispbound: {
+		Configs: {
+			WispboundClientConfig: {
+				DisplayName: "Visual options"
+				Headers: {
+					Bosses: "Bosses"
+					Effects: "Effects"
+				}
+				BossIntroAnimation: {
+					Label: "Boss intro animation"
+					Tooltip: "The scene, screen framing, shake and sound when a boss appears."
+				}
+				BossIntroTitle: {
+					Label: "Boss intro title"
+					Tooltip: "The boss name and epithet shown when it appears."
+				}
+				BossIntroCamera: {
+					Label: "Boss intro camera"
+					Tooltip: "During the intro the camera centers on the boss if you are near it. Only your own screen moves."
+				}
+				BossAttackCinematics: {
+					Label: "Boss attack cinematics"
+					Tooltip: "Screen darkening and flash when a boss near you prepares an attack. Warnings on the boss stay."
+				}
+				BossAttackCamera: {
+					Label: "Boss attack camera"
+					Tooltip: "The camera leans toward a nearby boss while it prepares an attack."
+				}
+				ParticleAmount: {
+					Label: "Particle amount"
+					Tooltip: "Share of the mod's particles that are created. Lower it if the game runs slowly."
+				}
+				ScreenShake: {
+					Label: "Screen shake"
+					Tooltip: "Camera shakes on hits, dashes and key boss moments."
+				}
+				AmbientEffects: {
+					Label: "Ambient effects"
+					Tooltip: "Wandering wisps, motes off crystals and veins, and glowing cave pools."
+				}
+				ScreenFilters: {
+					Label: "Screen filters"
+					Tooltip: "Full-screen distortion and tints in boss fights. Turn off on slower machines."
+				}
+			}
+		}
+	}
+}

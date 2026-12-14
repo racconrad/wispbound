@@ -1,0 +1,53 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			MasterChisel: {
+				DisplayName: Cincel maestro
+				Tooltip:
+					'''
+					Talla hasta 4 facetas en un enemigo y golpea durante el destello para romperlas en 5 esquirlas
+					Aplica la marca Esquirla
+					'''
+			}
+			PrismRock: {
+				DisplayName: Roca prismática
+				Tooltip:
+					'''
+					La roca lanzada se rompe en 3 esquirlas sobre el enemigo (35% de daño)
+					Cada cuarto lanzamiento suelta un prisma que rebota entre 4 enemigos; aplica Esquirla
+					'''
+			}
+			PolishingLens: {
+				DisplayName: Lente de pulido
+				Tooltip:
+					'''
+					Mantén pulsado para dirigir un haz que se divide en 3 rayos de colores al dañar un enemigo
+					Aplica la marca Esquirla
+					'''
+			}
+			StoneflowerScepter: {
+				DisplayName: Cetro de la flor de piedra
+				Tooltip:
+					'''
+					Invoca pétalos orbitales (0.5 espacios cada uno, 70% de daño al orbitar)
+					Con 5+ pétalos, todos se lanzan al cursor cada 8 s por 175% de daño; aplica Esquirla
+					'''
+			}
+		}
+		Projectiles: {
+			ChiselFacets.DisplayName: Facetas talladas
+			ChiselShrapnel.DisplayName: Esquirla de faceta
+			PrismPebble.DisplayName: Roca prismática
+			SlingPrism.DisplayName: Prisma rebotador
+			LensBeam.DisplayName: Haz de pulido
+			LensSpectrum.DisplayName: Rayo refractado
+			StoneflowerPetal.DisplayName: Pétalo de la flor de piedra
+		}
+		Buffs: {
+			StoneflowerBuff: {
+				DisplayName: Flor de piedra
+				Description: Los pétalos de piedra giran a tu alrededor y florecen juntos cuando hay al menos cinco activos
+			}
+		}
+	}
+}

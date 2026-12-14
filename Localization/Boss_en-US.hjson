@@ -1,0 +1,41 @@
+Mods: {
+	Wispbound: {
+		NPCs: {
+			ElderWisp.DisplayName: Shrouded Lanternist
+		}
+		Bestiary: {
+			ElderWisp: A hatted, coated specter that hides in the dark behind its lantern. Its bone hands swing the lantern on its chain, slam it down, and hurl it, leaving fire where it lands; its howling skulls and ghosts come out of the open glass. When it tires of its arms it sets the lantern down and vanishes.
+		}
+		Projectiles: {
+			ElderRoot.DisplayName: Grasping Root
+			ElderHand.DisplayName: Skeletal Hand
+			LanternFlame.DisplayName: Lantern Fire
+			LanternSkull.DisplayName: Flaming Skull
+			LanternPulse.DisplayName: Lantern Flare
+			ElderLanternBody.DisplayName: Demonic Lantern
+			ElderGhost.DisplayName: Lantern Ghost
+			WispPath.DisplayName: Wisp Trail
+			SovereignShard.DisplayName: Granite Shard
+			SovereignRock.DisplayName: Falling Rubble
+			SovereignFissure.DisplayName: Granite Fissure
+		}
+		Items: {
+			SpiritLantern: {
+				DisplayName: Extinguished Lantern
+				Tooltip:
+					'''
+					Summons the Shrouded Lanternist
+					Can only be used at night
+					'''
+			}
+			ElderWispBag: {
+				DisplayName: Treasure Bag (Shrouded Lanternist)
+				Tooltip: Right click to open
+			}
+			WispCore: {
+				DisplayName: Wisp Core
+				Tooltip: Crafted into the Lantern Disc, Lanternist armor, Chaos Dice and rank III resonance gear
+			}
+		}
+	}
+}

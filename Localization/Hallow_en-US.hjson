@@ -1,0 +1,55 @@
+Mods: {
+	Wispbound: {
+		NPCs.ZharPtitsa.DisplayName: Zhar-Ptitsa
+		Bestiary.ZharPtitsa: A radiant firebird of the Hallow whose shed plumes hover in midair before streaking back toward its wings.
+		Items: {
+			PlumeSabre: {
+				DisplayName: Plume Sabre
+				Tooltip:
+					'''
+					Sweeps a feather arc that drops fallen feathers; applies the Shard mark
+					Walk over fallen feathers to relaunch piercing blades (hits 3 foes, +35% damage)
+					'''
+			}
+			QuillLongbow: {
+				DisplayName: Quill Longbow
+				Tooltip:
+					'''
+					Turns arrows into quills that drop fallen feathers on hit; applies the Shard mark
+					Pick up fallen feathers to relaunch homing quills (+25% crit, +35% damage)
+					'''
+			}
+			FirebirdCenser: {
+				DisplayName: Firebird Censer
+				Tooltip:
+					'''
+					Casts twin spiraling sparks that drop a fallen feather when they fade; applies Shard
+					Pick up fallen feathers to restore 6 mana and relaunch an explosive plume (+35% damage)
+					'''
+			}
+			ZharPerchStaff: {
+				DisplayName: Zhar Perch Staff
+				Tooltip:
+					'''
+					Summons a firebird fledgling that swoops through foes and molts every 2 hits; applies Shard
+					Pick up fallen feathers to relaunch homing plumes through walls (+35% damage)
+					'''
+			}
+		}
+		Projectiles: {
+			MoltedPlume.DisplayName: Molted Plume
+			FallenFeather.DisplayName: Fallen Feather
+			RelaunchedFeather.DisplayName: Relaunched Feather
+			PlumeSlash.DisplayName: Plume Slash
+			QuillArrow.DisplayName: Quill Arrow
+			PlumeSpark.DisplayName: Plume Spark
+			ZharChick.DisplayName: Zhar-Ptitsa Fledgling
+		}
+		Buffs: {
+			ZharChickBuff: {
+				DisplayName: Zhar-Ptitsa Fledgling
+				Description: A radiant firebird fledgling swoops at foes and molts relaunchable feathers
+			}
+		}
+	}
+}

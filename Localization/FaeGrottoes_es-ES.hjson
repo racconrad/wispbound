@@ -1,0 +1,87 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			FaeCrystalCluster: {
+				DisplayName: Cúmulo de cristal feérico
+				Tooltip: Suena con un timbre suave al atravesarlo
+			}
+			FaeCrystalClusterSmall: {
+				DisplayName: Aguja de cristal feérico
+				Tooltip: Un cristal esbelto de gruta que resuena al pasar
+			}
+			LanternCap: {
+				DisplayName: Hongo farol
+				Tooltip: Su brillo aumenta con calidez cuando alguien se acerca
+			}
+			BlightBloom: {
+				DisplayName: Flor de plaga
+				Tooltip: Una flor subterránea pálida con un tenue resplandor enfermizo
+			}
+			FairyRing: {
+				DisplayName: Círculo de hadas
+				Tooltip: Párate dentro para recibir Bendición feérica una vez cada 10 minutos
+			}
+			FaeChest: {
+				DisplayName: Cofre feérico
+				Tooltip: Se puede colocar para guardar objetos
+			}
+			ChimeShard: {
+				DisplayName: Esquirla resonante
+				Tooltip:
+					'''
+					Las reacciones de Resonancia hacen repicar hasta 3 bloques de cristal a 16 bloques por 11 de daño en área (20 en Modo Difícil)
+					Si no hay cristales cerca, resuena en el objetivo por 8 de daño (17 en Modo Difícil; 0.4 s de recarga)
+					'''
+			}
+			CapglowCharm: {
+				DisplayName: Amuleto de sombrero luminoso
+				Tooltip:
+					'''
+					Emite un suave aura bioluminiscente a tu alrededor
+					Golpear a un enemigo envenenado, con Ponzoña o marcado con Espora cura 4 de vida, intensifica la luz 4 s y propaga Espora a 1 rival a 7 bloques (3 s de recarga)
+					'''
+			}
+			MoonmossLocket: {
+				DisplayName: Guardapelo de musgo lunar
+				Tooltip:
+					'''
+					Condensa un escudo de rocío lunar cada 7 s de noche (10 s de día)
+					Absorbe un 25% del siguiente golpe (hasta 20 de daño), restaura 20 de maná y marca con Espectro a enemigos en 8 bloques
+					'''
+			}
+			AmberAmulet: {
+				DisplayName: Amuleto de ámbar
+				Tooltip:
+					'''
+					Golpear a un enemigo ralentizado, helado o con Esquirla lo encierra en ámbar 2 s, aplicando Ralentización y Esquirla (3.5 s de recarga)
+					Tu siguiente golpe rompe el ámbar infligiendo 24 de daño extra (40 en Modo Difícil)
+					'''
+			}
+			BlightWard: {
+				DisplayName: Talismán de plaga
+				Tooltip:
+					'''
+					Reduce en un 25% la duración de los efectos negativos disipables
+					Cuando un efecto negativo expira, purga un anillo de 9 bloques con 18 de daño (32 en Modo Difícil), marca Espora y +4 de defensa durante 4 s (4 s de recarga)
+					'''
+			}
+		}
+		Tiles: {
+			FaeCrystalClusterTile.MapEntry: Cúmulo de cristal feérico
+			FaeCrystalClusterSmallTile.MapEntry: Aguja de cristal feérico
+			LanternCapTile.MapEntry: Hongo farol
+			BlightBloomTile.MapEntry: Flor de plaga
+			FairyRingTile.MapEntry: Círculo de hadas
+			FaeChestTile.MapEntry: Cofre feérico
+		}
+		Buffs: {
+			FaeBlessing: {
+				DisplayName: Bendición feérica
+				Description: Aumenta la velocidad de movimiento en un 8% y el daño de reacción en un 5%
+			}
+		}
+		WorldGen: {
+			FaeGrottoes: Excavando grutas feéricas
+		}
+	}
+}

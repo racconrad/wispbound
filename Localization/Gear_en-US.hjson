@@ -1,0 +1,105 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			MoonhoundBlade: {
+				DisplayName: Moonhound Blade
+				Tooltip:
+					'''
+					Every swing throws a crescent through walls (75% damage, hits up to 3 enemies)
+					Applies the Haunt mark
+					'''
+			}
+			WhisperBow: {
+				DisplayName: Whisper Bow
+				Tooltip:
+					'''
+					Turns wooden arrows into homing spirit arrows that hit twice
+					Applies the Haunt mark
+					'''
+			}
+			WispLanternStaff: {
+				DisplayName: Wisp Lantern Staff
+				Tooltip:
+					'''
+					Summons a wisp that rams your enemies (right-click an enemy to target it)
+					Applies the Haunt mark
+					'''
+			}
+			LanternistHat: {
+				DisplayName: Lanternist Hat
+				Tooltip:
+					'''
+					6% increased damage
+					'''
+				SetBonus:
+					'''
+					You give off light
+					Taking damage releases a pulse that hurts and Haunts nearby enemies (10s cooldown)
+					With the Spirit Charm you keep 4 fae fires
+					'''
+			}
+			LanternistCoat: {
+				DisplayName: Lanternist Coat
+				Tooltip:
+					'''
+					5% increased critical strike chance
+					'''
+			}
+			LanternistBoots: {
+				DisplayName: Lanternist Boots
+				Tooltip:
+					'''
+					8% increased movement speed
+					'''
+			}
+			LanternDisc: {
+				DisplayName: Lantern Disc
+				Tooltip:
+					'''
+					A disc that flies out and comes back; two can be thrown at once
+					Applies the Haunt mark
+					'''
+			}
+			SpiritCharm: {
+				DisplayName: Spirit Charm
+				Tooltip:
+					'''
+					Increases maximum mana by 40 and magic damage by 8%
+					Up to 3 fae fires circle you and dive at nearby enemies (22 damage, a new one every 2.5s)
+					'''
+			}
+			FaeSlippers: {
+				DisplayName: Fae Slippers
+				Tooltip:
+					'''
+					Allows a floaty extra jump and +6% movement speed
+					Double-jumping bursts a fairy ring (8 tiles) that marks nearby enemies with Haunt (3s cooldown)
+					'''
+			}
+			SpiritSightPotion: {
+				DisplayName: Spirit Sight Potion
+				Tooltip:
+					'''
+					Grants night vision
+					Increases critical strike chance by 8%
+					'''
+			}
+		}
+		Projectiles: {
+			CharmFire.DisplayName: Fae Fire
+			LanternDiscProj.DisplayName: Lantern Disc
+		}
+		Buffs: {
+			SpiritSightBuff: {
+				DisplayName: Spirit Sight
+				Description: You see through the dark and strike true
+			}
+			WispMinionBuff: {
+				DisplayName: Wisp
+				Description: A wisp fights for you
+			}
+		}
+		NPCs: {
+		}
+	}
+}

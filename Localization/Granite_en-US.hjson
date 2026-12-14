@@ -1,0 +1,9 @@
+Mods: {
+    Wispbound: {
+        Tiles: {
+            GraniteCrystalTile: {
+                MapEntry: Granite Crystal
+            }
+        }
+    }
+}

@@ -1,0 +1,53 @@
+Mods: {
+	Wispbound: {
+		Tiles: {
+			RelicPedestal.MapEntry: Pedestal de reliquia
+		}
+		Items: {
+			RustedBlade: {
+				DisplayName: Espada encantada oxidada
+				Tooltip: "Una vez tuvo brillo. Alguien la usó,\npero ya no se sabe quién fue.\nApenas corta. El Shimmer puede despertarla."
+			}
+			RustedBow: {
+				DisplayName: Arco encantado oxidado
+				Tooltip: "Una vez tuvo brillo. Alguien lo usó,\npero ya no se sabe quién fue.\nApenas dispara. El Shimmer puede despertarlo."
+			}
+			RustedStaff: {
+				DisplayName: Bastón encantado oxidado
+				Tooltip: "Una vez tuvo brillo. Alguien lo usó,\npero ya no se sabe quién fue.\nApenas chispea. El Shimmer puede despertarlo."
+			}
+			RustedLash: {
+				DisplayName: Látigo encantado oxidado
+				Tooltip: "Una vez tuvo brillo. Alguien lo usó,\npero ya no se sabe quién fue.\nApenas golpea. El Shimmer puede despertarlo."
+			}
+			EnchantedBow: {
+				DisplayName: Arco encantado
+				Tooltip: "Las flechas de madera salen como plumas de luz\nCada cuarto disparo abre las alas y suelta dos que buscan presa"
+			}
+			EnchantedStaff: {
+				DisplayName: Bastón encantado
+				Tooltip: "Lanza un cristal que estalla en luz"
+			}
+			EnchantedLash: {
+				DisplayName: Látigo encantado
+				Tooltip: "Al extenderse estalla en luz\nTus invocaciones atacan lo que golpea"
+			}
+			TrueBlade: {
+				DisplayName: Espada encantada verdadera
+				Tooltip: "Cada tajo lanza una ola de luz pura\nCada tercer tajo, tres espadas de luz salen desde tu espalda"
+			}
+			TrueBow: {
+				DisplayName: Arco encantado verdadero
+				Tooltip: "Dos plumas de luz acompañan cada flecha\nCada quinto disparo despliega las alas"
+			}
+			TrueStaff: {
+				DisplayName: Bastón encantado verdadero
+				Tooltip: "Lanza tres cristales\nDos cristales guardianes disparan al enemigo más cercano"
+			}
+			TrueLash: {
+				DisplayName: Látigo encantado verdadero
+				Tooltip: "Al extenderse estalla en luz y suelta esquirlas que cazan\nTus invocaciones atacan lo que golpea"
+			}
+		}
+	}
+}

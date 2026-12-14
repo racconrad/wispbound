@@ -1,0 +1,108 @@
+Mods: {
+	Wispbound: {
+		Buffs: {
+			LunarFinchBuff: {
+				DisplayName: Pinzón lunar
+				Description: El pinzón pelea a tu lado
+			}
+			MoonChill: {
+				DisplayName: Escarcha lunar
+				Description: Ralentizado
+			}
+		}
+		Items: {
+			StarBoomerang: {
+				DisplayName: Bumerán de estrellas
+				Tooltip: "Lanza dos bumeranes que vuelven dejando estrellas"
+			}
+			TideTrident: {
+				DisplayName: Tridente de la marea
+				Tooltip: "Cada estocada dispara un tridente de agua"
+			}
+			EmberWand: {
+				DisplayName: Varita de brasas
+				Tooltip: "La chispa salta entre hasta cinco enemigos"
+			}
+			LunarFinchStaff: {
+				DisplayName: Bastón del pinzón lunar
+				Tooltip: "Invoca un pinzón que ataca en picada"
+			}
+			GaleAnklet: {
+				DisplayName: Tobillera del vendaval
+				Tooltip: "15% más de velocidad\nAl correr deja ráfagas que dañan"
+			}
+			NovaFury: {
+				DisplayName: Furia de la nova
+				Tooltip: "Cada tajo lanza tres estrellas en abanico que estallan"
+			}
+			MoonGlimmer: {
+				DisplayName: Destello lunar
+				Tooltip: "Ilumina y da aceleración; de noche, más velocidad\nAl correr deja estrellas que dañan"
+			}
+			TideTome: {
+				DisplayName: Tomo de la marea
+				Tooltip: "Un orbe que rebota y deja charcos"
+			}
+			FrostWarmer: {
+				DisplayName: Calientamanos de escarcha
+				Tooltip: "Inmune al frío y al congelamiento\nLos enemigos cercanos se ralentizan y queman de frío"
+			}
+			MoonBand: {
+				DisplayName: Banda de la luna de sangre
+				Tooltip: "Regenera vida, mucho más de noche\nDe noche, derrotar enemigos cura"
+			}
+			FloodHook: {
+				DisplayName: Garfio de la riada
+				Tooltip: "Al terminar su vuelo suelta una ola"
+			}
+			PrismYoyo: {
+				DisplayName: Yoyó prismático
+				Tooltip: "Dos esquirlas orbitan el yoyó y cortan"
+			}
+			PrismCaster: {
+				DisplayName: Bastón prismático
+				Tooltip: "Cada esquirla se parte en tres al impactar"
+			}
+			MoonSerpentTome: {
+				DisplayName: Tomo de la serpiente lunar
+				Tooltip: "Una serpiente que busca presas y las atraviesa"
+			}
+			EclipseGrimoire: {
+				DisplayName: Grimorio del eclipse
+				Tooltip: "Tres guadañas te rodean y salen hacia el cursor"
+			}
+			BlackMoonFlail: {
+				DisplayName: Flagelo de la luna negra
+				Tooltip: "Al golpear suelta fragmentos de luna"
+			}
+			MoonVane: {
+				DisplayName: Veleta lunar
+				Tooltip: "Un torbellino que arrastra enemigos"
+			}
+			BloomChakram: {
+				DisplayName: Chakram en flor
+				Tooltip: "Lanza tres; donde cortan brotan espinas"
+			}
+			BloodMoonBow: {
+				DisplayName: Arco de la luna de sangre
+				Tooltip: "Las flechas salen como dos meteoros rojos que caen y estallan"
+			}
+			BloodBoomstick: {
+				DisplayName: Trabuco de brasas
+				Tooltip: "Seis perdigones que estallan"
+			}
+			TideMuramasa: {
+				DisplayName: Muramasa de la marea
+				Tooltip: "Cada tajo deja un corte de agua que golpea después"
+			}
+			MoonTrinityStaff: {
+				DisplayName: Báculo de las tres lunas
+				Tooltip: "Las tres guardianas atacan en formación"
+			}			MoonGauntletScepter: {
+				DisplayName: Cetro del guantelete lunar
+				Tooltip: "El agarre hace caer la espada del Campeón"
+			}
+
+		}
+	}
+}

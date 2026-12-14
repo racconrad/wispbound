@@ -1,0 +1,36 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			SporeGland: {
+				DisplayName: Spore Gland
+				Tooltip:
+					'''
+					Crafted into Mire weapons, Sluice Key, Chaos Dice, Echo Core, and Spore Tonic
+					Also used for Spore Arrows, rank I Lenses and Sigils, and Emeralds
+					'''
+			}
+			BloomcapLauncher: {
+				DisplayName: Bloomcap Launcher
+				Tooltip:
+					'''
+					Launches arcing pods that burst into spore clouds (40% damage)
+					Applies the Spore mark
+					'''
+			}
+			BogLash: {
+				DisplayName: Bog Lash
+				Tooltip:
+					'''
+					6 summon tag damage; your summons focus struck enemies
+					Applies the Spore mark
+					'''
+			}
+		}
+		Projectiles: {
+			SporePod.DisplayName: Spore Pod
+			SporeCloud.DisplayName: Spore Cloud
+			FriendlySporeCloud.DisplayName: Spore Cloud
+			BogLashWhip.DisplayName: Bog Lash
+		}
+	}
+}

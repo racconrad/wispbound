@@ -1,0 +1,182 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			VoidFocus: {
+				DisplayName: Void Focus
+				Tooltip:
+					'''
+					Locks a spinning Void reticle onto the enemy nearest your cursor
+					Striking the focused target deals +20% damage and applies the Void mark (3s relock)
+					'''
+			}
+			ChaosDice: {
+				DisplayName: Chaos Dice
+				Tooltip: Rolls 1 of 8 random combat or Resonance buffs every 10 seconds
+			}
+			ResonancePrism: {
+				DisplayName: Resonance Prism
+				Tooltip:
+					'''
+					Increases Resonance reaction damage by 15%
+					Resonance reactions refract 3 Shard beams to nearby enemies (16 tiles) for 35% reaction damage and a Shard mark (2s cooldown)
+					'''
+			}
+			EchoCore: {
+				DisplayName: Echo Core
+				Tooltip:
+					'''
+					Resonance reactions have a 25% chance to echo once
+					Echoes or every 3rd reaction leave a 1.5s Void singularity that pulls enemies in and bursts for 35% reaction damage (3s cooldown)
+					'''
+			}
+			PrismaticCatalyst: {
+				DisplayName: Prismatic Catalyst
+				Tooltip:
+					'''
+					Increases reaction damage by 25% and echo chance by 25%
+					Every 3rd reaction unleashes a 14-tile nova that applies Static, resets the cooldown and forces an echo (4 s cooldown)
+					'''
+			}
+		}
+		Buffs: {
+			RotDebuff: {
+				DisplayName: Rot
+				Description: Decaying rapidly from a Spore and Void reaction
+			}
+		}
+		Keybinds.ResonanceCodex.DisplayName: Resonance Codex
+		Projectiles: {
+			ReactionBolt.DisplayName: Reaction Bolt
+			FormStrike.DisplayName: Elemental Strike
+			BossDart.DisplayName: Boss Projectile
+			BossLine.DisplayName: Boss Strike
+			EchoSingularity.DisplayName: Echo Singularity
+		}
+		Commands: {
+			VfxTestDescription: Plays a sky effect, pattern or creature at the cursor (single player only). /vfxtest list shows the options.
+			MarkDescription: Applies a Resonance mark to the hostile NPC closest to the cursor.
+			MarkUsage: Usage: /mark <Haunt|Spore|Shard|Static|Void>
+			MarkNoTarget: No valid hostile NPC found nearby.
+			MarkApplied: Applied {0} mark to {1}.
+		}
+		Resonance: {
+			ConcordTag: Concord
+			DiscoverFormat: Resonance Discovered - {0}: {1}
+			ShiftPrompt: Hold Shift for the full Resonance guide
+			BestiaryBossHint: Resonance: Resists reaction displacement and takes 25% less burst damage, but remains vulnerable to Rot, armor shred, and Concord triggers.
+			Tooltip: "{0} mark - {1}"
+			MarkEffect: {
+				Haunt: Spectral. Feeds homing wisps, soul strikes and healing.
+				Spore: Toxic. Feeds poison bursts, decay and knockback.
+				Shard: Crystal. Feeds bouncing shards and sky lances.
+				Static: Electric. Feeds chain lightning and vortexes.
+				Void: Gravity. Feeds pulls, armor shred and Rot.
+			}
+			ReactsWith: "Reacts:"
+			TonicNote: While active, every 4th weapon hit applies this mark.
+			ConcordEffect: marks from 2 classes deal +30% damage, with a golden ring.
+			FinisherLine: "{0} (class finisher): {1}"
+			Finisher: {
+				ShatterCleave: {
+					Name: Shatter Cleave
+					Effect: Extra blast and -10 defense if the target is below 40% life or already shredded.
+				}
+				SalvoConvergence: {
+					Name: Salvo Convergence
+					Effect: Two homing bolts fly from you into the target.
+				}
+				ArcaneFeedback: {
+					Name: Arcane Feedback
+					Effect: Extends nearby marks by 1.5 s and restores 12 mana.
+				}
+				PackResonance: {
+					Name: Pack Resonance
+					Effect: Up to 4 nearby minions or sentries strike the target.
+				}
+			}
+			Hint: {
+				FirstMark: "You applied a {0} mark. Hit the same enemy with a different mark to trigger a reaction. Press {1} for the Resonance codex."
+				FirstReaction: "First reaction: {0}. Reactions consume the marks and need a short cooldown. Press {1} to see them all."
+			}
+			Codex: {
+				Title: Resonance Codex
+				Button: "Resonance Codex ({0})"
+				Unbound: unbound key
+				Tab: {
+					Marks: Marks
+					Pairs: Pairs
+					Classes: Classes
+				}
+				How: {
+					Marks: Marks last 5 s. Hover an item for its name; vanilla weapons mark too (see their tooltip).
+					Pairs: Each enemy holds one mark; hit it with another to consume it. The same mark 3 times in a row causes a surge.
+					Classes: The class of the hit that triggers a reaction adds its finisher.
+				}
+				ClassTitle: "{0}: {1}"
+				Class: {
+					Melee: Melee
+					Ranged: Ranged
+					Magic: Magic
+					Summon: Summon
+				}
+				Swap: {
+					Melee: Every 3rd hit or a close critical applies Static (Shard if the weapon is Static or Void).
+					Ranged: Every 4th hit or a critical applies Static (Shard if the weapon is Static or Void).
+					Magic: Swapping spells within 4 s applies Haunt, every 4th hit Static (they trade if already that).
+					Summon: Minions mark at most every 0.75 s. Whips have no limit and react 15% harder.
+				}
+				RulesTitle: Rules
+				Rules:
+					'''
+					After a reaction the enemy takes no mark for 1 s. At close range marks last 7.5 s.
+					Bosses take 25% less reaction damage. Vanilla debuffs and ammo also mark.
+					The Form slot holds one piece: it adds its own kind of attack to your hits.
+					'''
+			}
+			MarkName: {
+				Haunt: Haunt
+				Spore: Spore
+				Shard: Shard
+				Static: Static
+				Void: Void
+			}
+			GuidePairs: Pairs - land this mark, then a different one:
+			Reaction: {
+				BloomSpirit: Bloom Spirit
+				PhantomPrism: Phantom Prism
+				GhostLightning: Ghost Lightning
+				SoulRend: Soul Rend
+				SporeShatter: Spore Shatter
+				OvergrowthBurst: Overgrowth Burst
+				Rot: Rot
+				PrismStorm: Prism Storm
+				GravityCollapse: Gravity Collapse
+				Maelstrom: Maelstrom
+				ResonantSurge: Resonant Surge
+			}
+			Discover: {
+				BloomSpirit: Releases 3 homing wisp bolts.
+				PhantomPrism: Fires 4 bouncing prism shards.
+				GhostLightning: Calls 3 spectral bolts onto nearby enemies.
+				SoulRend: Heavy single-target strike that restores life and mana.
+				SporeShatter: Venomous spore blast.
+				OvergrowthBurst: Shockwave that knocks enemies back.
+				Rot: Inflicts corrosive decay damage over 5 seconds.
+				PrismStorm: Links up to 4 enemies with crystal arcs.
+				GravityCollapse: Pulls enemies inward and shreds defense.
+				Maelstrom: Leaves a spinning electric vortex that confuses foes.
+				ResonantSurge: Three matching marks trigger a minor mono-element pulse.
+			}
+			Chaos: {
+				Damage: +30% Damage
+				Speed: +25% Movement Speed
+				Critical: +15% Crit Chance
+				Regeneration: +6 Life Regen
+				Protection: -20% Damage Taken
+				Resonance: +50% Reaction Damage
+				Mana: +50% Mana & Free Spells
+				Reckless: -15% Defense, 2x Reaction Damage
+			}
+		}
+	}
+}

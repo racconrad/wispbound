@@ -1,0 +1,57 @@
+Mods: {
+	Wispbound: {
+		NPCs.Upir.DisplayName: Upir
+		Bestiary.Upir: Vampiro carmesí sediento de sangre que desciende en picado en arco y deja gotas suspendidas que caen tras su estela.
+		Items: {
+			UpirSaber: {
+				DisplayName: Sable de upir
+				Tooltip:
+					'''
+					Alterna un tajo del sable carmesí y otro del sable de hueso
+					Roba 3 de vida al golpear y suma Deuda de sangre (máx. 60; se cobra tras 4 s sin golpear)
+					Inflige 15% más de daño con Deuda de sangre; aplica la marca Espectro
+					'''
+			}
+			LeechRevolver: {
+				DisplayName: Revólver sanguijuela
+				Tooltip:
+					'''
+					Dispara balas que roban 2 de vida y suman Deuda de sangre (vence tras 4 s sin golpear)
+					Las balas atraviesan a 1 enemigo extra con 15+ de Deuda de sangre; aplica Espectro
+					'''
+			}
+			SanguineChalice: {
+				DisplayName: Cáliz sanguíneo
+				Tooltip:
+					'''
+					Lanza chorros que roban 3 de vida y suman Deuda de sangre (vence tras 4 s sin golpear)
+					Los impactos restauran 4 de maná con Deuda de sangre; aplica la marca Espectro
+					'''
+			}
+			UpirSwarmStaff: {
+				DisplayName: Báculo de enjambre upir
+				Tooltip:
+					'''
+					Invoca crías cuyas mordidas roban 2 de vida (Deuda de sangre, 4 s) y aplican Espectro
+					Vuelan un 20% más rápido mientras tengas Deuda de sangre
+					'''
+			}
+		}
+		Projectiles: {
+			UpirBloodDrop.DisplayName: Gota de sangre suspendida
+			VampiricRound.DisplayName: Bala vampírica
+			BloodTitheBolt.DisplayName: Diezmo de sangre
+			UpirBatling.DisplayName: Cría de upir
+		}
+		Buffs: {
+			BloodDebtBuff: {
+				DisplayName: Deuda de sangre
+				Description: Sigue golpeando enemigos o pagarás la vida robada tras 4 segundos
+			}
+			UpirSwarmBuff: {
+				DisplayName: Enjambre upir
+				Description: Crías vampíricas carmesí se alimentan de tus enemigos
+			}
+		}
+	}
+}

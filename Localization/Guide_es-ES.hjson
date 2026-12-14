@@ -1,0 +1,146 @@
+Mods: {
+	Wispbound: {
+		Guide: {
+			VoidFocus:
+				'''
+				Qué: fija una retícula de Vacío sobre el enemigo más cercano al cursor.
+				Cómo: golpear al objetivo fijado inflige +20% de daño y aplica Vacío, y vuelve a fijar tras 3 segundos.
+				Consejo: combínalo con un arma de Espectro o Espora para Desgarro del alma o Putrefacción.
+				Núcleo: solo uno a la vez.
+				'''
+			ChaosDice:
+				'''
+				Qué: una mejora aleatoria que cambia cada 10 segundos.
+				Cómo: dos de las ocho tiradas afectan a las reacciones: Resonancia (+50% de daño de reacción) e Imprudencia (doble daño de reacción, -15% de defensa).
+				Consejo: fuerza reacciones mientras una de esas dos esté activa.
+				Núcleo: solo uno a la vez.
+				'''
+			ResonancePrism:
+				'''
+				Qué: refracta tus reacciones en haces de Esquirla entre grupos.
+				Cómo: +15% de daño de reacción, y cada 2 s una reacción dispara 3 haces (16 bloques) con 35% del daño y marca Esquirla.
+				Consejo: prepara reacciones en cadena sobre enemigos cercanos automáticamente.
+				Núcleo: solo uno a la vez.
+				'''
+			EchoCore:
+				'''
+				Qué: repite reacciones y deja singularidades de Vacío que atraen rivales.
+				Cómo: 25% de probabilidad de repetir una reacción de pareja; los ecos o cada 3.ª reacción crean una singularidad de 1.5 s que estalla por 35% del daño y Vacío (3 s de recarga).
+				Consejo: los ecos solo repiten reacciones de pareja.
+				Núcleo: solo uno a la vez.
+				'''
+			PrismaticCatalyst:
+				'''
+				Qué: motor de resonancia de Modo Difícil que desata novas.
+				Cómo: +25% de daño de reacción y +25% de eco; cada 3.ª reacción libera una nova de 14 bloques que aplica Estática, reinicia el enfriamiento y fuerza un eco (4 s de recarga).
+				Consejo: continúa la nova con un arma que no sea de Estática para encadenar reacciones en grupo.
+				Núcleo: solo uno a la vez.
+				'''
+			VoidHeart:
+				'''
+				Qué: las reacciones te curan y cargan un estallido defensivo de Vacío.
+				Cómo: absorbe 8 de vida y guarda 1 Carga Hueca (máx. 3, 2.5 s de recarga); los golpes fuertes las gastan para curar 12 cada una y empujar con Vacío.
+				Consejo: se acumula con la curación del Sello de Espectro.
+				Núcleo: solo uno a la vez.
+				'''
+			SpiritCharm:
+				'''
+				Qué: amuleto que reúne fuegos fae que cazan por ti.
+				Cómo: +40 de maná máximo, +8% de daño mágico y hasta 3 fuegos de Espectro (22 de daño) que atacan solos; uno se recarga cada 2,5 s.
+				Consejo: sirve a cualquier clase; con un arma que no sea de Espectro activas reacciones sin hacer nada.
+				Núcleo: solo uno a la vez.
+				'''
+			FaeSlippers:
+				'''
+				Qué: doble salto flotante que marca a los enemigos debajo de ti.
+				Cómo: +6% de velocidad, y el doble salto libera un anillo feérico de 8 bloques que aplica Espectro (3 s de recarga).
+				Consejo: salta sobre grupos para preparar Espectro antes de golpear.
+				Núcleo: solo uno a la vez.
+				'''
+			HauntForm:
+				'''
+				Qué: un eco fantasmal repite tu golpe desde detrás del enemigo.
+				Cómo: el eco inflige I 40% / II 60% / III 80% de daño, cada 0.75 / 0.6 / 0.45 s. El ataque aplica Espectro.
+				Consejo: combínalo con un arma de otra marca para reaccionar con una sola mano.
+				'''
+			SporeForm:
+				'''
+				Qué: una vaina se pega al enemigo y estalla.
+				Cómo: la vaina inflige I 50% / II 70% / III 90% de daño, cada 1 / 0.8 / 0.65 s. El ataque aplica Espora.
+				Consejo: combínalo con un arma de otra marca para reaccionar con una sola mano.
+				'''
+			ShardForm:
+				'''
+				Qué: tus golpes clavan cristales y el siguiente golpe los revienta.
+				Cómo: la rotura inflige I 60% / II 80% / III 100% de daño. El ataque aplica Esquirla.
+				Consejo: combínalo con un arma de otra marca para reaccionar con una sola mano.
+				'''
+			StaticForm:
+				'''
+				Qué: tus golpes saltan en rayo a enemigos cercanos.
+				Cómo: salta a I 2 / II 3 / III 4 enemigos con I 35% / II 50% / III 65% de daño. El ataque aplica Estática.
+				Consejo: combínalo con un arma de otra marca para reaccionar con una sola mano.
+				'''
+			VoidForm:
+				'''
+				Qué: cada cierto número de golpes una implosión atrae enemigos.
+				Cómo: se activa cada I 6 / II 5 / III 4 golpes con I 120% / II 150% / III 180% de daño. El ataque aplica Vacío.
+				Consejo: combínalo con un arma de otra marca para reaccionar con una sola mano.
+				'''
+			VanguardLens:
+				'''
+				Qué: potencia las reacciones provocadas por golpes cuerpo a cuerpo.
+				Cómo: +10% / 20% / 30% de daño de reacción (I / II / III), y cada reacción reduce 8 / 12 / 16 de armadura durante 4 s.
+				Consejo: fuerte contra enemigos con mucha defensa.
+				'''
+			MarksmanLens:
+				'''
+				Qué: potencia las reacciones provocadas por golpes a distancia.
+				Cómo: +10% / 20% / 30% de daño y de área de reacción (I / II / III), y la recarga se reduce 10 / 20 / 30 ticks (0.17 / 0.33 / 0.5 s).
+				Consejo: ideal con armas rápidas que remarcan enseguida.
+				'''
+			ArcanistLens:
+				'''
+				Qué: potencia las reacciones provocadas por golpes mágicos.
+				Cómo: +10% / 20% / 30% de daño de reacción (I / II / III), las marcas de golpes mágicos duran 25% / 50% / 75% más, y cada reacción restaura 10 / 20 / 30 de maná.
+				Consejo: permite a los magos seguir lanzando hechizos en combates largos.
+				'''
+			ShepherdLens:
+				'''
+				Qué: potencia las reacciones provocadas por invocaciones y látigos.
+				Cómo: +10% / 20% / 30% de daño de reacción (I / II / III), y cada reacción libera 1 / 2 / 3 rayos de fuego fatuo teledirigidos con 30% de su daño.
+				Consejo: los fuegos fatuos también buscan enemigos cercanos.
+				'''
+			HauntSigil:
+				'''
+				Qué: las reacciones con Espectro golpean más fuerte y te curan.
+				Cómo: +12% / 24% / 36% de daño (I / II / III), y cada reacción cura 2 de vida más 1% / 2% / 3% de la vida máxima (1 s de recarga).
+				Consejo: se acumula con la curación del Corazón del vacío.
+				'''
+			SporeSigil:
+				'''
+				Qué: las reacciones con Espora golpean más fuerte y pueden remarcar al enemigo.
+				Cómo: +12% / 24% / 36% de daño (I / II / III), y 40% / 70% / 100% de probabilidad de devolver al enemigo la marca que provocó la reacción.
+				Consejo: el siguiente golpe distinto reacciona de nuevo en cuanto termina la espera.
+				'''
+			ShardSigil:
+				'''
+				Qué: las reacciones con Esquirla golpean más fuerte y destrozan la armadura.
+				Cómo: +12% / 24% / 36% de daño (I / II / III), y cada reacción reduce 8 / 12 / 16 de armadura durante 5 s.
+				Consejo: fuerte contra enemigos con mucha defensa.
+				'''
+			StaticSigil:
+				'''
+				Qué: las reacciones con Estática golpean más fuerte y propagan la marca.
+				Cómo: +12% / 24% / 36% de daño (I / II / III), y cada reacción copia la marca que la provocó a 1 / 2 / 3 enemigos cercanos.
+				Consejo: encadena reacciones entre grupos.
+				'''
+			VoidSigil:
+				'''
+				Qué: las reacciones con Vacío golpean más fuerte y detonan de nuevo.
+				Cómo: +12% / 24% / 36% de daño (I / II / III), y un segundo después la reacción detona de nuevo con 30% / 40% / 50% de daño.
+				Consejo: no se activa mientras ya haya un eco pendiente.
+				'''
+		}
+	}
+}

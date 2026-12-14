@@ -1,0 +1,121 @@
+Mods: {
+	Wispbound: {
+		Temple: {
+			Sealed: "El pilar espera su llave: una arde, la otra calla."
+			Opened: "El día y la noche vuelven a sus pilares. El altar despierta."
+			Verse: "Bajo la piedra, el sol que no quiso ponerse sigue esperando."
+			Dormant: "El altar duerme. Los pilares del sol y la luna siguen apagados."
+		}
+		Items: {
+			SunKey: {
+				DisplayName: Llave del Sol
+				Tooltip: Una de las dos llaves del santuario del templo
+			}
+			MoonKey: {
+				DisplayName: Llave de la Luna
+				Tooltip: Una de las dos llaves del santuario del templo
+			}
+			VoidEssence: {
+				DisplayName: Esencia del Vacío
+				Tooltip: Se usa para fabricar armas huecas, baliza abisal, núcleo de eco, dados del caos, tónico del vacío, flechas huecas y equipo de resonancia de rango III
+			}
+			AbyssalBeacon: {
+				DisplayName: Baliza abisal
+				Tooltip:
+					'''
+					Invoca al Último Campeón
+					Solo se puede usar en el Abismo Hueco
+					'''
+			}
+			HollowSovereignBag: {
+				DisplayName: Bolsa del tesoro (El Último Campeón)
+				Tooltip: Clic derecho para abrir
+			}
+			VoidHeart: {
+				DisplayName: Corazón del Vacío
+				Tooltip:
+					'''
+					Aumenta la vida máxima en 20
+					Las reacciones de Resonancia curan 8 de vida y almacenan 1 Carga Hueca, hasta 3 (2.5 s de recarga)
+					Los golpes fuertes (20%+ de vida máx.) o bajar al 35% de vida gastan las cargas para curar 12 cada una y desatar una nova de Vacío de 10 bloques (18 de daño por carga, 36 en Modo Difícil)
+					'''
+			}
+			VoidReaver: {
+				DisplayName: Segadora del Vacío
+				Tooltip:
+					'''
+					Lanza una guadaña giratoria que golpea hasta 3 enemigos y regresa
+					Aplica la marca Vacío
+					'''
+			}
+			DeepSong: {
+				DisplayName: Canto abisal
+				Tooltip:
+					'''
+					Envía una nota ondulante hacia enemigos cercanos y golpea hasta 2 rivales
+					Aplica la marca Vacío
+					'''
+			}
+			HollowCrownBow: {
+				DisplayName: Arco de la Corona Hueca
+				Tooltip:
+					'''
+					Convierte las flechas en virotes del vacío
+					El tercer impacto en un enemigo lo atraviesa con la espada del Campeón
+					Aplica la marca Vacío
+					'''
+			}
+			GauntletScepter: {
+				DisplayName: Cetro del guantelete
+				Tooltip:
+					'''
+					Invoca un guantelete que da puñetazos
+					Cada tercer ataque agarra al enemigo y lo aplasta
+					Aplica la marca Vacío
+					'''
+			}
+		}
+		Buffs: {
+			GauntletBuff: {
+				DisplayName: Guantelete
+				Description: Un guantelete del Campeón lucha por ti
+			}
+		}
+		NPCs: {
+			HollowSovereign.DisplayName: El Último Campeón
+			SovereignHelmet.DisplayName: Yelmo del Último Campeón
+			SovereignShoulderL.DisplayName: Hombrera izquierda del Último Campeón
+			SovereignShoulderR.DisplayName: Hombrera derecha del Último Campeón
+			SovereignSkirt.DisplayName: Faldón del Último Campeón
+			SovereignSword.DisplayName: Espada del Último Campeón
+			SovereignGauntlet.DisplayName: Guantelete del Último Campeón
+		}
+		Bestiary: {
+			HollowSovereign: Una armadura gigante de granito sin nadie dentro, convocada por una baliza. Sus piezas se mueven solas y siguen una danza fija: el guantelete rompe el suelo y desprende escombros del muro, la espada lanza cristales o se clava en la piedra. Cada pieza que pierde libera una sombra y, al caer, la armadura se deshace como chatarra.
+		}
+		Biomes: {
+			HollowDeepBiome.DisplayName: Abismo Hueco
+		}
+		Tiles: {
+		}
+		Projectiles: {
+			VoidOrb.DisplayName: Orbe del Vacío
+			DeepNote.DisplayName: Nota abisal
+			CrownBolt.DisplayName: Virote de la corona
+			CrownSword.DisplayName: Espada de la corona
+			GauntletMinion.DisplayName: Guantelete
+			MoonGauntletMinion.DisplayName: Guantelete lunar
+			SeizeSword.DisplayName: Espada del agarre
+			VoidReaverProj.DisplayName: Guadaña del Vacío
+		}
+		WorldGen: {
+			HollowDeep: Excavando el Abismo Hueco
+			DungeonAnnex: Levantando las salas profundas de la mazmorra
+			SizeAdvice: "Wispbound te recomienda ampliamente mundos medianos y grandes para disfrutar la experiencia.\nAl incluir tantas estructuras, el mod puede generar conflictos."
+			TempleLabyrinth: Retorciendo el templo de la selva
+		}
+		Common: {
+			HollowSovereignDefeated: El Último Campeón ha caído. Las profundidades vuelven a guardar silencio.
+		}
+	}
+}

@@ -1,0 +1,121 @@
+Mods: {
+	Wispbound: {
+		Temple: {
+			Sealed: "The pillar waits for its key: one burns, the other keeps silent."
+			Opened: "Day and night return to their pillars. The altar wakes."
+			Verse: "Under the stone, the sun that would not set is still waiting."
+			Dormant: "The altar sleeps. The pillars of sun and moon are still dark."
+		}
+		Items: {
+			SunKey: {
+				DisplayName: Sun Key
+				Tooltip: One of the two keys to the temple sanctum
+			}
+			MoonKey: {
+				DisplayName: Moon Key
+				Tooltip: One of the two keys to the temple sanctum
+			}
+			VoidEssence: {
+				DisplayName: Void Essence
+				Tooltip: Crafted into Hollow weapons, Abyssal Beacon, Echo Core, Chaos Dice, Void Tonic, Hollow Arrows, and rank III resonance gear
+			}
+			AbyssalBeacon: {
+				DisplayName: Abyssal Beacon
+				Tooltip:
+					'''
+					Summons the Last Champion
+					Can only be used in the Hollow Deep
+					'''
+			}
+			HollowSovereignBag: {
+				DisplayName: Treasure Bag (The Last Champion)
+				Tooltip: Right click to open
+			}
+			VoidHeart: {
+				DisplayName: Void Heart
+				Tooltip:
+					'''
+					Increases maximum life by 20
+					Resonance reactions heal 8 life and store 1 Hollow Charge, up to 3 (2.5s cooldown)
+					Heavy hits (20%+ max life) or falling to 35% life spend charges to heal 12 each and burst a 10-tile Void nova (18 damage per charge, 36 in Hardmode)
+					'''
+			}
+			VoidReaver: {
+				DisplayName: Void Reaver
+				Tooltip:
+					'''
+					Throws a spinning scythe that hits up to 3 enemies and returns
+					Applies the Void mark
+					'''
+			}
+			DeepSong: {
+				DisplayName: Deep Song
+				Tooltip:
+					'''
+					Sends a weaving note toward nearby enemies, hitting up to 2 foes
+					Applies the Void mark
+					'''
+			}
+			HollowCrownBow: {
+				DisplayName: Hollow Crown Bow
+				Tooltip:
+					'''
+					Turns arrows into void bolts
+					The third hit on an enemy drives the Champion's sword through it
+					Applies the Void mark
+					'''
+			}
+			GauntletScepter: {
+				DisplayName: Gauntlet Scepter
+				Tooltip:
+					'''
+					Summons a gauntlet that punches
+					Every third attack seizes the enemy and crushes it
+					Applies the Void mark
+					'''
+			}
+		}
+		Buffs: {
+			GauntletBuff: {
+				DisplayName: Gauntlet
+				Description: One of the Champion's gauntlets fights for you
+			}
+		}
+		NPCs: {
+			HollowSovereign.DisplayName: The Last Champion
+			SovereignHelmet.DisplayName: Last Champion's Helm
+			SovereignShoulderL.DisplayName: Last Champion's Left Pauldron
+			SovereignShoulderR.DisplayName: Last Champion's Right Pauldron
+			SovereignSkirt.DisplayName: Last Champion's Skirt
+			SovereignSword.DisplayName: Last Champion's Sword
+			SovereignGauntlet.DisplayName: Last Champion's Gauntlet
+		}
+		Bestiary: {
+			HollowSovereign: A giant suit of granite armour with nobody inside, called by a beacon. Its pieces move on their own and follow a fixed dance: the gauntlet breaks the floor and shakes rubble from the wall, the sword throws crystal or drives itself into the stone. Every piece it loses frees a shadow, and when it falls the armour comes apart like scrap.
+		}
+		Biomes: {
+			HollowDeepBiome.DisplayName: Hollow Deep
+		}
+		Tiles: {
+		}
+		Projectiles: {
+			VoidOrb.DisplayName: Void Orb
+			DeepNote.DisplayName: Deep Note
+			CrownBolt.DisplayName: Crown Bolt
+			CrownSword.DisplayName: Crown Sword
+			GauntletMinion.DisplayName: Gauntlet
+			MoonGauntletMinion.DisplayName: Lunar Gauntlet
+			SeizeSword.DisplayName: Grip Sword
+			VoidReaverProj.DisplayName: Void Scythe
+		}
+		WorldGen: {
+			HollowDeep: Carving the Hollow Deep
+			DungeonAnnex: Raising the deeper dungeon
+			SizeAdvice: "Wispbound strongly recommends medium and large worlds for the full experience.\nWith so many structures, the mod may run into conflicts."
+			TempleLabyrinth: Winding the jungle temple
+		}
+		Common: {
+			HollowSovereignDefeated: The Last Champion falls. The deep grows quiet.
+		}
+	}
+}

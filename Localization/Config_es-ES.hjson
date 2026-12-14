@@ -1,0 +1,49 @@
+Mods: {
+	Wispbound: {
+		Configs: {
+			WispboundClientConfig: {
+				DisplayName: "Opciones visuales"
+				Headers: {
+					Bosses: "Jefes"
+					Effects: "Efectos"
+				}
+				BossIntroAnimation: {
+					Label: "Animación de entrada del jefe"
+					Tooltip: "La escena, el marco de pantalla, la sacudida y el sonido cuando aparece un jefe."
+				}
+				BossIntroTitle: {
+					Label: "Título de entrada del jefe"
+					Tooltip: "El nombre y el epíteto del jefe cuando aparece."
+				}
+				BossIntroCamera: {
+					Label: "Cámara en la entrada del jefe"
+					Tooltip: "Durante la entrada, la cámara se centra en el jefe si estás cerca de él. Solo afecta a tu pantalla."
+				}
+				BossAttackCinematics: {
+					Label: "Efectos de pantalla en ataques"
+					Tooltip: "Oscurecimiento y destello cuando un jefe cercano prepara un ataque. Los avisos sobre el jefe se mantienen."
+				}
+				BossAttackCamera: {
+					Label: "Cámara hacia el jefe"
+					Tooltip: "La cámara se inclina hacia un jefe cercano mientras prepara un ataque."
+				}
+				ParticleAmount: {
+					Label: "Cantidad de partículas"
+					Tooltip: "Porcentaje de partículas del mod que se crean. Bájalo si el juego va lento."
+				}
+				ScreenShake: {
+					Label: "Temblor de pantalla"
+					Tooltip: "Sacudidas de cámara en golpes, embestidas y momentos clave de los jefes."
+				}
+				AmbientEffects: {
+					Label: "Efectos ambientales"
+					Tooltip: "Fuegos fatuos, motas de cristales y vetas, y charcos brillantes de las cuevas."
+				}
+				ScreenFilters: {
+					Label: "Filtros de pantalla"
+					Tooltip: "Deformaciones y tintes de pantalla completa en combates contra jefes. Desactívalo en equipos modestos."
+				}
+			}
+		}
+	}
+}

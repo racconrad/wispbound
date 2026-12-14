@@ -1,0 +1,53 @@
+Mods: {
+	Wispbound: {
+		NPCs.ZmeyHatchling.DisplayName: Zmey Hatchling
+		Bestiary.ZmeyHatchling: Its three throats glow before it fans embers across the caverns of the Underworld.
+		Items.CauterizingBlade: {
+			DisplayName: Cauterizing Blade
+			Tooltip:
+				'''
+				Three-cut combo: the third comes from overhead and breaks off 3 meteor shards (40% damage)
+				Cauterizes for 5s, stopping health regeneration; your next hit consumes the seal for +60% damage; applies Static
+				'''
+		}
+		Items.TriMawFlamer: {
+			DisplayName: Tri-Maw Flamer
+			Tooltip:
+				'''
+				Fires 3 flame streams per Gel that inflict On Fire! and apply Static
+				Up close, overlapping streams hitting the same enemy deal +25% bonus damage per extra stream
+				'''
+		}
+		Items.AshTome: {
+			DisplayName: Ash Tome
+			Tooltip:
+				'''
+				Casts 3 ash motes that settle for 8s (max 12); applies Static
+				Ignite them with fire attacks or burning foes for a 200% damage eruption
+				'''
+		}
+		Items.ZmeyBroodStaff: {
+			DisplayName: Zmey Brood Staff
+			Tooltip:
+				'''
+				Summons a fire-breathing Zmey; recast to spend 1 minion slot per extra head (max 3)
+				Applies the Static mark
+				'''
+		}
+		Projectiles: {
+			CauterSwing.DisplayName: Cauterizing Cut
+			MeteorShard.DisplayName: Meteor Shard
+			HatchlingJet.DisplayName: Hatchling Fire Jet
+			Cauterized.DisplayName: Cauterized Seal
+			TriMawFlame.DisplayName: Tri-Maw Flame
+			AshMote.DisplayName: Ash Mote
+			AshEruption.DisplayName: Ash Eruption
+			ZmeyBrood.DisplayName: Zmey Brood
+			BroodFlame.DisplayName: Brood Flame
+		}
+		Buffs.ZmeyBroodBuff: {
+			DisplayName: Zmey Brood
+			Description: Your Zmey breathes fire from each of its heads
+		}
+	}
+}

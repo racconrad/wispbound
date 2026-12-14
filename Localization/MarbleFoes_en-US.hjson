@@ -1,0 +1,14 @@
+Mods: {
+	Wispbound: {
+		NPCs: {
+			PetrifiedMaiden.DisplayName: Petrified Maiden
+			MarbleSerpentHead.DisplayName: Marble Serpent
+			MarbleSerpentBody.DisplayName: Marble Serpent
+			MarbleSerpentTail.DisplayName: Marble Serpent
+		}
+		Bestiary: {
+			PetrifiedMaiden: It paces the ruins and throws chips of itself at passers-by. When it misses, it sulks.
+			MarbleSerpentHead: Carved to adorn the halls, now they burrow through the marble and burst out to bite.
+		}
+	}
+}

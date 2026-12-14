@@ -1,0 +1,57 @@
+Mods: {
+	Wispbound: {
+		NPCs: {
+			FrostWight.DisplayName: Espectro de Escarcha
+		}
+		Bestiary: {
+			FrostWight: Un espíritu invernal envuelto en pieles y escarcha. Su aliento hiela hasta los huesos y la noche acelera su paso.
+		}
+		Items: {
+			MorozkoStaff: {
+				DisplayName: Bastón de Morozko
+				Tooltip:
+					'''
+					Cada golpe añade Escarcha; 5 cargas congelan 1 s (50% de ralentización en jefes)
+					El siguiente golpe gélido lo rompe por el doble de daño; aplica Espectro
+					'''
+			}
+			IcicleSling: {
+				DisplayName: Honda de Carámbanos
+				Tooltip:
+					'''
+					Forma un carámbano en el techo sobre el cursor (o en lo alto a cielo abierto)
+					Golpea hasta 2 enemigos; aplica la marca Espectro
+					'''
+			}
+			YukiBreath: {
+				DisplayName: Aliento de Yuki
+				Tooltip:
+					'''
+					Mantén pulsado para exhalar nieve que añade cargas de Escarcha (5 congelan 1 s y rompen por x2 de daño)
+					Aplica la marca Espectro
+					'''
+			}
+			SnowMaidenStaff: {
+				DisplayName: Bastón de la Doncella de Nieve
+				Tooltip:
+					'''
+					Invoca un hada de escarcha espectral que embiste a tus enemigos
+					Aplica la marca Espectro
+					'''
+			}
+		}
+		Projectiles: {
+			FrostBreath.DisplayName: Aliento Gélido
+			FrostRime.DisplayName: Escarcha
+			IcicleDrop.DisplayName: Carámbano
+			YukiPuff.DisplayName: Aliento de Yuki
+			SpectralFae.DisplayName: Hada espectral
+		}
+		Buffs: {
+			SnowMaidenBuff: {
+				DisplayName: Hada espectral
+				Description: El hada espectral lucha a su lado
+			}
+		}
+	}
+}

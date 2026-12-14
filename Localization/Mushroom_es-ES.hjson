@@ -1,0 +1,53 @@
+Mods: {
+	Wispbound: {
+		NPCs.RingStrider.DisplayName: Zancudo de corro
+		Bestiary.RingStrider: Lleva una seta con reloj de sol en el caparazón. Sal de su círculo luminoso de esporas antes de que el tiempo se cierre sobre ti.
+		Items: {
+			ChronoCleaver: {
+				DisplayName: Hacha cronomántica
+				Tooltip:
+					'''
+					Cada tercer golpe o crítico planta un corro ralentizador de 4.5 s (máx. 3)
+					Inflige 25% más de daño a enemigos ralentizados en un corro; aplica Espora
+					'''
+			}
+			SporeRingBow: {
+				DisplayName: Arco de corro de esporas
+				Tooltip:
+					'''
+					Las flechas crean un corro ralentizador al impactar (33% de daño) y aplican Espora
+					Los disparos que cruzan un corro dividen una flecha eco (50% de daño)
+					'''
+			}
+			HourcapTome: {
+				DisplayName: Grimorio de la seta horaria
+				Tooltip:
+					'''
+					Lanza un orbe que abre un amplio corro ralentizador en el cursor (65% de daño)
+					Dañar enemigos dentro prolonga su duración hasta +2 s; aplica Espora
+					'''
+			}
+			ToadstoolDialStaff: {
+				DisplayName: Báculo del dial fúngico
+				Tooltip:
+					'''
+					Invoca un duende fúngico que orbita enemigos, traza corros ralentizadores y embiste objetivos ralentizados
+					Aplica la marca Espora
+					'''
+			}
+		}
+		Projectiles: {
+			HostileFairyRing.DisplayName: Corro temporal
+			FairyRingZone.DisplayName: Corro de brujas
+			RingSporeArrow.DisplayName: Flecha de corro de esporas
+			ChronoSporeOrb.DisplayName: Orbe cronoespora
+			RingSprite.DisplayName: Duende de corro
+		}
+		Buffs: {
+			RingSpriteBuff: {
+				DisplayName: Duende de corro
+				Description: Un duende fúngico rodea a los enemigos y traza corros de brujas ralentizadores
+			}
+		}
+	}
+}

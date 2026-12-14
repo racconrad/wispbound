@@ -1,0 +1,50 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			DebugLight: {
+				DisplayName: Debug Light
+				Tooltip: Lights the whole screen while in your inventory
+			}
+			GraniteGeodeItem: {
+				DisplayName: Granite Geode
+				Tooltip: ""
+			}
+			GraniteVeinstoneItem: {
+				DisplayName: Veined Granite
+				Tooltip: ""
+			}
+			GraniteSpireItem: {
+				DisplayName: Granite Spires
+				Tooltip: ""
+			}
+			MarbleDrumItem: {
+				DisplayName: Fallen Column Drum
+				Tooltip: ""
+			}
+			MarbleCorniceItem: {
+				DisplayName: Fallen Cornice
+				Tooltip: ""
+			}
+			MarbleSlabItem: {
+				DisplayName: Cracked Marble Slabs
+				Tooltip: ""
+			}
+			MarbleTorsoItem: {
+				DisplayName: Headless Marble Statue
+				Tooltip: ""
+			}
+			MarbleAltarItem: {
+				DisplayName: Cracked Marble Altar
+				Tooltip: ""
+			}
+			MarbleCapitalItem: {
+				DisplayName: Toppled Capital
+				Tooltip: ""
+			}
+		}
+		Tiles: {
+			MarbleRelicTile.MapEntry: Marble Relic
+			GraniteGlowstoneTile.MapEntry: Granite Glowstone
+		}
+	}
+}

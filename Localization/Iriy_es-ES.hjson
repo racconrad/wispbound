@@ -1,0 +1,136 @@
+Mods: {
+	Wispbound: {
+		Sky: {
+            Counterpoint: "Alkonost: El himno vuelve a estar completo, hermana. Sirin: Entonces que termine como empezó."
+            SolarWrath: "Alkonost: Has silenciado su canto. ¡Entonces escucha el mío!"
+            LunarLament: "Sirin: Descansa, hermana. Yo llevaré tu amanecer."
+            SunnyDay: "Alkonost cae la última y el cielo se abre: amanece un día soleado."
+            RainyDay: "Sirin cae la última y el cielo llora: empieza a llover."
+            Reunited: "Sus últimas notas se encuentran entre las nubes. Iriy queda en silencio."
+			AltarAwaken: El huevo de cristal se quiebra en lo alto. ¡Alkonost desciende envuelta en luz y Sirin envuelta en sombra!
+			AltarNeedsFeather: El altar gemelo aguarda un Huevo de Cristal.
+			AltarNeedsHardmode: El altar duerme hasta que despierten las almas del Modo Difícil.
+			GateNeedsStatic: El mecanismo emplumado solo cede ante una reacción de Resonancia Estática cercana.
+			GateNeedsSkeletron: Las plumas no se apartarán hasta que se rompa la maldición de la mazmorra.
+			GateNeedsKey: Se requiere una Llave de Pluma para abrir el sello de Iriy.
+		}
+		Tiles: {
+		}
+		NPCs: {
+			AlkonostAcolyte.DisplayName: Acólita de Alkonost
+			SirinAcolyte.DisplayName: Acólita de Sirin
+			Alkonost.DisplayName: Alkonost
+			Sirin.DisplayName: Sirin
+		}
+		Bestiary: {
+			AlkonostAcolyte: Ave dorada del coro de Iriy. Suelta plumas ligeras que ascienden antes de repicar en ondas horizontales.
+			SirinAcolyte: Ave índigo del coro de Iriy. Se posa en lo alto, marca una línea vertical y deja caer hojas de lamento a la altura de su presa.
+			Alkonost: Ave del alba y la alegría, guardiana de la puerta del día de Iriy. Nunca se posa: cuelga en lo alto, marca una línea que cruza donde estás y la recorre en picada, dejando plumas suspendidas a su paso, y enrolla su canto en una espiral que gira en sentido horario. Herida junto a su hermana, las dos cantan a una voz; si Sirin cae primero, Alkonost canta la parte que falta como furia y pica dos veces.
+			Sirin: Ave del ocaso y la pena, guardiana de la puerta de la noche de Iriy. Se mantiene baja, cerca del suelo, llorando mientras canta: sus campanas repican una tras otra, dos muros de pena se cierran desde arriba y desde abajo alrededor de un carril silencioso, y su canto espira en sentido antihorario. Si Alkonost cae primero, Sirin se detiene a llorarla y canta la parte del alba en un lamento más lento.
+		}
+		Projectiles: {
+			AlkonostNoteProj.DisplayName: Nota Dorada
+			SirinArrowProj.DisplayName: Flecha Elegíaca
+			SirinWispProj.DisplayName: Fuego Fatuo de Pena
+			AcolyteChimeFeatherProj.DisplayName: Pluma Campanilla
+			AcolyteLamentBladeProj.DisplayName: Hoja de Lamento
+			AcolyteOmenProj.DisplayName: Pluma de presagio
+			JoyNoteProj.DisplayName: Canto de Alegría
+			DawnChordProj.DisplayName: Coro del Alba
+			JoyGlissandoProj.DisplayName: Glissando Ascendente
+			SorrowTearProj.DisplayName: Cadencia de Pesar
+			SorrowDirgeProj.DisplayName: Canto de Tristeza
+			SorrowBellProj.DisplayName: Campana Crepuscular
+		}
+		Buffs: {
+			JoyfulLiftBuff: {
+				DisplayName: Impulso Alegre
+				Description: Elevado por armonía dorada: +12% de velocidad de movimiento y caída lenta
+			}
+			RaptureDazeBuff: {
+				DisplayName: Éxtasis Ligero
+				Description: Embriagado por la alegría de Alkonost: flotas hacia arriba salvo que mantengas Abajo
+			}
+			SorrowWeightBuff: {
+				DisplayName: Peso del Pesar
+				Description: Agobiado por la elegía de Sirin: mayor gravedad y -12% de velocidad de movimiento
+			}
+		}
+		Items: {
+			ChoralFeather: {
+				DisplayName: Huevo de Cristal
+				Tooltip:
+					'''
+					Dos canciones duermen bajo el cristal
+					Úsalo a cielo abierto en Modo Difícil para invocar a Alkonost y Sirin
+					'''
+			}
+			IriyWings: {
+				DisplayName: Alas de Iriy
+				Tooltip:
+					'''
+					Permite volar y caer lentamente
+					Al despegar o llegar al 15% de vuelo lanza una ráfaga descendente de 9 bloques por 60 de daño que empuja y aplica Estática (3 s de recarga)
+					'''
+			}
+			DownfeatherCloak: {
+				DisplayName: Manto de Plumón
+				Tooltip:
+					'''
+					Otorga caída controlada y anula el daño por caída
+					Pulsar dos veces una dirección lanza una embestida breve e invulnerable que daña (60) y aplica Espectro a los enemigos que atraviesa y deja un rastro de plumas luminosas (1.2 s de recarga)
+					'''
+			}
+			FulminantPlume: {
+				DisplayName: Pluma Fulminante
+				Tooltip:
+					'''
+					+20% de daño de reacciones de Resonancia en el aire
+					Las reacciones Estáticas recuperan 25% de tiempo de vuelo y otorgan +20% de velocidad durante 4 segundos (1 s de recarga)
+					'''
+			}
+			StaticTuningFork: {
+				DisplayName: Diapasón Estático
+				Tooltip:
+					'''
+					Cada 3.er golpe moviéndote rápido toca un acorde que aplica Estática y salta a 3 enemigos cercanos (12 bloques) por 45 de daño y Estática (1.5 s de recarga)
+					'''
+			}
+			ChoralPlume: {
+				DisplayName: Pluma de Coro
+				Tooltip: Se usa para fabricar el Arpa de Alkonost y la Elegía de Sirin
+			}
+			TwinChoirCharm: {
+				DisplayName: Amuleto del Coro Gemelo
+				Tooltip:
+					'''
+					Ascendiendo: +15% de velocidad y +15% de daño de reacción; descendiendo o en tierra: +8 de defensa y 8% menos de daño recibido
+					Al invertir dirección en el aire (2.5 s de recarga): subir a bajar cura 15 de vida e impulsa; bajar a subir emite una onda Estática de 12 bloques por 70 de daño
+					'''
+			}
+			AlkonostHarp: {
+				DisplayName: Arpa de Alkonost
+				Tooltip:
+					'''
+					Toca notas doradas ascendentes que aplican marcas Estáticas
+					Las notas a menos de 8 bloques trazan un acorde resonante (65% de daño)
+					'''
+			}
+			SirinDirgeBow: {
+				DisplayName: Elegía de Sirin
+				Tooltip:
+					'''
+					Convierte flechas de madera en saetas descendentes que aplican marcas Estáticas
+					Al impactar se divide en dos fuegos fatuos de pesar (55% de daño)
+					'''
+			}
+			IriyDuoBag: {
+				DisplayName: Bolsa del Tesoro (Alkonost y Sirin)
+				Tooltip: Clic derecho para abrir
+			}
+		}
+		Projectiles: {
+			DownfeatherProj.DisplayName: Plumón Luminoso
+		}
+	}
+}

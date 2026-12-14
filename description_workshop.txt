@@ -1,0 +1,31 @@
+[h1]Wispbound[/h1]
+Spirits wake in your world: elemental guardians, a boss that hides in the dark, new creatures, fairies and livelier caves.
+
+[h2]Seven Guardians[/h2]
+Peaceful until you give them a reason to fight, each with its own attacks and loot.
+[list]
+[*][b]Forest[/b]: among the giant trees
+[*][b]Ocean[/b]: on the shore after midnight
+[*][b]Desert[/b]: at the oases on clear days
+[*][b]Storm[/b]: in hardmode, when it rains
+[*][b]Will-o'-Wisp[/b]: roaming the Underworld
+[*][b]Crystal[/b]: in the widest caverns
+[*][b]Threshold[/b]: at the mouth of the Underworld
+[/list]
+
+[h2]Creatures[/h2]
+[list]
+[*][b]Shrouded Lanternist[/b] (boss): summon it at night with the Extinguished Lantern (6 Spirit Essence, 5 Veil Shard, 1 Torch).
+[*][b]Knocker[/b]: an undead miner in the lower caverns, after the Eye of Cthulhu.
+[*][b]Veil Wanderer[/b]: a little hooded ghost of the Spirit Veil. It does no harm.
+[*][b]Fairies[/b]: catch the kind ones, beware the others.
+[/list]
+
+[h2]Also[/h2]
+[list]
+[*][b]Resonance[/b]: hit an enemy with two different weapon marks to trigger a reaction.
+[*]New attacks for vanilla bosses.
+[*]Richer granite, marble and moss caves (new worlds only).
+[/list]
+
+Requires [b]Luminance[/b]. English and Spanish.

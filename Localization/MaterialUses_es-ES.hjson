@@ -1,0 +1,122 @@
+Mods: {
+	Wispbound: {
+		Projectiles.WispiteFlame.DisplayName: Fuego fatuo de wispita
+		Items: {
+			HauntTonic: {
+				DisplayName: Tónico espectral
+				Tooltip: Cada cuarto golpe que no sea de un esbirro aplica la marca Espectro. Sustituye a cualquier otro tónico elemental
+			}
+			SporeTonic: {
+				DisplayName: Tónico de esporas
+				Tooltip: Cada cuarto golpe que no sea de un esbirro aplica la marca Espora. Sustituye a cualquier otro tónico elemental
+			}
+			ShardTonic: {
+				DisplayName: Tónico de esquirlas
+				Tooltip: Cada cuarto golpe que no sea de un esbirro aplica la marca Esquirla. Sustituye a cualquier otro tónico elemental
+			}
+			StaticTonic: {
+				DisplayName: Tónico de estática
+				Tooltip: Cada cuarto golpe que no sea de un esbirro aplica la marca Estática. Sustituye a cualquier otro tónico elemental
+			}
+			VoidTonic: {
+				DisplayName: Tónico del vacío
+				Tooltip: Cada cuarto golpe que no sea de un esbirro aplica la marca Vacío. Sustituye a cualquier otro tónico elemental
+			}
+			WispArrow: {
+				DisplayName: Flecha de fuego fatuo
+				Tooltip:
+					'''
+					Tras medio segundo, se desvía ligeramente hacia un enemigo cercano
+					Aplica la marca Espectro
+					'''
+			}
+			SporeArrow: {
+				DisplayName: Flecha de esporas
+				Tooltip:
+					'''
+					Al golpear a un enemigo, libera una breve nube de esporas
+					Aplica la marca Espora
+					'''
+			}
+			FacetArrow: {
+				DisplayName: Flecha facetada
+				Tooltip:
+					'''
+					Se divide en dos esquirlas al chocar con un bloque
+					Aplica la marca Esquirla
+					'''
+			}
+			StaticArrow: {
+				DisplayName: Flecha estática
+				Tooltip:
+					'''
+					Atraviesa a 1 enemigo adicional y suelta chispas al impactar
+					Aplica la marca Estática
+					'''
+			}
+			HollowArrow: {
+				DisplayName: Flecha hueca
+				Tooltip:
+					'''
+					Ignora 8 puntos de defensa del enemigo
+					Aplica la marca Vacío
+					'''
+			}
+			WispiteHelmet: {
+				DisplayName: Casco de wispita
+				Tooltip: Probabilidad de golpe crítico cuerpo a cuerpo +7%
+				SetBonus: Daño cuerpo a cuerpo +10%. Los golpes sueltan un fuego fatuo contra el enemigo más cercano
+			}
+			WispiteBreastplate: {
+				DisplayName: Peto de wispita
+				Tooltip: Daño cuerpo a cuerpo +8%
+			}
+			WispiteGreaves: {
+				DisplayName: Grebas de wispita
+				Tooltip: Velocidad de ataque cuerpo a cuerpo +10%
+			}
+			WispiteAxe: {
+				DisplayName: Hacha de wispita
+				Tooltip: Aplica la marca Espectro
+			}
+			WispiteHammer: {
+				DisplayName: Martillo de wispita
+				Tooltip: Aplica la marca Espectro
+			}
+		}
+		Buffs: {
+			HauntTonicBuff: {
+				DisplayName: Tónico espectral
+				Description: Cada cuarto golpe que no sea de un esbirro aplica la marca Espectro
+			}
+			SporeTonicBuff: {
+				DisplayName: Tónico de esporas
+				Description: Cada cuarto golpe que no sea de un esbirro aplica la marca Espora
+			}
+			ShardTonicBuff: {
+				DisplayName: Tónico de esquirlas
+				Description: Cada cuarto golpe que no sea de un esbirro aplica la marca Esquirla
+			}
+			StaticTonicBuff: {
+				DisplayName: Tónico de estática
+				Description: Cada cuarto golpe que no sea de un esbirro aplica la marca Estática
+			}
+			VoidTonicBuff: {
+				DisplayName: Tónico del vacío
+				Description: Cada cuarto golpe que no sea de un esbirro aplica la marca Vacío
+			}
+		}
+		Projectiles: {
+			WispArrowProjectile.DisplayName: Flecha de fuego fatuo
+			SporeArrowProjectile.DisplayName: Flecha de esporas
+			FacetArrowProjectile.DisplayName: Flecha facetada
+			StaticArrowProjectile.DisplayName: Flecha estática
+			HollowArrowProjectile.DisplayName: Flecha hueca
+			SporeArrowPuff.DisplayName: Nube de esporas
+			FacetArrowSplinter.DisplayName: Esquirla de flecha
+		}
+		RecipeGroups: {
+			EvilChunk: Trozo podrido o vértebra
+		}
+	}
+}

@@ -1,0 +1,36 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			SporeGland: {
+				DisplayName: Glándula de esporas
+				Tooltip:
+					'''
+					Se usa para fabricar armas de la ciénaga, llave de compuerta, dados del caos, núcleo de eco y tónico de esporas
+					También sirve para flechas de esporas, lentes y sellos de rango I y esmeraldas
+					'''
+			}
+			BloomcapLauncher: {
+				DisplayName: Lanzador de esporas
+				Tooltip:
+					'''
+					Lanza vainas en arco que estallan en nubes de esporas (40% de daño)
+					Aplica la marca Espora
+					'''
+			}
+			BogLash: {
+				DisplayName: Látigo de ciénaga
+				Tooltip:
+					'''
+					6 de daño de marca para invocaciones; tus invocaciones atacan al objetivo
+					Aplica la marca Espora
+					'''
+			}
+		}
+		Projectiles: {
+			SporePod.DisplayName: Vaina de esporas
+			SporeCloud.DisplayName: Nube de esporas
+			FriendlySporeCloud.DisplayName: Nube de esporas
+			BogLashWhip.DisplayName: Látigo de ciénaga
+		}
+	}
+}

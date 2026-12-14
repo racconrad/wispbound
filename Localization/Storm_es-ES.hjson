@@ -1,0 +1,59 @@
+Mods: {
+	Wispbound: {
+		Biomes: {
+			StormBiome.DisplayName: Islas de cristal tormentoso
+		}
+		WorldGen: {
+			Storm: Elevando las islas de cristal tormentoso
+		}
+		Tiles: {
+		}
+		Items: {
+			StormShard: {
+				DisplayName: Fragmento de tormenta
+				Tooltip:
+					'''
+					Se usa para fabricar equipo de tormenta y celeste, pluma coral, prisma de resonancia y dados del caos
+					También sirve para tónico de estática, flechas estáticas, sellos de rango II, nube en una botella y zafiros
+					'''
+			}
+			Thunderfork: {
+				DisplayName: Horquilla del trueno
+				Tooltip:
+					'''
+					Cada tercera estocada dispara un rayo de electricidad estática
+					Aplica la marca Estática
+					'''
+			}
+			CloudCaller: {
+				DisplayName: Invocanubes
+				Tooltip:
+					'''
+					Invoca una nube tormentosa que lanza rayos estáticos desde arriba
+					Aplica la marca Estática
+					'''
+			}
+		}
+		Buffs: {
+			StormCloudBuff: {
+				DisplayName: Nube tormentosa
+				Description: Una nube tormentosa combate a tu lado
+			}
+		}
+		NPCs: {
+			GaleWisp.DisplayName: Espíritu del vendaval
+			StormManta.DisplayName: Mantarraya de tormenta
+		}
+		Bestiary: {
+			GaleWisp: Un espíritu del viento que evita el contacto directo y conjura ráfagas capaces de empujar enemigos y desviar sus proyectiles.
+			StormManta: Esta cazadora de alas anchas cruza el cielo en línea recta dejando cargas suspendidas que descargan rayos verticales una tras otra.
+		}
+		Projectiles: {
+			ThunderforkProj.DisplayName: Horquilla del trueno
+			StormCloud.DisplayName: Nube tormentosa
+			StaticBolt.DisplayName: Rayo estático
+			StaticBoltSummon.DisplayName: Rayo estático
+			StaticBoltHostile.DisplayName: Rayo estático
+		}
+	}
+}

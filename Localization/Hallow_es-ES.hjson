@@ -1,0 +1,55 @@
+Mods: {
+	Wispbound: {
+		NPCs.ZharPtitsa.DisplayName: Zhar-ptitsa
+		Bestiary.ZharPtitsa: Un ave de fuego radiante de la Bendición cuyas plumas desprendidas flotan en el aire antes de regresar veloces hacia sus alas.
+		Items: {
+			PlumeSabre: {
+				DisplayName: Sable de pluma
+				Tooltip:
+					'''
+					Traza un arco que deja plumas caídas; aplica la marca Esquirla
+					Pasa sobre las plumas para relanzar filos perforantes (3 impactos, +35% de daño)
+					'''
+			}
+			QuillLongbow: {
+				DisplayName: Arco largo de cálamo
+				Tooltip:
+					'''
+					Convierte las flechas en cálamos que dejan plumas al impactar; aplica Esquirla
+					Recoge plumas para relanzar cálamos guiados (+25% prob. crítica, +35% de daño)
+					'''
+			}
+			FirebirdCenser: {
+				DisplayName: Incensario del ave de fuego
+				Tooltip:
+					'''
+					Lanza dos chispas en espiral que dejan una pluma al disiparse; aplica Esquirla
+					Recoge plumas para recuperar 6 de maná y relanzar una pluma explosiva (+35% de daño)
+					'''
+			}
+			ZharPerchStaff: {
+				DisplayName: Báculo de percha zhar
+				Tooltip:
+					'''
+					Invoca un polluelo que embiste enemigos y muda plumas cada 2 golpes; aplica Esquirla
+					Recoge sus plumas para relanzar proyectiles guiados a través de muros (+35% de daño)
+					'''
+			}
+		}
+		Projectiles: {
+			MoltedPlume.DisplayName: Pluma mudada
+			FallenFeather.DisplayName: Pluma caída
+			RelaunchedFeather.DisplayName: Pluma relanzada
+			PlumeSlash.DisplayName: Tajo de pluma
+			QuillArrow.DisplayName: Flecha cálamo
+			PlumeSpark.DisplayName: Chispa de pluma
+			ZharChick.DisplayName: Polluelo de zhar-ptitsa
+		}
+		Buffs: {
+			ZharChickBuff: {
+				DisplayName: Polluelo de zhar-ptitsa
+				Description: Un polluelo de ave de fuego embiste a los enemigos y muda plumas relanzables
+			}
+		}
+	}
+}

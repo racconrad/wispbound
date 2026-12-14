@@ -1,0 +1,61 @@
+Mods: {
+	Wispbound: {
+		NPCs.Knocker.DisplayName: Knocker
+		Bestiary.Knocker: Un minero que el derrumbe y la lava no lograron detener. Golpea con su puño de roca y arranca piedras del suelo para lanzarlas.
+		Items: {
+			KnockerMaul: {
+				DisplayName: Maza del knocker
+				Tooltip:
+					'''
+					Al golpear desprende rocas del techo (40% de daño) sobre hasta 3 enemigos cercanos (10 bloques)
+					Aplica la marca Esquirla
+					'''
+			}
+			MinersLampBlaster: {
+				DisplayName: Escopeta de lámpara minera
+				Tooltip:
+					'''
+					Convierte cada bala en 4 perdigones luminosos
+					Los enemigos alcanzados brillan y reciben 10% más de daño de ti por 4 s; aplica Esquirla
+					'''
+			}
+			EchoStaff: {
+				DisplayName: Báculo de eco
+				Tooltip:
+					'''
+					Emite un pulso de sonar que atraviesa muros hasta 30 bloques de distancia
+					Los enemigos con eco quedan perfilados 4 s (+10% prob. crítica); aplica Esquirla
+					'''
+			}
+			KnockerCrewWhistle: {
+				DisplayName: Silbato de la cuadrilla de knockers
+				Tooltip:
+					'''
+					Invoca a un knocker que excava la roca y emerge para golpear con su pico
+					Aplica la marca Esquirla
+					'''
+			}
+		}
+		Projectiles: {
+			MaulRock.DisplayName: Roca de la maza
+			KnockerRock.DisplayName: Roca del knocker
+			LampPellet.DisplayName: Perdigón luminoso
+			EchoRing.DisplayName: Pulso de sonar
+			KnockerCrewMiner.DisplayName: Minero de la cuadrilla de knockers
+		}
+		Buffs: {
+			Revealed: {
+				DisplayName: Revelado
+				Description: Recibe un 10 % más de daño del jugador que lo iluminó
+			}
+			Echoed: {
+				DisplayName: Con eco
+				Description: Visible a través de paredes, con 10 puntos porcentuales más de probabilidad de recibir golpes críticos
+			}
+			KnockerCrewBuff: {
+				DisplayName: Cuadrilla de knockers
+				Description: Los knockers excavan en la roca para atacar a los enemigos con sus picos
+			}
+		}
+	}
+}

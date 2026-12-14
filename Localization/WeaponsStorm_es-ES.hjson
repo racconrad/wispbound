@@ -1,0 +1,56 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			KamaitachiSickle: {
+				DisplayName: Hoz Kamaitachi
+				Tooltip:
+					'''
+					Clic derecho embiste 12 bloques hacia delante (1.25 s de recarga)
+					Tres cortes de viento rebanan el recorrido 0.4 s después; aplica Estática
+					'''
+			}
+			LightningRod: {
+				DisplayName: Pararrayos
+				Tooltip:
+					'''
+					Dispara varas que se clavan (máx. 3 por enemigo, 6 en total); aplica Estática
+					Con 3 o más clavadas, un rayo salta cada segundo durante 3 s (150% de daño)
+					'''
+			}
+			GroundCoil: {
+				DisplayName: Bobina de tierra
+				Tooltip:
+					'''
+					Correr acumula carga (hasta +140% de daño y 37.5 bloques de alcance); detenerse la descarga
+					Aplica la marca Estática
+					'''
+			}
+			RaijuStaff: {
+				DisplayName: Bastón del raiju
+				Tooltip:
+					'''
+					Invoca un solo raiju que salta hecho rayo entre enemigos; aplica la marca Estática
+					Cada espacio de invocación extra sube su nivel (+20 de daño)
+					Nivel 2: truenos. Nivel 3: más saltos y rayos ramificados
+					Nivel 4: el trueno cae sobre todos los que toca
+					'''
+			}
+		}
+		Projectiles: {
+			KamaitachiCut.DisplayName: Corte de viento
+			LightningRodShot.DisplayName: Vara pararrayos
+			RodArc.DisplayName: Rayo de las varas
+			GroundArc.DisplayName: Arco de tierra
+			RaijuMinion.DisplayName: Raiju
+			RaijuCharge.DisplayName: Carga del raiju
+			RaijuArc.DisplayName: Rayo ramificado
+			RaijuStrike.DisplayName: Golpe del raiju
+		}
+		Buffs: {
+			RaijuBuff: {
+				DisplayName: Raiju
+				Description: Un raiju salta entre tus enemigos convertido en rayo
+			}
+		}
+	}
+}

@@ -1,0 +1,93 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			PilgrimBlade: {
+				DisplayName: Pilgrim Blade
+				Tooltip:
+					'''
+					Every third swing looses a wisp flame
+					Applies the Haunt mark
+					'''
+			}
+			VowBow: {
+				DisplayName: Vow Bow
+				Tooltip:
+					'''
+					Wooden arrows pierce one enemy and leave a wisp flame
+					Applies the Haunt mark
+					'''
+			}
+			BeadWhip: {
+				DisplayName: Bead Whip
+				Tooltip:
+					'''
+					Every fourth minion hit on the whipped enemy knocks a bouncing bead loose
+					Applies the Haunt mark
+					'''
+			}
+			LanternHook: {
+				DisplayName: Lantern Hook
+				Tooltip: Leaves a light where it latches
+			}
+			MonkRosary: {
+				DisplayName: Monk Rosary
+				Tooltip:
+					'''
+					8% increased melee speed
+					Looses a wisp flame at nearby enemies
+					The Wispite set adds one flame
+					'''
+			}
+			AsceticRosary: {
+				DisplayName: Ascetic Rosary
+				Tooltip:
+					'''
+					12% increased melee speed and autoswing
+					Stronger wisp flames that apply the Haunt mark
+					'''
+			}
+			EnlightenedRosary: {
+				DisplayName: Enlightened Rosary
+				Tooltip:
+					'''
+					12% increased melee damage and speed
+					Fire Gauntlet effects
+					Two strong wisp flames that apply the Haunt mark
+					'''
+			}
+			PilgrimKnot: {
+				DisplayName: Pilgrim Knot
+				Tooltip:
+					'''
+					10% increased whip range and speed
+					Whip hits loose a wisp flame
+					'''
+			}
+			AsceticKnot: {
+				DisplayName: Ascetic Knot
+				Tooltip:
+					'''
+					15% increased whip range and speed
+					+1 minion slot
+					The wisp flame applies the Haunt mark
+					'''
+			}
+			EnlightenedKnot: {
+				DisplayName: Enlightened Knot
+				Tooltip:
+					'''
+					20% increased whip range and speed
+					+2 minion slots, 15% increased summon damage and knockback
+					Whip hits loose two wisp flames
+					'''
+			}
+		}
+		Projectiles: {
+			VowArrow.DisplayName: Vow Arrow
+			BeadWhipLash.DisplayName: Bead Whip
+			WhipBead.DisplayName: Bead
+			LanternHookHead.DisplayName: Lantern Hook
+			LanternGlow.DisplayName: Lantern Light
+		}
+	}
+}

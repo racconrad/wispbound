@@ -1,0 +1,55 @@
+Mods: {
+	Wispbound: {
+		NPCs.Likho.DisplayName: Lijo
+		Bestiary.Likho: Espíritu tuerto de la desventura cuya mirada maldita se divide hacia los lados en cuanto se acerca a su presa.
+		Tiles.EvilEyeBook.MapEntry: Libro del mal de ojo
+		Items: {
+			LikhoCleaver: {
+				DisplayName: Hendidora de Lijo
+				Tooltip:
+					'''
+					Aplica Infortunio 5 s (-30% daño enemigo; tus golpes rebotan a 14 bloques con 45% de daño)
+					Cada tercer golpe sobre un enemigo con Infortunio es crítico garantizado; aplica Vacío
+					'''
+			}
+			JinxMusket: {
+				DisplayName: Mosquete de maldición
+				Tooltip:
+					'''
+					Dispara balas que aplican Infortunio 5 s (-30% daño enemigo; tus golpes rebotan a 14 bloques)
+					Los tiros que chocan con muros rebotan hacia enemigos cercanos con +20% de daño; aplica Vacío
+					'''
+			}
+			EvilEyeTome: {
+				DisplayName: Tomo del mal de ojo
+				Tooltip:
+					'''
+					Lanza un ojo que aplica Infortunio 5 s y permanece 1.5 s sobre el enemigo alcanzado
+					El ojo dispara rayos malditos (50% de daño) a enemigos cercanos; aplica la marca Vacío
+					'''
+			}
+			LikhoGazeStaff: {
+				DisplayName: Báculo de la mirada de Lijo
+				Tooltip:
+					'''
+					Invoca un familiar tuerto cuyos rayos malditos aplican Infortunio 5 s y Vacío
+					Dispara un rayo extra cada vez que Infortunio rebota (0.4 s mínimo entre disparos)
+					'''
+			}
+		}
+		Projectiles: {
+			LikhoGlanceBolt.DisplayName: Mirada maldita
+			MisfortuneRicochet.DisplayName: Rebote de infortunio
+			JinxSlug.DisplayName: Bala de maldición
+			EvilEyeOrb.DisplayName: Mal de ojo
+			LikhoFamiliar.DisplayName: Familiar de Lijo
+			LikhoHexBolt.DisplayName: Rayo maldito
+		}
+		Buffs: {
+			LikhoFamiliarBuff: {
+				DisplayName: Familiar de Lijo
+				Description: Un espíritu tuerto del infortunio vigila a tus enemigos
+			}
+		}
+	}
+}

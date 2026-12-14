@@ -1,0 +1,257 @@
+Mods: {
+	Wispbound: {
+		WorldGen: {
+			MoonBlessing: La Sacerdotisa de la Luna: «La luna bendice este mundo»
+			MoonFall: La luna ha caído
+		}
+
+		NPCs: {
+			UnfinishedTale.DisplayName: El Oráculo
+			SunkenForeman.DisplayName: El Capataz Hundido
+			OneEyedLikho.DisplayName: Likho la Tuerta
+			KoscheiDeathless.DisplayName: Koschéi el Inmortal
+			BabaYaga.DisplayName: Baba Yaga
+			ZmeyGorynych.DisplayName: Zmey Gorynych
+			Vodyanoy.DisplayName: Vodianói, Señor del Remolino
+			MoonPriestess: {
+				DisplayName: Sacerdotisa de la Luna
+				TownNPCMood.NoHome: La luna tampoco tiene casa, pero yo la necesito.
+			}
+		}
+		Keybinds: {
+			MoonRelease.DisplayName: Soltar la marea lunar
+		}
+		Buffs: {
+			MoonOwlBuff: {
+				DisplayName: Búho lunar
+				Description: La lechuza lunar lucha por ti
+			}
+			MoonDrowsyBuff: {
+				DisplayName: Sueño lunar
+				Description: Recibe 15% más de daño
+			}
+			LunarChallengeBuff: {
+				DisplayName: Desafío lunar
+				Description: El próximo jefe llegará bajo la luna
+			}
+			OracleBookBuff: {
+				DisplayName: Tomo errante
+				Description: Un libro maldito te lleva a cuestas
+			}
+		}
+		Bestiary: {
+			UnfinishedTale: Un libro maldito que escribe tu destino con tinta y lo cumple. La maldad del mundo le presta sus colmillos.
+			SunkenForeman: El capataz de una mina que se inundó con su cuadrilla dentro. Sigue derrumbando el techo sobre quien baja.
+			OneEyedLikho: La desdicha en persona. Con su único ojo mira a quien va a arruinar.
+			KoscheiDeathless: Guardó su muerte dentro de una aguja, dentro de un huevo. Hay que matarlo dos veces.
+			BabaYaga: Vuela en su mortero por la selva y golpea con la maza a quien no se aparta.
+			ZmeyGorynych: Un dragón de tres cabezas que respira por turnos para no dejar un momento de paz.
+			Vodyanoy: El viejo de las aguas. Quien llama con la caracola recibe la marea entera.
+			MoonPriestess: Recoge los tributos que la luna reclama y devuelve su bendición sobre el acero.
+		}
+		Items: {
+			MoonSovereignSigil: {
+				DisplayName: Emblema del Señor lunar
+				Tooltip: "Las mareas lunares liberadas estallan en un golpe sobre los enemigos cercanos\nPlenitud usa todo tu daño reciente, Filo suma 10% y Cosecha y Guardia dan 20% de daño"
+			}
+			EclipseScythe: {
+				DisplayName: Guadaña del eclipse
+				Tooltip: "Cada tajo lanza un eclipse que vuelve a la mano\nCada tercer tajo abre un eclipse en el cursor que atrae a los enemigos y estalla"
+			}
+			HighTideBow: {
+				DisplayName: Arco de la marea alta
+				Tooltip: "Cada tercer disparo lanza una ola que atraviesa paredes y enemigos"
+			}
+			BrokenMoonTome: {
+				DisplayName: Tomo de la luna rota
+				Tooltip: "Hace caer un trozo de luna sobre el cursor\nAl romperse, sus fragmentos persiguen enemigos"
+			}
+			GreatOwlStaff: {
+				DisplayName: Báculo de la gran lechuza
+				Tooltip: "Invoca una gran lechuza que lanza dos fragmentos\nCada cuarta vez cae en picada sobre su presa"
+			}
+			WorldMirror: {
+				DisplayName: Espejo del mundo
+				Tooltip: "Abre el mapa; clic derecho para viajar a cualquier punto\nEspera de 30 s. No funciona mientras haya un jefe"
+			}
+			MoonMirror: {
+				DisplayName: Espejo lunar
+				Tooltip: "Te devuelve al sitio donde moriste por última vez"
+			}
+			TributeLantern: {
+				DisplayName: Linterna del tributo
+				Tooltip: "Un solo uso\nLos jefes pagan un 25% más de tributos"
+			}
+			TideSeal: {
+				DisplayName: Sello de marea
+				Tooltip: "Un solo uso\nTus mareas lunares se llenan un 25% más rápido"
+			}
+			BlueMoonLantern: {
+				DisplayName: Farol de la luna azul
+				Tooltip: "Llama a la luna azul\nSolo de noche"
+			}
+			StarNightChime: {
+				DisplayName: Campanilla estelar
+				Tooltip: "Llama a la noche de estrellas\nSolo de noche"
+			}
+			MoonBow: {
+				DisplayName: Arco de la marea
+				Tooltip: "Cada quinto disparo hace caer una lluvia de luz sobre el cursor"
+			}
+			MoonTome: {
+				DisplayName: Tomo de la luna llena
+				Tooltip: "Lanza una luna que crece y estalla"
+			}
+			MoonOwlStaff: {
+				DisplayName: Báculo de la lechuza lunar
+				Tooltip: "Invoca una lechuza que lanza fragmentos de luna"
+			}
+			OracleBookKey: {
+				DisplayName: Tomo errante
+				Tooltip: "Invoca un libro maldito como montura\nTe lleva de pie, flotando sobre el suelo\nMantén saltar en el aire para planear como una alfombra voladora"
+			}
+			RottenBookmark: {
+				DisplayName: Marcapáginas podrido
+				Tooltip: "Tus golpes envenenan al enemigo\nCada quinto golpe a un enemigo envenenado estalla en tinta podrida\nLo suelta el Oráculo en mundos con Corrupción"
+			}
+			BleedingBookmark: {
+				DisplayName: Marcapáginas sangrante
+				Tooltip: "Tus golpes te devuelven un poco de vida\nLo suelta el Oráculo en mundos con Carmesí"
+			}
+			TornPage: {
+				DisplayName: Página maldita
+				Tooltip: "Invoca al Oráculo\nTras el Ojo de Cthulhu"
+			}
+			LunarTribute: {
+				DisplayName: Tributo lunar
+				Tooltip: Lo sueltan los jefes. La Sacerdotisa de la Luna te explica su uso
+			}
+			MoonCrescentBlade: {
+				DisplayName: Bendición lunar
+				Tooltip: Cada tajo lanza una luna creciente
+			}
+			LunarChallenge: {
+				DisplayName: Desafío lunar
+				Tooltip: "El próximo jefe que invoques llegará en su versión lunar\nMás vida, más daño y un anillo de proyectiles\nPaga más tributos"
+			}
+			CrackedMineLamp: {
+				DisplayName: Lámpara de mina agrietada
+				Tooltip: "Invoca al Capataz Hundido\nTras Esqueletrón, bajo tierra"
+			}
+			ClosedEyeAmulet: {
+				DisplayName: Amuleto del ojo cerrado
+				Tooltip: "Invoca a Likho la Tuerta\nModo difícil, de noche"
+			}
+			NeedleEgg: {
+				DisplayName: Huevo de la aguja
+				Tooltip: "Invoca a Koschéi el Inmortal\nTras los tres jefes mecánicos, de noche"
+			}
+			YagaMortar: {
+				DisplayName: Mortero de Yaga
+				Tooltip: "Invoca a Baba Yaga\nTras los tres jefes mecánicos, en la jungla"
+			}
+			GorynychHorn: {
+				DisplayName: Cuerno de Gorynych
+				Tooltip: "Invoca a Zmey Gorynych\nTras Plantera"
+			}
+			DrownedConch: {
+				DisplayName: Caracola ahogada
+				Tooltip: "Invoca a Vodianói\nTras los tres jefes mecánicos, en el océano"
+			}
+		}
+		Tale: {
+			Opening: "Prólogo. Abriste el libro, y ya está escrito cómo terminas."
+			InkRain: "Lloverá tinta sobre ti."
+			Inkwell: "El tintero se desborda."
+			Chapter1: "Capítulo II: Las páginas. Cada hoja que arrancaste vuelve por ti."
+			PageStorm: "Las hojas volarán a buscarte."
+			Bite: "Y el libro tendrá hambre."
+			Chapter2: "Capítulo III: La maldición. El mundo presta sus colmillos a la historia."
+			Chapter3: "Capítulo final. Solo queda la última página."
+			FirstCurseCorrupt: "De la tierra podrida brotará la tinta."
+			SecondCurseCorrupt: "La tinta se pudre y te busca."
+			FirstCurseCrimson: "De la carne herida brotará la tinta."
+			SecondCurseCrimson: "La tinta sangra y te busca."
+			Ending: "Esto no estaba escrito."
+		}
+		Moon: {
+			TransmuteName: Transmutación lunar
+			Transmute: Transmutar
+			TransmuteHint: "Se convertirá en {0}."
+			Transmuted: La luna lo ha transformado. Tómalo.
+			ClickMap: Clic derecho para viajar
+			NotOwned: No lo tienes
+			Arrived: "{0} ha descendido con la luna."
+			Currency: Tributo lunar
+			Favor: "La luna favorece {0} esta noche: +25% a sus reacciones."
+			Eclipse: ¡Eclipse!
+			BloodTide: ¡La marea de sangre sube!
+			BlessingButton: Bendición lunar
+			PanelTitle: Bendición lunar
+			PanelHint: "Deja un arma en el centro y toca una luna."
+			NoWeapon: Pon un arma en el centro.
+			Already: El arma ya lleva esa luna.
+			TooPoor: Te faltan tributos lunares.
+			Current: "Actual: {0}"
+			Rebless: Rebendecir
+			Done: La luna ha respondido.
+			Rite: La luna responde...
+			Tide: "marea {0}%"
+			Distrust: No confío en ella.
+			ChatTide: "Tu arma lleva {0}; su marea va al {1}%."
+			ChatTonight: "Esta noche manda {0}: esa luna te cuesta la mitad."
+			Choose: Elige una de las ocho lunas.
+			PriceLine: "Precio: {0} tributos lunares"
+			Bless: Bendecir
+			NightOnly: Solo de noche
+			Chat1: "Desciendo cuando cae el Muro. Desde ahora los jefes sueltan tributos lunares, mucho la primera vez y cada vez menos. Con ellos compras aquí y, de noche, bendices un arma con una luna: golpea hasta llenar su marea y suéltala con la tecla lunar."
+			Chat2: "Cada noche una fase brilla más: su bendición te cuesta la mitad."
+			Chat3: "Las bestias grandes guardan monedas de la luna. Invócalas bajo su versión lunar si quieres más."
+			Name: {
+				Fullness: Plenitud
+				Harvest: Cosecha
+				Edge: Filo
+				Reverie: Ensueño
+				Eclipse: Eclipse
+				Impulse: Impulso
+				Guard: Guardia
+				Echo: Eco
+			}
+			Effect: {
+				Fullness: {
+					Any: "Marea (6 s): golpe con el 75% de tu daño reciente; su forma depende de la clase"
+					Melee: "Marea (6 s): círculo a tu alrededor con el 75% de tu daño reciente"
+					Ranged: "Marea (6 s): salva que persigue al objetivo con el 75% de tu daño reciente"
+					Magic: "Marea (6 s): columna sobre el objetivo con el 75% de tu daño reciente"
+					Summon: "Marea (6 s): tus súbditos descargan el 75% de tu daño reciente"
+				}
+				Harvest: {
+					Any: "Marea (5 s): 6 s recuperando fuerzas, según la clase del arma"
+					Melee: "Marea (5 s): 6 s robando el 8% del daño como vida"
+					Ranged: "Marea (5 s): 6 s curando el 5%; los críticos sueltan corazones"
+					Magic: "Marea (5 s): maná lleno y 6 s curando el 5% del daño"
+					Summon: "Marea (5 s): 6 s, tus súbditos curan el 8% y ganas 10 de defensa"
+				}
+				Edge: {
+					Any: "Marea (6 s): 8 s de potencia, distinta según la clase del arma"
+					Melee: "Marea (6 s): 8 s con +35% de daño y +20% de velocidad"
+					Ranged: "Marea (6 s): 8 s con +30% de daño y sin gastar munición"
+					Magic: "Marea (6 s): 8 s con +30% de daño y sin gastar maná"
+					Summon: "Marea (6 s): 8 s con +50% de daño de invocación"
+				}
+				Reverie: {
+					Any: "Marea (5 s): 6 s en los que los jefes reciben +25% de daño"
+					Melee: "Marea (5 s): 6 s, jefes +25% de daño recibido y tú +15 de defensa"
+					Ranged: "Marea (5 s): 6 s, jefes +25% de daño recibido y tú +20% de crítico"
+					Magic: "Marea (5 s): 6 s, jefes +25% de daño recibido y maná rápido"
+					Summon: "Marea (5 s): 6 s, jefes +25% de daño recibido y súbditos +10"
+				}
+				Eclipse: "Marea (6 s): 2 s en los que nada te toca"
+				Impulse: "Marea (3 s): embestida hacia el cursor, intocable, y vuelo recargado"
+				Guard: "Marea (4 s): 5 s recibiendo la mitad de daño"
+				Echo: "Marea (5 s): vuelves adonde estabas hace 3 s y recuperas la vida"
+				Foreign: "Marea (6 s): 8 s con +30% de daño"
+			}
+		}
+	}
+}

@@ -1,0 +1,56 @@
+Mods: {
+	Wispbound: {
+		NPCs.Gashadokuro.DisplayName: Gashadokuro
+		Bestiary.Gashadokuro: A colossal starving skull drifting through the Dungeon. When its teeth clatter, jump or drop before twin bone jaws clap shut from either side.
+		Items: {
+			OssuaryCleaver: {
+				DisplayName: Ossuary Cleaver
+				Tooltip:
+					'''
+					Slain foes (or every 8th boss hit) raise 6s melee bone allies (max 3, 40% damage)
+					Swings launch a marrow wave (60% damage) while allies fight; applies Void
+					'''
+			}
+			RibcageRepeater: {
+				DisplayName: Ribcage Repeater
+				Tooltip:
+					'''
+					Fires bone bolts that hit 2 enemies and apply Void
+					Slain foes (or every 8th boss hit) raise 6s ranged bone allies (max 3, 40% damage)
+					'''
+			}
+			GashadokuroSutra: {
+				DisplayName: Gashadokuro Sutra
+				Tooltip:
+					'''
+					Casts two homing skulls that apply Void; every 6th bite lets out a giant skull that pierces everything
+					Slain foes (or every 8th boss hit) raise 6s bone wisps (max 3) that burst on expiry
+					'''
+			}
+			CharnelBellStaff: {
+				DisplayName: Charnel Bell Staff
+				Tooltip:
+					'''
+					Summons a leaping skeletal hound that applies Void
+					Tagged foes slain (or every 8th boss hit) raise 6s bone thralls (max 3, 40% damage)
+					'''
+			}
+		}
+		Projectiles: {
+			GashadokuroSkull.DisplayName: Gashadokuro Skull
+			BoneJawClap.DisplayName: Clapping Bone Jaw
+			ReassembledBoneAlly.DisplayName: Reassembled Bone Ally
+			AllyBoneShard.DisplayName: Bone Shard
+			MarrowSlash.DisplayName: Marrow Wave
+			MarrowBolt.DisplayName: Marrow Bolt
+			ChatteringSkull.DisplayName: Chattering Skull
+			MarrowHound.DisplayName: Marrow Hound
+		}
+		Buffs: {
+			MarrowHoundBuff: {
+				DisplayName: Marrow Hound
+				Description: A skeletal hound hunts foes and raises their bones as short-lived allies
+			}
+		}
+	}
+}

@@ -1,0 +1,55 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			NoonSickle: {
+				DisplayName: Hoz del mediodía
+				Tooltip:
+					'''
+					El daño varía con el sol: hasta +40% al mediodía y -20% a medianoche
+					Blandirla cerca del mediodía libera una onda de calor (65% de daño); aplica Estática
+					'''
+			}
+			MirageBow: {
+				DisplayName: Arco de espejismo
+				Tooltip:
+					'''
+					Cada tiro también dispara desde dos espejismos a 5 bloques por lado con 40% de daño
+					Aplica la marca Estática
+					'''
+			}
+			Hourglass: {
+				DisplayName: Reloj de arena
+				Tooltip:
+					'''
+					Devuelve a los enemigos 2 segundos atrás; los jefes resisten y reciben +15% de daño
+					Aplica la marca Estática
+					'''
+			}
+			ScarabLantern: {
+				DisplayName: Farol del escarabajo
+				Tooltip:
+					'''
+					Invoca un escarabajo que rueda una bola de arena hasta 2.5x tamaño y daño en 4 s antes de embestir
+					Aplica la marca Estática
+					'''
+			}
+		}
+		NPCs: {
+			SheafWight.DisplayName: Espectro de la gavilla
+		}
+		Bestiary: {
+			SheafWight: Un espectro de arpillera y paja reseca que acecha las dunas con una hoz de siega. Bajo el sol del mediodía se desplaza más rápido y golpea con mayor fuerza.
+		}
+		Projectiles: {
+			HeatShimmerWave.DisplayName: Onda de espejismo térmico
+			HourglassPulse.DisplayName: Arena temporal
+			ScarabMinion.DisplayName: Escarabajo de las dunas
+		}
+		Buffs: {
+			ScarabBuff: {
+				DisplayName: Escarabajo de las dunas
+				Description: Un escarabajo del desierto lanza bolas de arena crecientes contra tus enemigos
+			}
+		}
+	}
+}

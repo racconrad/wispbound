@@ -1,0 +1,215 @@
+Mods: {
+	Wispbound: {
+		NPCs: {
+			StormGuardian.DisplayName: Guardiana de la Tormenta
+			WispGuardian.DisplayName: Guardiana del Fuego Fatuo
+			CrystalGuardian.DisplayName: Guardiana del Cristal
+			ThresholdGuardian.DisplayName: Guardiana del Umbral
+			ForestGuardian.DisplayName: Guardiana del Bosque
+			OceanGuardian.DisplayName: Guardiana del Océano
+			DesertGuardian.DisplayName: Guardiana del Desierto
+			GuardianAttack.DisplayName: Magia viva
+		}
+		Bestiary: {
+			StormGuardian: Maná puro que despierta con la lluvia en el modo difícil. Pacífica mientras nadie la ataque.
+			WispGuardian: Una llama que vaga por el Inframundo y se esconde entre luces falsas.
+			CrystalGuardian: Cristales del vacío que habitan las cavernas más amplias y apagan la luz al pelear.
+			ThresholdGuardian: Custodia la entrada del Inframundo para que nada la cruce. Domina la luz bendita.
+			ForestGuardian: Maná puro que vela por los árboles gigantes. Pacífica mientras nadie dañe a los inofensivos.
+			OceanGuardian: Maná puro que vela por la costa tras la medianoche. Pacífica mientras nadie dañe a los inofensivos.
+			DesertGuardian: Maná puro que vela por los oasis en los días despejados. Pacífica mientras nadie dañe a los inofensivos.
+		}
+		Items: {
+			ElementalBlaster: {
+				DisplayName: Pistola de las Guardianas
+				Tooltip: "Clic rápido: dispara tres bolitas\nMantén pulsado para cargar y suelta un láser\nCada disparo cambia de elemento: el bosque envenena, el océano atraviesa y el desierto quema"
+			}
+			ElementalQuiver: {
+				DisplayName: Carcaj de las Guardianas
+				Tooltip: "Tus flechas salen convertidas en flechas elementales\nAlternan entre bosque, que envenena; océano, que atraviesa; y desierto, que quema"
+			}
+			ThresholdCore: {
+				DisplayName: Núcleo del Umbral
+				Tooltip: El corazón de la Guardiana del Umbral
+			}
+			StormCore: {
+				DisplayName: Núcleo de la Tormenta
+				Tooltip: "El corazón de una Guardiana, todavía chisporrotea"
+			}
+			WillOWispCore: {
+				DisplayName: Núcleo del Fuego Fatuo
+				Tooltip: "El corazón de una Guardiana, arde sin quemar"
+			}
+			CrystalCore: {
+				DisplayName: Núcleo de Cristal
+				Tooltip: "El corazón de una Guardiana, frío y silencioso"
+			}
+			StormEye: {
+				DisplayName: Ojo de la Tormenta
+				Tooltip: "+8% de daño y +10% de probabilidad de crítico a distancia"
+			}
+			BlessedLight: {
+				DisplayName: Luz bendita
+				Tooltip: "'Pesa menos que una pluma y no se apaga'"
+			}
+			ThresholdBag: {
+				DisplayName: Bolsa del tesoro (Guardiana del Umbral)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+			ThresholdHalo: {
+				DisplayName: Halo del Umbral
+				Tooltip: "Un aro de luz te rodea y cambia de color al azar\nTus golpes pueden infligir el mal de su color: fuego, escarcha, veneno, sombra o fortuna\n'La luz arma tu alma'"
+			}
+			BlessedPickaxe: {
+				DisplayName: Pico del alba
+				Tooltip: "Ilumina al empuñarlo"
+			}
+			BlessedHook: {
+				DisplayName: Gancho de luz
+				Tooltip: "'Un hilo que no se rompe'"
+			}
+			BlessedBreezeStaff: {
+				DisplayName: Báculo de la brisa bendito
+				Tooltip: "La luz bendita estalla donde golpea"
+			}
+			BlessedTideStaff: {
+				DisplayName: Báculo de la marea bendito
+				Tooltip: "La luz bendita estalla donde golpea"
+			}
+			BlessedOasisStaff: {
+				DisplayName: Báculo del oasis bendito
+				Tooltip: "La luz bendita estalla donde golpea"
+			}
+			BlessedBrambleBow: {
+				DisplayName: Arco zarza bendito
+				Tooltip: "La luz bendita estalla donde golpea"
+			}
+			BlessedSurgeBlade: {
+				DisplayName: Hoja de la marejada bendita
+				Tooltip: "La luz bendita estalla donde golpea"
+			}
+			BlessedDevilLash: {
+				DisplayName: Látigo del torbellino bendito
+				Tooltip: "La luz bendita estalla donde golpea"
+			}
+			BlessedTrinityStaff: {
+				DisplayName: Báculo de las tres guardianas bendito
+				Tooltip: "La luz bendita estalla donde golpea"
+			}
+			ImpureCoin: {
+				DisplayName: Moneda impura
+				Tooltip: "Úsala junto a la barrera del Infierno\nQuiebra el sello y obliga a su Guardiana a presentarse"
+			}
+			BreezeStaff: {
+				DisplayName: Báculo de la Brisa
+				Tooltip: "Lanza tres hojas que vuelan en bandada hacia tus enemigos"
+			}
+			TideStaff: {
+				DisplayName: Báculo de la Marea
+				Tooltip: "Lanza una burbuja a la deriva que estalla en una salpicadura amplia"
+			}
+			OasisStaff: {
+				DisplayName: Báculo del Oasis
+				Tooltip: "Suelta dos ascuas errantes que buscan algo que quemar"
+			}
+			BrambleBow: {
+				DisplayName: Arco Zarza
+				Tooltip: "Convierte las flechas en semillas que echan una zarza donde caen\nHasta tres zarzas a la vez"
+			}
+			SurgeBlade: {
+				DisplayName: Hoja de la Marejada
+				Tooltip: "Cada tercer tajo libera una serpiente de agua"
+			}
+			DevilLash: {
+				DisplayName: Látigo del Torbellino
+				Tooltip: "Tus súbditos atacan al golpeado\nLevanta un diablo de arena sobre lo que azota"
+			}
+			TrinityStaff: {
+				DisplayName: Báculo de las Tres Guardianas
+				Tooltip: "Invoca un fuego fatuo que gira a tu alrededor y ataca con los tres elementos a la vez\nOcupa 3 espacios de súbdito"
+			}
+			GuardianHeart: {
+				DisplayName: Corazón de las Guardianas
+				Tooltip: "+3 de defensa y +20 de maná máximo\nInmunidad a quemaduras"
+			}
+			GladeSeed: {
+				DisplayName: Semilla del Claro
+				Tooltip: "Invoca una pequeña hada del bosque que alumbra tu camino"
+			}
+			TidePearl: {
+				DisplayName: Perla de la Marea
+				Tooltip: "Invoca una pequeña hada del océano que alumbra tu camino"
+			}
+			OasisCinder: {
+				DisplayName: Brasa del Oasis
+				Tooltip: "Invoca una pequeña hada del desierto que alumbra tu camino"
+			}
+			ForestWill: {
+				DisplayName: Núcleo del Bosque
+				Tooltip: El corazón de una Guardiana, usado en la forja
+			}
+			OceanWill: {
+				DisplayName: Núcleo del Océano
+				Tooltip: El corazón de una Guardiana, usado en la forja
+			}
+			DesertWill: {
+				DisplayName: Núcleo del Desierto
+				Tooltip: El corazón de una Guardiana, usado en la forja
+			}
+		}
+		Buffs: {
+			InfernalBurn: {
+				DisplayName: Quemadura infernal
+				Description: El sello te consume: ignora tu defensa
+			}
+			GladePetBuff: {
+				DisplayName: Hada del claro
+				Description: Un hada del bosque alumbra tu camino
+			}
+			TidePetBuff: {
+				DisplayName: Hada de la marea
+				Description: Un hada del océano alumbra tu camino
+			}
+			OasisPetBuff: {
+				DisplayName: Hada del oasis
+				Description: Un hada del desierto alumbra tu camino
+			}
+			TrinityBuff: {
+				DisplayName: Fuego fatuo trino
+				Description: Un fuego fatuo lucha por ti
+			}
+		}
+		Seal: {
+			Near: "Algo sella el paso al Infierno bajo tus pies"
+			Warning: "El sello rechaza tu presencia. Retrocede"
+			Broken: "La barrera del Infierno cede"
+			Awaken: "¿CÓMO TE ATREVES?! ¡Ninguna mano de polvo rompe lo que la luz selló!"
+			Dying: "El sello... nunca fue mío... Luz, perdóname..."
+			Leaving: "No mereces cruzar. Esperaré donde la luz aún arde"
+			Shout0: "¡INSOLENTE!"
+			Shout1: "¡ARRODÍLLATE!"
+			Shout2: "¡ARDE EN MI LUZ!"
+			Shout3: "¡NI UN PASO MÁS!"
+			Death: "{0} cruzó el sello antes de tiempo"
+		}
+		Projectiles: {
+			ThresholdHaloRing.DisplayName: Halo del Umbral
+			ThresholdSigil.DisplayName: Sello del Umbral
+			BlessedHookHead.DisplayName: Gancho de luz
+			ImpureCoinRite.DisplayName: Rito de la moneda
+			GladePet.DisplayName: Hada del claro
+			TidePet.DisplayName: Hada de la marea
+			OasisPet.DisplayName: Hada del oasis
+			LeafDart.DisplayName: Hoja errante
+			TideBubble.DisplayName: Burbuja de marea
+			SeekingEmber.DisplayName: Ascua errante
+			ThornSeed.DisplayName: Semilla espinosa
+			BramblePatch.DisplayName: Zarza
+			SurgeSerpent.DisplayName: Serpiente de marejada
+			DevilLashWhip.DisplayName: Látigo del Torbellino
+			LashDevil.DisplayName: Diablo de arena
+			TrinityWisp.DisplayName: Fuego fatuo trino
+			TrinityBurst.DisplayName: Convergencia
+		}
+	}
+}

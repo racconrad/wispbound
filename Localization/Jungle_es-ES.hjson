@@ -1,0 +1,54 @@
+Mods: {
+	Wispbound: {
+		NPCs.JungleKodama.DisplayName: Kodama
+		Bestiary.JungleKodama: Espíritu arbóreo de la selva que hace chasquear su máscara de madera pálida antes de saltar entre troncos cercanos y emitir un pulso de esporas.
+		Items: {
+			RootBlade: {
+				DisplayName: Hoja de raíces
+				Tooltip:
+					'''
+					Al golpear enemigos en el suelo, los ata con raíces 2 s (20% de daño, 33% en jefes)
+					Aplica la marca Espora
+					'''
+			}
+			SeedSpitter: {
+				DisplayName: Escupidor de semillas
+				Tooltip:
+					'''
+					Dispara semillas que brotan en puentes de lianas caminables durante 8 s (máximo 3)
+					Aplica la marca Espora
+					'''
+			}
+			KodamaRattle: {
+				DisplayName: Sonaja de kodama
+				Tooltip:
+					'''
+					Lanza cabezas guiadas que marcan enemigos 5 s (+15% de daño recibido)
+					Golpear marcados propaga 25% de daño a otros marcados en 12 bloques; aplica Espora
+					'''
+			}
+			KodamaColonyStaff: {
+				DisplayName: Báculo de la colonia kodama
+				Tooltip:
+					'''
+					Invoca espíritus kodama que ocupan solo 0.5 espacios de súbdito cerca de árboles
+					Aplica la marca Espora
+					'''
+			}
+		}
+		Projectiles: {
+			KodamaHostilePulse.DisplayName: Pulso de esporas kodama
+			RootSnare.DisplayName: Raíces aferrantes
+			VineBridgeSeed.DisplayName: Semilla de puente
+			VineBridge.DisplayName: Puente de lianas vivas
+			KodamaRattleHead.DisplayName: Cabeza chasqueante kodama
+			KodamaSprite.DisplayName: Espíritu kodama
+		}
+		Buffs: {
+			KodamaColonyBuff: {
+				DisplayName: Colonia kodama
+				Description: Los espíritus kodama te acompañan y duplican su número cerca de los árboles
+			}
+		}
+	}
+}

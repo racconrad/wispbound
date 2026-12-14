@@ -1,0 +1,43 @@
+Mods: {
+	Wispbound: {
+		Common: {
+			VeilRises: El Velo Espiritual se alza. Luces inquietas recorren la superficie.
+			VeilFades: El Velo Espiritual se desvanece con el alba.
+			VeilDropCondition: Durante el Velo Espiritual
+		}
+		Commands: {
+			VeilDescription: Alterna el Velo Espiritual para pruebas; termina al amanecer.
+			BarrierDescription: Activa o desactiva la barrera del Inframundo para pruebas.
+			BarrierOn: Barrera activada
+			BarrierOff: Barrera desactivada
+		}
+		Items: {
+			VeilShard: {
+				DisplayName: Fragmento del velo
+				Tooltip: Se usa para fabricar armas del velo, farol espiritual, cuerno de caza agrietado, formas de rango I y seda
+			}
+			WispiteBar: {
+				DisplayName: Lingote de wispita
+				Tooltip: Se usa para fabricar la armadura, las herramientas, las armas, los rosarios y los nudos de wispita, y el prisma de resonancia
+			}
+			WispitePickaxe: {
+				DisplayName: Pico de wispita
+				Tooltip: Excava la roca a la luz de su propio espíritu
+			}
+			WispiteSword: {
+				DisplayName: Espada de wispita
+				Tooltip: Aplica la marca Espectro
+			}
+		}
+		Tiles: {
+		}
+		NPCs: {
+			HollowShade.DisplayName: Sombra hueca
+			VeilWanderer.DisplayName: Errante del velo
+		}
+		Bestiary: {
+			HollowShade: Un espíritu poseedor que se sumerge en la roca sólida y brota desde la superficie más cercana bajo o junto a su presa.
+			VeilWanderer: Un fantasmita encapuchado que flota por el bosque cuando se alza el Velo Espiritual. No hace daño a nadie y se desvanece si lo persiguen.
+		}
+	}
+}

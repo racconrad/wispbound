@@ -1,0 +1,61 @@
+Mods: {
+	Wispbound: {
+		NPCs.Knocker.DisplayName: Knocker
+		Bestiary.Knocker: A miner that neither the cave-in nor the lava could stop. It punches with its rock fist and tears stones from the floor to throw them.
+		Items: {
+			KnockerMaul: {
+				DisplayName: Knocker Maul
+				Tooltip:
+					'''
+					Hits drop ceiling rocks (40% damage) above up to 3 nearby enemies (10 tiles)
+					Applies the Shard mark
+					'''
+			}
+			MinersLampBlaster: {
+				DisplayName: Miner's Lamp Blaster
+				Tooltip:
+					'''
+					Converts each bullet into 4 glowing pellets
+					Hit enemies glow and take 10% more damage from you for 4s; applies the Shard mark
+					'''
+			}
+			EchoStaff: {
+				DisplayName: Echo Staff
+				Tooltip:
+					'''
+					Sends a sonar pulse through walls up to 30 tiles away
+					Echoed enemies are outlined for 4s (+10% crit chance); applies the Shard mark
+					'''
+			}
+			KnockerCrewWhistle: {
+				DisplayName: Knocker Crew Whistle
+				Tooltip:
+					'''
+					Summons a Knocker that tunnels through stone and surfaces to strike with a pick
+					Applies the Shard mark
+					'''
+			}
+		}
+		Projectiles: {
+			MaulRock.DisplayName: Maul Rock
+			KnockerRock.DisplayName: Knocker Rock
+			LampPellet.DisplayName: Lamp Pellet
+			EchoRing.DisplayName: Sonar Pulse
+			KnockerCrewMiner.DisplayName: Knocker Crew Miner
+		}
+		Buffs: {
+			Revealed: {
+				DisplayName: Revealed
+				Description: Takes 10% more damage from the player who lit it up
+			}
+			Echoed: {
+				DisplayName: Echoed
+				Description: Visible through walls and 10 percentage points more likely to take critical hits
+			}
+			KnockerCrewBuff: {
+				DisplayName: Knocker Crew
+				Description: Knockers tunnel through stone to attack enemies with their picks
+			}
+		}
+	}
+}

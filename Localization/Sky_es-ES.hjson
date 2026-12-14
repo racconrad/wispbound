@@ -1,0 +1,54 @@
+Mods: {
+	Wispbound: {
+		NPCs.SirinCantor.DisplayName: Cantora sirin
+		Bestiary.SirinCantor: Un ave cantora profética de las alturas. Escucha su acorde inicial y deslízate por la brecha silenciosa de su anillo de canto en expansión.
+		Items: {
+			AlkonostLuteBlade: {
+				DisplayName: Espada laúd de Alkonost
+				Tooltip:
+					'''
+					Lanza una onda que apacigua a enemigos comunes durante 2.5 s; +20% de daño a jefes
+					Aplica la marca Estática
+					'''
+			}
+			SirinHarpBow: {
+				DisplayName: Arco arpa de Sirin
+				Tooltip:
+					'''
+					Convierte flechas en notas perforantes que hacen huir a enemigos comunes 3 s; +20% de daño a jefes
+					Aplica la marca Estática
+					'''
+			}
+			ChoraleLyre: {
+				DisplayName: Lira coral
+				Tooltip:
+					'''
+					Emite una onda perforante que atrae a enemigos comunes al punto de lanzamiento 3 s; +20% de daño a jefes
+					Aplica la marca Estática
+					'''
+			}
+			TwinSongStaff: {
+				DisplayName: Báculo de canto gemelo
+				Tooltip:
+					'''
+					Invoca aves alternadas cuyas notas derriban y desorientan a enemigos comunes (+20% de daño a jefes)
+					Aplica la marca Estática
+					'''
+			}
+		}
+		Projectiles: {
+			SirenSongWave.DisplayName: Onda de canto de sirena
+			LullWave.DisplayName: Onda de arrullo
+			DirgeArrow.DisplayName: Flecha endecha
+			ChoraleWave.DisplayName: Onda coral
+			DuetNote.DisplayName: Nota de dúo
+			SongbirdDuo.DisplayName: Dúo de aves cantoras
+		}
+		Buffs: {
+			SongbirdDuoBuff: {
+				DisplayName: Dúo de aves cantoras
+				Description: Aves de Alkonost y Sirin entonan notas estáticas que desorientan a los enemigos
+			}
+		}
+	}
+}

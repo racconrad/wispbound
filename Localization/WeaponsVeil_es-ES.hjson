@@ -1,0 +1,53 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			KarakasaParasol: {
+				DisplayName: Paraguas karakasa
+				Tooltip:
+					'''
+					Clic derecho bloquea disparos frontales durante 0.5 s (1 s de recarga) y frena la caída
+					Aplica la marca Espectro
+					'''
+			}
+			ChochinLantern: {
+				DisplayName: Farolillo chōchin
+				Tooltip:
+					'''
+					Dispara un farol de papel sin munición; deja luces que se enlazan en 6 bloques (29% de daño)
+					Aplica la marca Espectro
+					'''
+			}
+			ProcessionBell: {
+				DisplayName: Campana de la procesión
+				Tooltip:
+					'''
+					Emite una onda que destruye proyectiles enemigos comunes de hasta 60 de daño
+					Aplica la marca Espectro
+					'''
+			}
+			ProcessionBanner: {
+				DisplayName: Estandarte de la procesión
+				Tooltip:
+					'''
+					Invoca lanceros en fila (+8% de daño por cada lancero detrás)
+					Aplica la marca Espectro
+					'''
+			}
+		}
+		Projectiles: {
+			KarakasaGuard.DisplayName: Karakasa abierto
+			ChochinShot.DisplayName: Farol de papel
+			ChochinLight.DisplayName: Luz del farol
+			ChochinArc.DisplayName: Arco del farol
+			ProcessionWave.DisplayName: Onda de la campana
+			ProcessionMarcher.DisplayName: Lancero espectral
+			ProcessionSpear.DisplayName: Lanza espectral
+		}
+		Buffs: {
+			ProcessionBuff: {
+				DisplayName: Procesión espectral
+				Description: Los lanceros espectrales te siguen y arrojan lanzas a los enemigos cercanos
+			}
+		}
+	}
+}

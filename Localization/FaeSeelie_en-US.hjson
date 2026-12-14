@@ -1,0 +1,106 @@
+Mods: {
+	Wispbound: {
+		NPCs: {
+			FireflyFae.DisplayName: Firefly Fae
+			FrostFae.DisplayName: Frost Fae
+			MirageFae.DisplayName: Mirage Fae
+			Kodama.DisplayName: Kodama
+			FoamFae.DisplayName: Foam Fae
+			PrismFae.DisplayName: Prism Fae
+			SporeFae.DisplayName: Spore Fae
+			CloudFae.DisplayName: Cloud Fae
+			QuartzFae.DisplayName: Quartz Fae
+		}
+		Bestiary: {
+			FireflyFae: A gentle lantern-bug sprite of quiet woods that guides wanderers toward hidden fae grottoes.
+			FrostFae: Woven from rime and winter starlight; its chill wards off frostbite rather than dealing it.
+			MirageFae: A shimmering oasis sprite that dances over warm dunes and eases the weight of sandstorms.
+			Kodama: A silent tree spirit of deep jungles whose head rattles softly when it approves of a traveler.
+			FoamFae: Born where breaking waves catch the moonlight, lending swimmers a calm lungful of sea air.
+			PrismFae: A bright crystalline sprite of the Hallow whose refracted light sharpens spells and aim.
+			SporeFae: A bioluminescent cap-sprite drifting through mushroom caverns, toughening skin with cool mist.
+			CloudFae: A high-altitude cirrus sprite that cushions falls and lifts leaps among the floating islands.
+			QuartzFae: A rose-crystal sprite native to deep geodes, humming softly near rich veins of stone.
+		}
+		Tiles: {
+			FaeLanternTile.MapEntry: Fae Lantern
+			FaeJarTile.MapEntry: Fae Jar
+		}
+		Buffs: {
+			FireflyFaeBuff.DisplayName: Firefly Grace
+			FireflyFaeBuff.Description: 8% increased mining and placement speed, and a warm glow
+			FrostFaeBuff.DisplayName: Frost Grace
+			FrostFaeBuff.Description: 5% increased movement speed on ice and immunity to Frostburn
+			MirageFaeBuff.DisplayName: Mirage Grace
+			MirageFaeBuff.Description: 6% increased movement speed, higher jumps, and immunity to Mighty Wind
+			KodamaBuff.DisplayName: Kodama's Blessing
+			KodamaBuff.Description: +2 life regeneration per second
+			FoamFaeBuff.DisplayName: Foam Grace
+			FoamFaeBuff.Description: Increased breath duration and free swimming in water
+			PrismFaeBuff.DisplayName: Prism Grace
+			PrismFaeBuff.Description: Increased mana regeneration and 4% increased critical strike chance
+			SporeFaeBuff.DisplayName: Spore Grace
+			SporeFaeBuff.Description: +4 defense and +1 life regeneration per second
+			CloudFaeBuff.DisplayName: Cloud Grace
+			CloudFaeBuff.Description: Slow fall, higher jumps, and immunity to fall damage
+			QuartzFaeBuff.DisplayName: Quartz Grace
+			QuartzFaeBuff.Description: +5 defense and 10% increased mining speed
+		}
+		Items: {
+			FireflyFaeItem.DisplayName: Firefly Fae
+			FireflyFaeItem.Tooltip: Can be released, used as bait, or crafted into a lantern or jar
+			FrostFaeItem.DisplayName: Frost Fae
+			FrostFaeItem.Tooltip: Can be released, used as bait, or crafted into a lantern or jar
+			MirageFaeItem.DisplayName: Mirage Fae
+			MirageFaeItem.Tooltip: Can be released, used as bait, or crafted into a lantern or jar
+			KodamaItem.DisplayName: Kodama
+			KodamaItem.Tooltip: Can be released, used as bait, or crafted into a lantern or jar
+			FoamFaeItem.DisplayName: Foam Fae
+			FoamFaeItem.Tooltip: Can be released, used as bait, or crafted into a lantern or jar
+			PrismFaeItem.DisplayName: Prism Fae
+			PrismFaeItem.Tooltip: Can be released, used as bait, or crafted into a lantern or jar
+			SporeFaeItem.DisplayName: Spore Fae
+			SporeFaeItem.Tooltip: Can be released, used as bait, or crafted into a lantern or jar
+			CloudFaeItem.DisplayName: Cloud Fae
+			CloudFaeItem.Tooltip: Can be released, used as bait, or crafted into a lantern or jar
+			QuartzFaeItem.DisplayName: Quartz Fae
+			QuartzFaeItem.Tooltip: Can be released, used as bait, or crafted into a lantern or jar
+			FireflyFaeLantern.DisplayName: Firefly Fae Lantern
+			FireflyFaeLantern.Tooltip: Hangs from ceilings and sheds warm golden light
+			FrostFaeLantern.DisplayName: Frost Fae Lantern
+			FrostFaeLantern.Tooltip: Hangs from ceilings and sheds pale icy light
+			MirageFaeLantern.DisplayName: Mirage Fae Lantern
+			MirageFaeLantern.Tooltip: Hangs from ceilings and sheds shimmering amber light
+			KodamaLantern.DisplayName: Kodama Lantern
+			KodamaLantern.Tooltip: Hangs from ceilings and sheds soft forest-jade light
+			FoamFaeLantern.DisplayName: Foam Fae Lantern
+			FoamFaeLantern.Tooltip: Hangs from ceilings and sheds calm seafoam light
+			PrismFaeLantern.DisplayName: Prism Fae Lantern
+			PrismFaeLantern.Tooltip: Hangs from ceilings and sheds radiant rose-prism light
+			SporeFaeLantern.DisplayName: Spore Fae Lantern
+			SporeFaeLantern.Tooltip: Hangs from ceilings and sheds cool mushroom-blue light
+			CloudFaeLantern.DisplayName: Cloud Fae Lantern
+			CloudFaeLantern.Tooltip: Hangs from ceilings and sheds bright sky-ivory light
+			QuartzFaeLantern.DisplayName: Quartz Fae Lantern
+			QuartzFaeLantern.Tooltip: Hangs from ceilings and sheds vivid quartz-pink light
+			FireflyFaeJar.DisplayName: Firefly Fae Jar
+			FireflyFaeJar.Tooltip: Placeable glass jar emitting warm golden light
+			FrostFaeJar.DisplayName: Frost Fae Jar
+			FrostFaeJar.Tooltip: Placeable glass jar emitting pale icy light
+			MirageFaeJar.DisplayName: Mirage Fae Jar
+			MirageFaeJar.Tooltip: Placeable glass jar emitting shimmering amber light
+			KodamaJar.DisplayName: Kodama Jar
+			KodamaJar.Tooltip: Placeable glass jar emitting soft forest-jade light
+			FoamFaeJar.DisplayName: Foam Fae Jar
+			FoamFaeJar.Tooltip: Placeable glass jar emitting calm seafoam light
+			PrismFaeJar.DisplayName: Prism Fae Jar
+			PrismFaeJar.Tooltip: Placeable glass jar emitting radiant rose-prism light
+			SporeFaeJar.DisplayName: Spore Fae Jar
+			SporeFaeJar.Tooltip: Placeable glass jar emitting cool mushroom-blue light
+			CloudFaeJar.DisplayName: Cloud Fae Jar
+			CloudFaeJar.Tooltip: Placeable glass jar emitting bright sky-ivory light
+			QuartzFaeJar.DisplayName: Quartz Fae Jar
+			QuartzFaeJar.Tooltip: Placeable glass jar emitting vivid quartz-pink light
+		}
+	}
+}

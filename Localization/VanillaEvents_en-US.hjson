@@ -1,0 +1,67 @@
+Mods: {
+	Wispbound: {
+		Buffs: {
+			GroundedBuff: {
+				DisplayName: Grounded
+				Description: Mothron's screech keeps you from flying.
+			}
+		}
+		Rounds: {
+			Slime: Slime Rain
+			Pirates: Pirate Invasion
+			Martians: Martian Madness
+			Army: Old One's Army
+			Round: Round {0} of {1}
+			Wave: Wave {0} of {1}
+			Rest: "Round {0} of {1}: breather, {2} s"
+			Next: Round {0} of {1} begins.
+			King: King Slime
+			SlimeWon: The rain eases, though a slime still falls now and then.
+			Upgrade: Upgrade available. Right-click the crystal stand.
+			Picks: "Choose an upgrade ({0})"
+			Damage: "Sentry damage: +{1}% per upgrade\nYou have {0} · army tier {2}"
+			Pierce: "Armor penetration: +{1} per upgrade\nYou have {0} · army tier {2}"
+			Flame: "Flaming sentries: {1} s of burning per upgrade\nYou have {0} · army tier {2}"
+			Ichor: "Ichor sentries: {1} s per upgrade\nYou have {0} · army tier {2}"
+			Skip: Skip the break
+			Close: Close
+			Wall: The crystal's barrier will not let you leave.
+			Reach: "Event reach: {0} tiles wide."
+			Cramped: "Not enough room: 60 clear tiles are needed on each side. Approximate reach: {0} tiles."
+			Shield: Temporary shield
+			Sweep: Mana sweep
+			Laser: Colossal ray
+			NoBoss: "{0}: no boss"
+			Mana: "{0} / {1}"
+			Cost: "{0}: {1} mana"
+			Cooling: "{0}: {1} s"
+			Fury: Sentry fury
+			Aegis: Crystal aegis
+			Victory: The crystal holds!
+			Defeat: The crystal has fallen
+			Stars: Starfall
+			Stasis: Stasis
+			Mend: Mend crystal
+			Purge: Purge
+		}
+		Items: {
+			ManaCoffer: {
+				Fades: It would fade outside the event
+				DisplayName: Mana coffer
+				Tooltip: "Holds up to 32 Etherian Mana and gathers it within 40 tiles\nRight-click holding mana to store it, without it to take it out\nWhat it holds is kept between events\nSold by the Tavernkeep"
+			}
+			EternalManaCoffer: {
+				DisplayName: Eternal mana coffer
+				Tooltip: "Holds up to 80 Etherian Mana and gathers it across the whole arena\nRight-click holding mana to store it, without it to take it out\nWhat it holds is kept between events\nDropped by Betsy"
+			}
+			StormGel: {
+				DisplayName: Stormy Gel
+				Tooltip: Calls the Slime Rain.
+			}
+			MartianBeacon: {
+				DisplayName: Martian Beacon
+				Tooltip: Calls Martian Madness. Requires Golem to have been defeated.
+			}
+		}
+	}
+}

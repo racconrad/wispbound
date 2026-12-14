@@ -1,0 +1,55 @@
+Mods: {
+	Wispbound: {
+		NPCs.Likho.DisplayName: Likho
+		Bestiary.Likho: A one-eyed spirit of bad luck whose staring hex splits sideways the moment its quarry draws near.
+		Tiles.EvilEyeBook.MapEntry: Evil Eye Book
+		Items: {
+			LikhoCleaver: {
+				DisplayName: Likho Cleaver
+				Tooltip:
+					'''
+					Applies Misfortune for 5s (-30% enemy hit damage; your hits ricochet within 14 tiles for 45% damage)
+					Every third hit on a Misfortunate foe is a guaranteed crit; applies the Void mark
+					'''
+			}
+			JinxMusket: {
+				DisplayName: Jinx Musket
+				Tooltip:
+					'''
+					Fires slugs that apply Misfortune for 5s (-30% enemy hit damage; your hits ricochet within 14 tiles)
+					Shots hitting walls ricochet toward nearby foes for +20% damage; applies Void
+					'''
+			}
+			EvilEyeTome: {
+				DisplayName: Evil Eye Tome
+				Tooltip:
+					'''
+					Casts an eye that applies Misfortune for 5s and lingers above struck foes for 1.5s
+					The eye fires hex bolts (50% damage) at nearby enemies; applies the Void mark
+					'''
+			}
+			LikhoGazeStaff: {
+				DisplayName: Likho Gaze Staff
+				Tooltip:
+					'''
+					Summons a one-eyed familiar whose hex bolts apply Misfortune for 5s and Void
+					Fires a bonus hex bolt whenever Misfortune ricochets (0.4s minimum interval)
+					'''
+			}
+		}
+		Projectiles: {
+			LikhoGlanceBolt.DisplayName: Hexed Glance
+			MisfortuneRicochet.DisplayName: Misfortune Ricochet
+			JinxSlug.DisplayName: Jinx Slug
+			EvilEyeOrb.DisplayName: Evil Eye
+			LikhoFamiliar.DisplayName: Likho Familiar
+			LikhoHexBolt.DisplayName: Hex Bolt
+		}
+		Buffs: {
+			LikhoFamiliarBuff: {
+				DisplayName: Likho Familiar
+				Description: A one-eyed spirit of misfortune watches over your foes
+			}
+		}
+	}
+}

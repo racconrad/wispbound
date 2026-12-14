@@ -1,0 +1,152 @@
+Mods: {
+	Wispbound: {
+		Town: {
+			Guide: {
+				Solo: "A ver qué decía esa receta..."
+				Pair: "¿Me pintas un mapa de la zona?"
+				Reply: "Que salga mi lado que sabe de recetas."
+			}
+			Painter: {
+				Solo: "Uy, más azul de la cuenta."
+				Pair: "No te muevas, te estoy retratando."
+				Reply: "Con gusto, pero en mis colores."
+			}
+			Merchant: {
+				Solo: "Cinco, diez, quince... todo en orden."
+				Pair: "Tengo pelotas de oferta, casi nuevas."
+				Reply: "Para ti, precio de amigo: más caro."
+			}
+			Golfer: {
+				Solo: "Hoyo en uno. Casi."
+				Pair: "¿Cuánto por ese palo viejo?"
+				Reply: "Las reconozco: son las que perdí."
+			}
+			Nurse: {
+				Solo: "Pulso firme. Buena señal."
+				Pair: "Hoy nada de disparos junto al botiquín."
+				Reply: "Otra vez el mismo dedo..."
+			}
+			ArmsDealer: {
+				Solo: "Brilla como nueva."
+				Pair: "Me hice un corte. ¿Me lo miras?"
+				Reply: "Por ti, hoy apunto lejos."
+			}
+			Demolitionist: {
+				Solo: "Esta mecha salió un poco corta."
+				Pair: "Una jarra, y no preguntes por las cejas."
+				Reply: "Perfecta. Sirve hasta de mecha."
+			}
+			Tavernkeep: {
+				Solo: "Este barril reposa un poco más."
+				Pair: "Esta tanda salió fuerte. ¿Pruebas?"
+				Reply: "La casa invita si no explota nada."
+			}
+			DyeTrader: {
+				Solo: "Un toque más de color."
+				Pair: "Este violeta te quedaría soberbio."
+				Reply: "Con cuidado, que son de temporada."
+			}
+			Stylist: {
+				Solo: "Chas, chas. Sin clientes, practico."
+				Pair: "Déjame igualarte las puntas."
+				Reply: "Solo si lo pruebo yo primero."
+			}
+			Angler: {
+				Solo: "¡Casi lo tenía!"
+				Pair: "Cuenta otra vez lo del kraken."
+				Reply: "Te lo digo por un cofre."
+			}
+			Pirate: {
+				Solo: "Arr... echo de menos el mar."
+				Pair: "Chico, ¿dónde pican hoy?"
+				Reply: "Era así de grande, grumete."
+			}
+			GoblinTinkerer: {
+				Solo: "Este metal aún tiene arreglo."
+				Pair: "Te reforjé la llave. Ahora es legendaria."
+				Reply: "Por ti sujeto hasta los dos polos."
+			}
+			Mechanic: {
+				Solo: "Si salta la chispa, funciona."
+				Pair: "Sujétame este cable un momento."
+				Reply: "Aprieta mejor que nunca."
+			}
+			WitchDoctor: {
+				Solo: "Los espíritus andan habladores."
+				Pair: "Las ranas cantan: habrá lluvia."
+				Reply: "Ella decide, no yo."
+			}
+			Zoologist: {
+				Solo: "¡Miau...! Digo, ajá."
+				Pair: "¿Puedo acariciar a tu serpiente?"
+				Reply: "¡Yo también las oigo!"
+			}
+			Wizard: {
+				Solo: "¿Dónde dejé ese hechizo?"
+				Pair: "Observa: confeti sin cañón."
+				Reply: "Años de estudio para inflar globos..."
+			}
+			PartyGirl: {
+				Solo: "¡Fiesta sorpresa! Para mí."
+				Pair: "¿Haces aparecer globos?"
+				Reply: "¡Contratado para la fiesta!"
+			}
+			Clothier: {
+				Solo: "Una puntada más... ay."
+				Pair: "Te he tejido un sombrero."
+				Reply: "De moda desde que llegaste."
+			}
+			Truffle: {
+				Solo: "Huele a tierra mojada. Qué bien."
+				Pair: "¿Los hongos están de moda?"
+				Reply: "Ya tengo uno... pero gracias."
+			}
+			TaxCollector: {
+				Solo: "Me deben tres monedas. Lo recuerdo."
+				Pair: "Los regalos también pagan impuestos."
+				Reply: "Que paguen a tiempo. ¡Bah!"
+			}
+			SantaClaus: {
+				Solo: "Jo, jo... todavía no es la fecha."
+				Pair: "¿Qué quieres que te traiga este año?"
+				Reply: "Estás en la lista. Ya sabes en cuál."
+			}
+			Steampunker: {
+				Solo: "Presión perfecta."
+				Pair: "Te cambio un engranaje por dos chips."
+				Reply: "Es vapor con estilo."
+			}
+			Cyborg: {
+				Solo: "Sistema estable. Qué aburrido."
+				Pair: "Tu caldera pierde presión."
+				Reply: "Trato aceptado. Calculando..."
+			}
+			Princess: {
+				Solo: "Qué bonito está hoy el pueblo."
+				Pair: "¿Traes algo de tierras lejanas?"
+				Reply: "¡Me encanta! ¿Lo compartimos?"
+			}
+			TravellingMerchant: {
+				Solo: "Pronto tendré que seguir camino."
+				Pair: "Alteza, una rareza de muy lejos."
+				Reply: "Para una princesa, siempre."
+			}
+			Dryad: {
+				Solo: "Crece despacio, pequeño."
+				Pair: "Tu luna despierta a mis flores."
+				Reply: "No me fío de ti... pero gracias."
+			}
+			Priestess: {
+				Solo: "La marea de la luna sube."
+				Pair: "La luna cuidará tus brotes esta noche."
+				Reply: "Entonces floreceremos juntas."
+			}
+			SkeletonMerchant: {
+				Solo: "Todavía suenan mis huesos."
+			}
+			OldMan: {
+				Solo: "Las noches aquí son muy largas..."
+			}
+		}
+	}
+}

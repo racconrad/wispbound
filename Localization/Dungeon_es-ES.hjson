@@ -1,0 +1,56 @@
+Mods: {
+	Wispbound: {
+		NPCs.Gashadokuro.DisplayName: Gashadokuro
+		Bestiary.Gashadokuro: Un cráneo colosal y famélico que flota por la Mazmorra. Cuando sus dientes castañetean, salta o déjate caer antes de que dos mandíbulas óseas se cierren desde ambos lados.
+		Items: {
+			OssuaryCleaver: {
+				DisplayName: Hendedora de osario
+				Tooltip:
+					'''
+					Los enemigos derrotados (o cada 8.º golpe a jefe) alzan aliados óseos 6 s (máx. 3, 40% de daño)
+					Los tajos lanzan una onda de médula (60% de daño) con aliados activos; aplica Vacío
+					'''
+			}
+			RibcageRepeater: {
+				DisplayName: Ballesta costillar
+				Tooltip:
+					'''
+					Dispara saetas óseas que golpean 2 enemigos y aplican Vacío
+					Los enemigos derrotados (o cada 8.º golpe a jefe) alzan tiradores óseos 6 s (máx. 3, 40% de daño)
+					'''
+			}
+			GashadokuroSutra: {
+				DisplayName: Sutra de gashadokuro
+				Tooltip:
+					'''
+					Lanza dos cráneos guiados que aplican Vacío; cada 6 mordiscos sale de ti un cráneo gigante que atraviesa todo
+					Los enemigos derrotados (o cada 8.º golpe a jefe) alzan fuegos óseos 6 s (máx. 3) que estallan al terminar
+					'''
+			}
+			CharnelBellStaff: {
+				DisplayName: Báculo de campana osaria
+				Tooltip:
+					'''
+					Invoca un sabueso esquelético que salta sobre enemigos y aplica Vacío
+					Los rivales abatidos tras su mordisco (o cada 8.º golpe a jefe) alzan siervos óseos 6 s (máx. 3)
+					'''
+			}
+		}
+		Projectiles: {
+			GashadokuroSkull.DisplayName: Cráneo de gashadokuro
+			BoneJawClap.DisplayName: Mandíbula ósea
+			ReassembledBoneAlly.DisplayName: Aliado óseo reensamblado
+			AllyBoneShard.DisplayName: Esquirla ósea
+			MarrowSlash.DisplayName: Onda de médula
+			MarrowBolt.DisplayName: Saeta de médula
+			ChatteringSkull.DisplayName: Cráneo castañeteante
+			MarrowHound.DisplayName: Sabueso de médula
+		}
+		Buffs: {
+			MarrowHoundBuff: {
+				DisplayName: Sabueso de médula
+				Description: Un sabueso esquelético persigue enemigos y alza sus huesos como aliados efímeros
+			}
+		}
+	}
+}

@@ -1,0 +1,122 @@
+Mods: {
+	Wispbound: {
+		Projectiles.WispiteFlame.DisplayName: Wispite Flame
+		Items: {
+			HauntTonic: {
+				DisplayName: Haunt Tonic
+				Tooltip: Every fourth non-minion hit applies Haunt. Replaces any other elemental tonic
+			}
+			SporeTonic: {
+				DisplayName: Spore Tonic
+				Tooltip: Every fourth non-minion hit applies Spore. Replaces any other elemental tonic
+			}
+			ShardTonic: {
+				DisplayName: Shard Tonic
+				Tooltip: Every fourth non-minion hit applies Shard. Replaces any other elemental tonic
+			}
+			StaticTonic: {
+				DisplayName: Static Tonic
+				Tooltip: Every fourth non-minion hit applies Static. Replaces any other elemental tonic
+			}
+			VoidTonic: {
+				DisplayName: Void Tonic
+				Tooltip: Every fourth non-minion hit applies Void. Replaces any other elemental tonic
+			}
+			WispArrow: {
+				DisplayName: Wisp Arrow
+				Tooltip:
+					'''
+					Curves slightly toward a nearby enemy after 0.5 seconds
+					Applies the Haunt mark
+					'''
+			}
+			SporeArrow: {
+				DisplayName: Spore Arrow
+				Tooltip:
+					'''
+					Releases a short-lived spore cloud on hit
+					Applies the Spore mark
+					'''
+			}
+			FacetArrow: {
+				DisplayName: Facet Arrow
+				Tooltip:
+					'''
+					Splits into two shards when it hits a block
+					Applies the Shard mark
+					'''
+			}
+			StaticArrow: {
+				DisplayName: Static Arrow
+				Tooltip:
+					'''
+					Pierces 1 extra enemy and sparks on hit
+					Applies the Static mark
+					'''
+			}
+			HollowArrow: {
+				DisplayName: Hollow Arrow
+				Tooltip:
+					'''
+					Ignores 8 enemy defense
+					Applies the Void mark
+					'''
+			}
+			WispiteHelmet: {
+				DisplayName: Wispite Helmet
+				Tooltip: 7% increased melee critical strike chance
+				SetBonus: 10% increased melee damage. Melee hits loose a wisp flame at the nearest enemy
+			}
+			WispiteBreastplate: {
+				DisplayName: Wispite Breastplate
+				Tooltip: 8% increased melee damage
+			}
+			WispiteGreaves: {
+				DisplayName: Wispite Greaves
+				Tooltip: 10% increased melee speed
+			}
+			WispiteAxe: {
+				DisplayName: Wispite Axe
+				Tooltip: Applies the Haunt mark
+			}
+			WispiteHammer: {
+				DisplayName: Wispite Hammer
+				Tooltip: Applies the Haunt mark
+			}
+		}
+		Buffs: {
+			HauntTonicBuff: {
+				DisplayName: Haunt Tonic
+				Description: Every fourth non-minion hit applies Haunt
+			}
+			SporeTonicBuff: {
+				DisplayName: Spore Tonic
+				Description: Every fourth non-minion hit applies Spore
+			}
+			ShardTonicBuff: {
+				DisplayName: Shard Tonic
+				Description: Every fourth non-minion hit applies Shard
+			}
+			StaticTonicBuff: {
+				DisplayName: Static Tonic
+				Description: Every fourth non-minion hit applies Static
+			}
+			VoidTonicBuff: {
+				DisplayName: Void Tonic
+				Description: Every fourth non-minion hit applies Void
+			}
+		}
+		Projectiles: {
+			WispArrowProjectile.DisplayName: Wisp Arrow
+			SporeArrowProjectile.DisplayName: Spore Arrow
+			FacetArrowProjectile.DisplayName: Facet Arrow
+			StaticArrowProjectile.DisplayName: Static Arrow
+			HollowArrowProjectile.DisplayName: Hollow Arrow
+			SporeArrowPuff.DisplayName: Spore Puff
+			FacetArrowSplinter.DisplayName: Arrow Splinter
+		}
+		RecipeGroups: {
+			EvilChunk: Rotten Chunk or Vertebra
+		}
+	}
+}

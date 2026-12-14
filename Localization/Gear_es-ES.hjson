@@ -1,0 +1,103 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			MoonhoundBlade: {
+				DisplayName: Hoja del sabueso lunar
+				Tooltip:
+					'''
+					Cada golpe lanza una media luna a través de muros (75% de daño, golpea hasta 3 enemigos)
+					Aplica la marca Espectro
+					'''
+			}
+			WhisperBow: {
+				DisplayName: Arco susurrante
+				Tooltip:
+					'''
+					Convierte las flechas de madera en flechas espirituales guiadas que golpean dos veces
+					Aplica la marca Espectro
+					'''
+			}
+			WispLanternStaff: {
+				DisplayName: Báculo del farol fatuo
+				Tooltip:
+					'''
+					Invoca un fuego fatuo que embiste enemigos (clic derecho sobre un enemigo para fijarlo)
+					Aplica la marca Espectro
+					'''
+			}
+			LanternistHat: {
+				DisplayName: Sombrero del farolero
+				Tooltip:
+					'''
+					Aumenta todo el daño un 6%
+					'''
+				SetBonus:
+					'''
+					Emites luz
+					Al recibir daño liberas un pulso que hiere y marca con Espectro a los enemigos cercanos (10 s de recarga)
+					Con el amuleto espiritual tienes 4 fuegos fae
+					'''
+			}
+			LanternistCoat: {
+				DisplayName: Abrigo del farolero
+				Tooltip:
+					'''
+					Aumenta la probabilidad de golpe crítico un 5%
+					'''
+			}
+			LanternistBoots: {
+				DisplayName: Botas del farolero
+				Tooltip:
+					'''
+					Aumenta la velocidad de movimiento un 8%
+					'''
+			}
+			LanternDisc: {
+				DisplayName: Disco del farol
+				Tooltip:
+					'''
+					Un disco que va y vuelve; puedes lanzar dos a la vez
+					Aplica la marca Espectro
+					'''
+			}
+			SpiritCharm: {
+				DisplayName: Amuleto espiritual
+				Tooltip:
+					'''
+					Aumenta el maná máximo en 40 y el daño mágico un 8%
+					Hasta 3 fuegos fae giran a tu alrededor y se lanzan contra enemigos cercanos (22 de daño, uno nuevo cada 2,5 s)
+					'''
+			}
+			FaeSlippers: {
+				DisplayName: Zapatillas fae
+				Tooltip:
+					'''
+					Permite un salto extra flotante y +6% de velocidad de movimiento
+					Al hacer el doble salto estalla un anillo feérico (8 bloques) que marca con Espectro a los enemigos cercanos (3 s de recarga)
+					'''
+			}
+			SpiritSightPotion: {
+				DisplayName: Poción de vista espiritual
+				Tooltip:
+					'''
+					Otorga visión nocturna
+					Aumenta la probabilidad de golpe crítico un 8%
+					'''
+			}
+		}
+		Projectiles: {
+			CharmFire.DisplayName: Fuego fae
+			LanternDiscProj.DisplayName: Disco del farol
+		}
+		Buffs: {
+			SpiritSightBuff: {
+				DisplayName: Vista espiritual
+				Description: Ves en la oscuridad y golpeas con precisión
+			}
+			WispMinionBuff: {
+				DisplayName: Fuego fatuo
+				Description: Un fuego fatuo lucha por ti
+			}
+		}
+	}
+}

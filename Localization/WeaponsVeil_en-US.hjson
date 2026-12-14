@@ -1,0 +1,53 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			KarakasaParasol: {
+				DisplayName: Karakasa Parasol
+				Tooltip:
+					'''
+					Right-click to block frontal enemy shots for 0.5s (1s cooldown) and slow your fall
+					Applies the Haunt mark
+					'''
+			}
+			ChochinLantern: {
+				DisplayName: Chōchin Lantern
+				Tooltip:
+					'''
+					Fires a paper lantern without ammo; drops lights that arc within 6 tiles (29% damage)
+					Applies the Haunt mark
+					'''
+			}
+			ProcessionBell: {
+				DisplayName: Procession Bell
+				Tooltip:
+					'''
+					Sends an expanding wave that destroys ordinary non-boss enemy shots up to 60 damage
+					Applies the Haunt mark
+					'''
+			}
+			ProcessionBanner: {
+				DisplayName: Procession Banner
+				Tooltip:
+					'''
+					Summons marching spear throwers (+8% damage per marcher behind it)
+					Applies the Haunt mark
+					'''
+			}
+		}
+		Projectiles: {
+			KarakasaGuard.DisplayName: Open Karakasa
+			ChochinShot.DisplayName: Paper Lantern
+			ChochinLight.DisplayName: Lantern Light
+			ChochinArc.DisplayName: Lantern Arc
+			ProcessionWave.DisplayName: Bell Wave
+			ProcessionMarcher.DisplayName: Spectral Marcher
+			ProcessionSpear.DisplayName: Spectral Spear
+		}
+		Buffs: {
+			ProcessionBuff: {
+				DisplayName: Spectral Procession
+				Description: Spectral marchers follow you and throw spears at nearby enemies
+			}
+		}
+	}
+}

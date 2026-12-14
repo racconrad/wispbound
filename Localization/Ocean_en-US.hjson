@@ -1,0 +1,54 @@
+Mods: {
+	Wispbound: {
+		NPCs.Umibozu.DisplayName: Umibozu
+		Bestiary.Umibozu: A silent sea-monk apparition that swells with black brine, summoning a downward undertow that bursts into surf waves.
+		Items: {
+			AnchorFlail: {
+				DisplayName: Anchor Flail
+				Tooltip:
+					'''
+					Hold to spin an anchor (60% damage), then release to hurl it
+					Downward plunging slams deal 35% bonus damage; applies the Static mark
+					'''
+			}
+			TetheredHarpoon: {
+				DisplayName: Tethered Harpoon
+				Tooltip:
+					'''
+					Launches a tethered harpoon that reels struck foes toward you (pulls you toward bosses)
+					Applies the Static mark
+					'''
+			}
+			TideLadle: {
+				DisplayName: Tide Ladle
+				Tooltip:
+					'''
+					Pours a brine flood along the ground that sinks foes for 3s (+15% damage taken)
+					Applies the Static mark
+					'''
+			}
+			DrownedSailorBell: {
+				DisplayName: Drowned Sailor Bell
+				Tooltip:
+					'''
+					Summons drowned sailors that move and strike 25% faster while wet or in rain
+					Applies the Static mark
+					'''
+			}
+		}
+		Projectiles: {
+			UmibozuWhirlpool.DisplayName: Tidal Undertow
+			UmibozuWave.DisplayName: Surf Wave
+			AnchorFlailProj.DisplayName: Iron Anchor
+			HarpoonHead.DisplayName: Tethered Harpoon
+			TideFlood.DisplayName: Surging Tide
+			DrownedSailor.DisplayName: Drowned Sailor
+		}
+		Buffs: {
+			DrownedSailorBuff: {
+				DisplayName: Drowned Crew
+				Description: Funayurei drowned sailors fight at your side
+			}
+		}
+	}
+}

@@ -1,0 +1,47 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			SluiceHook: {
+				DisplayName: Garfio de esclusa
+				Tooltip:
+					'''
+					Suelta para lanzar el garfio y atraer al primer enemigo alcanzado
+					Mantén hasta 1.5 s para potenciar la ola terrestre (40% a 125% de daño); aplica Espora
+					'''
+			}
+			ReedBlowpipe: {
+				DisplayName: Cerbatana de junco
+				Tooltip:
+					'''
+					Los dardos implantan brotes que estallan tras 3 s (24% de daño); golpéalos al brillar por 135%
+					Aplica la marca Espora
+					'''
+			}
+			FogPitcher: {
+				DisplayName: Cántaro de niebla
+				Tooltip:
+					'''
+					Coloca hasta 3 bancos de niebla dañinos de 12 s en el cursor; aplica Espora
+					Tus disparos mágicos que cruzan la niebla se duplican una vez con 50% de daño
+					'''
+			}
+			MillwheelRod: {
+				DisplayName: Vara del molino
+				Tooltip:
+					'''
+					Coloca un centinela que dispara vainas; los látigos lo aceleran (máx. 5 cargas, decae tras 4 s)
+					Aplica la marca Espora
+					'''
+			}
+		}
+		Projectiles: {
+			SluiceHookHead.DisplayName: Garfio de esclusa
+			SluiceWave.DisplayName: Ola de esclusa
+			ReedDart.DisplayName: Dardo de junco
+			ReedSporeBud.DisplayName: Brote de esporas
+			FogBank.DisplayName: Banco de niebla
+			MillwheelSentry.DisplayName: Molino centinela
+			MillwheelPod.DisplayName: Vaina de esporas del molino
+		}
+	}
+}

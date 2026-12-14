@@ -1,0 +1,127 @@
+Mods: {
+	Wispbound: {
+		Events: {
+			Interrupted: A greater power arrives. The omen scatters.
+			KupalaNight: {
+				Start: Kupala Night falls. A fern blooms near the spawn point; defend it until dawn.
+				Win: Dawn breaks and the fern flower is yours.
+				Lose: The fern flower is lost.
+			}
+		}
+		NPCs.KupalaFern.DisplayName: Kupala Fern
+		Items.FernFlower: {
+			DisplayName: Fern Flower
+			Tooltip:
+				'''
+				Reveals hidden treasure and sheds a rosy light while visible
+				Picking up a Heart or Mana Star blooms a 10-tile pollen ring: +6 life, 18 damage (30 in Hardmode), and Spore mark (2.5s cooldown)
+				'''
+		}
+		Events.MillFlood: {
+			Start: The sluices of the old mill give way. Hold the ground while the pressure rises.
+			Boss: The Reed Bailiff comes to collect.
+			Win: The flood drains away.
+			Lose: The mill floods unopposed.
+		}
+		NPCs.ReedBailiff.DisplayName: Reed Bailiff
+		Items.SluiceKey: {
+			DisplayName: Sluice Key
+			Tooltip:
+				'''
+				Use in Mirewood to start the Mill Flood
+				Survive the waves and defeat the Reed Bailiff
+				'''
+		}
+		Items.RollingMillstone: {
+			DisplayName: Rolling Millstone
+			Tooltip:
+				'''
+				Throws a millstone that rolls along the ground (max 2)
+				Gains up to +30% damage the farther it rolls and applies Spore
+				'''
+		}
+		Projectiles: {
+			EventSignal.DisplayName: Omen Signal
+			RollingMillstoneProj.DisplayName: Rolling Millstone
+		}
+		Events.SkyStorm: {
+			Start: The sky breaks into a storm. Sparks gather where lightning will strike.
+			Raiju: A Raiju rides the lightning down.
+			Win: The sky storm passes.
+			Lose: The sky storm blows itself out unclaimed.
+		}
+		NPCs.RaijuBeast.DisplayName: Raiju
+		Projectiles.StormBolt.DisplayName: Lightning
+		Items.RaijuTail: {
+			DisplayName: Raiju Tail
+			Tooltip:
+				'''
+				+10% movement speed and negates fall damage
+				Landing from a 6+ tile fall discharges a 9-tile lightning shockwave for 28-42 damage (50-75 in Hardmode) and Static (3s cooldown)
+				'''
+		}
+		Events.WildHunt: {
+			Start: A horn answers from the dark. The Wild Hunt rides.
+			Half: Half of the riders have fallen.
+			Boss: The Huntmaster takes the field.
+			Win: The Wild Hunt is broken.
+			Lose: The Wild Hunt rides on.
+		}
+		NPCs.SpectralRider.DisplayName: Spectral Rider
+		NPCs.HuntMaster.DisplayName: Huntmaster
+		Projectiles.PhantomRider.DisplayName: Phantom Rider
+		Items.CrackedHuntHorn: {
+			DisplayName: Cracked Hunting Horn
+			Tooltip:
+				'''
+				Calls the Wild Hunt
+				Usable on the surface at night in hardmode
+				'''
+		}
+		Items.HuntSpur: {
+			DisplayName: Huntmaster's Spur
+			Tooltip:
+				'''
+				Allows fast running and +8% movement speed
+				Galloping for 1.5s ignites spectral hooves: your next hit unleashes a 6-tile cone ahead for 45 bonus damage and Haunt (3.5s cooldown)
+				'''
+		}
+		Items.HornOfTheHunt: {
+			DisplayName: Horn of the Hunt
+			Tooltip:
+				'''
+				Calls a phantom rider that charges from behind you at the cursor's height
+				Passes through walls and all enemies; applies the Haunt mark
+				'''
+		}
+		Events.PoludnitsaHour: {
+			Start: The sand stands still. The Lady of Noon walks the desert.
+			Win: The Lady of Noon scatters into straw.
+			BeStill: Be still!
+			KeepMoving: Keep moving!
+			Lose: The Lady of Noon fades with the heat.
+		}
+		NPCs.Poludnitsa.DisplayName: Poludnitsa
+		Items.NoonKerchief: {
+			DisplayName: Noon Kerchief
+			Tooltip:
+				'''
+				Grants immunity to Confused and up to +8% damage, peaking at noon
+				Daytime hits trigger a Solar Mirage flare every 7s (4.5s at noon): 20 damage (34 in Hardmode), On Fire! for 4s, and Shard
+				'''
+		}
+		NPCs.PossessedLantern.DisplayName: Possessed Lantern
+		NPCs.PossessedUmbrella.DisplayName: Possessed Umbrella
+		NPCs.PossessedSandal.DisplayName: Possessed Sandal
+		Projectiles.SeizureNet.DisplayName: Seizure Net
+		Projectiles.EventHazard.DisplayName: Grounded Current
+		Projectiles.EchoRider.DisplayName: Echo Rider
+		Projectiles.HuntArrow.DisplayName: Hunt Arrow
+		Projectiles.HuntHound.DisplayName: Spectral Hound
+		Projectiles.NoonSickle.DisplayName: Noon Sickle
+		Projectiles.MirageFlare.DisplayName: Heat Mirage
+		Projectiles.ThunderBall.DisplayName: Ball Lightning
+		Projectiles.SparkAftershock.DisplayName: Lightning Aftershock
+		Projectiles.BailiffMillstone.DisplayName: Rolling Millstone
+	}
+}

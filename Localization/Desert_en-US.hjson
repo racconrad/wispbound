@@ -1,0 +1,55 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			NoonSickle: {
+				DisplayName: Noon Sickle
+				Tooltip:
+					'''
+					Damage scales with the sun: up to +40% at noon and -20% at midnight
+					Swings around noon release a heat shimmer wave (65% damage); applies Static
+					'''
+			}
+			MirageBow: {
+				DisplayName: Mirage Bow
+				Tooltip:
+					'''
+					Each shot also fires from two mirages 5 tiles to each side for 40% damage
+					Applies the Static mark
+					'''
+			}
+			Hourglass: {
+				DisplayName: Hourglass
+				Tooltip:
+					'''
+					Rewinds struck enemies 2 seconds back; bosses resist and take +15% damage
+					Applies the Static mark
+					'''
+			}
+			ScarabLantern: {
+				DisplayName: Scarab Lantern
+				Tooltip:
+					'''
+					Summons a scarab that rolls a sand ball, growing up to 2.5x size and damage over 4s before ramming
+					Applies the Static mark
+					'''
+			}
+		}
+		NPCs: {
+			SheafWight.DisplayName: Sheaf Wight
+		}
+		Bestiary: {
+			SheafWight: A wraith of sackcloth and sun-baked straw that stalks the dunes with a harvest sickle. Under the midday sun it moves faster and strikes harder.
+		}
+		Projectiles: {
+			HeatShimmerWave.DisplayName: Heat Shimmer Wave
+			HourglassPulse.DisplayName: Hourglass Sand
+			ScarabMinion.DisplayName: Dune Scarab
+		}
+		Buffs: {
+			ScarabBuff: {
+				DisplayName: Dune Scarab
+				Description: A desert scarab rolls growing sand balls into your enemies
+			}
+		}
+	}
+}

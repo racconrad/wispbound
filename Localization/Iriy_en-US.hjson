@@ -1,0 +1,136 @@
+Mods: {
+	Wispbound: {
+		Sky: {
+            Counterpoint: "Alkonost: The hymn is whole again, sister. Sirin: Then let it end the way it began."
+            SolarWrath: "Alkonost: You silenced her song. Then hear mine!"
+            LunarLament: "Sirin: Rest, sister. I will carry your dawn."
+            SunnyDay: "Alkonost falls last and the sky opens: a sunny day dawns."
+            RainyDay: "Sirin falls last and the sky weeps: the rain begins."
+            Reunited: "Their last notes meet among the clouds. Iriy falls silent."
+			AltarAwaken: The crystal egg breaks high above. Alkonost descends wrapped in light, and Sirin wrapped in shadow!
+			AltarNeedsFeather: The twin altar awaits a Crystal Egg.
+			AltarNeedsHardmode: The altar sleeps until the souls of Hardmode awaken.
+			GateNeedsStatic: The feathered mechanism only yields to a Static Resonance reaction nearby.
+			GateNeedsSkeletron: The feathers will not part until the dungeon's curse is broken.
+			GateNeedsKey: A Feather Key is required to unseal the gate of Iriy.
+		}
+		Tiles: {
+		}
+		NPCs: {
+			AlkonostAcolyte.DisplayName: Alkonost Acolyte
+			SirinAcolyte.DisplayName: Sirin Acolyte
+			Alkonost.DisplayName: Alkonost
+			Sirin.DisplayName: Sirin
+		}
+		Bestiary: {
+			AlkonostAcolyte: A golden choir-bird of Iriy. It sheds buoyant feathers that drift upward before chiming sideways in bright waves.
+			SirinAcolyte: An indigo choir-bird of Iriy. It perches overhead, marks a vertical lane and drops crescent lament blades that level off at its quarry's height.
+			Alkonost: Bird of dawn and joy, keeper of the day gate of Iriy. She never lands: she hangs high, marks a line through where you stand and streaks along it, leaving feathers hanging in her wake, and winds her song into a spiral that turns clockwise. Wounded together with her sister, the two sing as one; if Sirin falls first, Alkonost sings the missing part as wrath and dives twice.
+			Sirin: Bird of dusk and sorrow, keeper of the night gate of Iriy. She stays low, near the ground, weeping as she sings: her bells toll one after the other, two walls of sorrow close from above and below around one silent lane, and her song spirals counter-clockwise. If Alkonost falls first, Sirin stops to mourn her and sings the dawn part in a slower lament.
+		}
+		Projectiles: {
+			AlkonostNoteProj.DisplayName: Golden Note
+			SirinArrowProj.DisplayName: Dirge Arrow
+			SirinWispProj.DisplayName: Sorrow Wisp
+			AcolyteChimeFeatherProj.DisplayName: Chime Feather
+			AcolyteLamentBladeProj.DisplayName: Lament Blade
+			AcolyteOmenProj.DisplayName: Omen Feather
+			JoyNoteProj.DisplayName: Song of Joy
+			DawnChordProj.DisplayName: Dawn Chorus
+			JoyGlissandoProj.DisplayName: Rising Glissando
+			SorrowTearProj.DisplayName: Weeping Cadence
+			SorrowDirgeProj.DisplayName: Song of Sorrow
+			SorrowBellProj.DisplayName: Twilight Bell
+		}
+		Buffs: {
+			JoyfulLiftBuff: {
+				DisplayName: Joyful Lift
+				Description: Buoyed by golden harmony: +12% movement speed and slow fall
+			}
+			RaptureDazeBuff: {
+				DisplayName: Rapture Daze
+				Description: Overcome by Alkonost's joy: buoyant flight pulls upward unless you hold Down
+			}
+			SorrowWeightBuff: {
+				DisplayName: Sorrow's Weight
+				Description: Weighed down by Sirin's dirge: heavier gravity and -12% movement speed
+			}
+		}
+		Items: {
+			ChoralFeather: {
+				DisplayName: Crystal Egg
+				Tooltip:
+					'''
+					Two songs sleep beneath the glass
+					Use under the open sky in Hardmode to summon Alkonost and Sirin
+					'''
+			}
+			IriyWings: {
+				DisplayName: Iriy Wings
+				Tooltip:
+					'''
+					Allows flight and slow fall
+					Taking off or reaching 15% flight fuel blasts a 9-tile downward gust for 60 damage, knocking foes down and applying Static (3s cooldown)
+					'''
+			}
+			DownfeatherCloak: {
+				DisplayName: Downfeather Cloak
+				Tooltip:
+					'''
+					Grants controlled featherfall and negates fall damage
+					Double-tap a direction to dash briefly and invulnerably, hitting enemies you pass through for 60 damage and Haunt, and leaving a trail of glowing feathers (1.2s cooldown)
+					'''
+			}
+			FulminantPlume: {
+				DisplayName: Fulminant Plume
+				Tooltip:
+					'''
+					+20% Resonance reaction damage while airborne
+					Static reactions restore 25% wing flight time and grant +20% movement speed for 4 seconds (1s cooldown)
+					'''
+			}
+			StaticTuningFork: {
+				DisplayName: Static Tuning Fork
+				Tooltip:
+					'''
+					Every 3rd hit while moving fast rings a tuning chord that applies Static and arcs to 3 nearby enemies (12 tiles) for 45 damage and Static (1.5s cooldown)
+					'''
+			}
+			ChoralPlume: {
+				DisplayName: Choral Plume
+				Tooltip: Crafted into Alkonost's Harp and Sirin's Dirge
+			}
+			TwinChoirCharm: {
+				DisplayName: Twin Choir Charm
+				Tooltip:
+					'''
+					Ascending: +15% movement speed and +15% reaction damage; descending/grounded: +8 defense and 8% damage reduction
+					Midair reversal (2.5s cooldown): rising to falling heals 15 life with lift; falling to rising emits a 12-tile Static wave for 70 damage
+					'''
+			}
+			AlkonostHarp: {
+				DisplayName: Alkonost's Harp
+				Tooltip:
+					'''
+					Plays rising golden notes that apply Static marks
+					Notes within 8 tiles arc a resonant chord line (65% damage)
+					'''
+			}
+			SirinDirgeBow: {
+				DisplayName: Sirin's Dirge
+				Tooltip:
+					'''
+					Turns wooden arrows into curving lament shafts that apply Static marks
+					Splits into two drifting sorrow wisps (55% damage) on impact
+					'''
+			}
+			IriyDuoBag: {
+				DisplayName: Treasure Bag (Alkonost & Sirin)
+				Tooltip: Right click to open
+			}
+		}
+		Projectiles: {
+			DownfeatherProj.DisplayName: Glowing Downfeather
+		}
+	}
+}

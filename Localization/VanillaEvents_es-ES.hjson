@@ -1,0 +1,67 @@
+Mods: {
+	Wispbound: {
+		Buffs: {
+			GroundedBuff: {
+				DisplayName: Anclado
+				Description: El chillido de Mothron no te deja volar.
+			}
+		}
+		Rounds: {
+			Slime: Lluvia de slimes
+			Pirates: Invasión pirata
+			Martians: Locura marciana
+			Army: El Ejército del Viejo
+			Round: Ronda {0} de {1}
+			Wave: Oleada {0} de {1}
+			Rest: "Ronda {0} de {1}: descanso, {2} s"
+			Next: Comienza la ronda {0} de {1}.
+			King: El Rey Slime
+			SlimeWon: La lluvia amaina, aunque aún cae algún slime.
+			Upgrade: Mejora disponible. Haz clic derecho en el soporte del cristal.
+			Picks: "Elige una mejora ({0})"
+			Damage: "Daño de torretas: +{1}% por mejora\nTienes {0} · ejército de nivel {2}"
+			Pierce: "Penetración de armadura: +{1} por mejora\nTienes {0} · ejército de nivel {2}"
+			Flame: "Torretas incendiarias: {1} s de quemadura por mejora\nTienes {0} · ejército de nivel {2}"
+			Ichor: "Torretas de icor: {1} s por mejora\nTienes {0} · ejército de nivel {2}"
+			Skip: Saltar el descanso
+			Close: Cerrar
+			Wall: La barrera del cristal no te deja salir.
+			Reach: "Alcance del evento: {0} bloques de ancho."
+			Cramped: "Falta espacio: se necesitan 60 bloques libres a cada lado. Alcance aproximado: {0} bloques."
+			Shield: Escudo temporal
+			Sweep: Barrido de maná
+			Laser: Rayo colosal
+			NoBoss: "{0}: sin jefe"
+			Mana: "{0} / {1}"
+			Cost: "{0}: {1} de maná"
+			Cooling: "{0}: {1} s"
+			Fury: Furia de torretas
+			Aegis: Égida del cristal
+			Victory: ¡El cristal resiste!
+			Defeat: El cristal ha caído
+			Stars: Lluvia estelar
+			Stasis: Estasis
+			Mend: Sanar cristal
+			Purge: Purga
+		}
+		Items: {
+			ManaCoffer: {
+				Fades: Fuera del evento se desvanecería
+				DisplayName: Cofre de maná
+				Tooltip: "Guarda hasta 32 de maná etéreo; lo recoge solo en 40 casillas\nClic derecho con maná en la mano para depositar, sin él para sacar\nLo guardado se conserva entre eventos\nLo vende el Tabernero"
+			}
+			EternalManaCoffer: {
+				DisplayName: Cofre eterno de maná
+				Tooltip: "Guarda hasta 80 de maná etéreo; lo recoge solo en toda la arena\nClic derecho con maná en la mano para depositar, sin él para sacar\nLo guardado se conserva entre eventos\nLo suelta Betsy"
+			}
+			StormGel: {
+				DisplayName: Gelatina tormentosa
+				Tooltip: Llama a la lluvia de slimes.
+			}
+			MartianBeacon: {
+				DisplayName: Baliza marciana
+				Tooltip: Llama a la locura marciana. Requiere haber vencido al Gólem.
+			}
+		}
+	}
+}

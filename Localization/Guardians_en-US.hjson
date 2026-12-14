@@ -1,0 +1,215 @@
+Mods: {
+	Wispbound: {
+		NPCs: {
+			StormGuardian.DisplayName: Storm Guardian
+			WispGuardian.DisplayName: Will-o'-Wisp Guardian
+			CrystalGuardian.DisplayName: Crystal Guardian
+			ThresholdGuardian.DisplayName: Threshold Guardian
+			ForestGuardian.DisplayName: Forest Guardian
+			OceanGuardian.DisplayName: Ocean Guardian
+			DesertGuardian.DisplayName: Desert Guardian
+			GuardianAttack.DisplayName: Living magic
+		}
+		Bestiary: {
+			StormGuardian: Pure mana that wakes with the rain in hardmode. Peaceful while nobody attacks it.
+			WispGuardian: A flame that roams the Underworld and hides among false lights.
+			CrystalGuardian: Void crystals that live in the widest caverns and smother the light when they fight.
+			ThresholdGuardian: Keeps the mouth of the Underworld so that nothing crosses it. Wields blessed light.
+			ForestGuardian: Pure mana watching over the giant trees. Peaceful while nobody harms the harmless.
+			OceanGuardian: Pure mana watching over the shore after midnight. Peaceful while nobody harms the harmless.
+			DesertGuardian: Pure mana watching over the oases on clear days. Peaceful while nobody harms the harmless.
+		}
+		Items: {
+			ElementalBlaster: {
+				DisplayName: Guardians' Blaster
+				Tooltip: "Click to fire three orbs\nHold to charge, release to fire a beam\nEach shot changes element: forest poisons, ocean pierces, desert burns"
+			}
+			ElementalQuiver: {
+				DisplayName: Guardians' Quiver
+				Tooltip: "Your arrows turn into elemental arrows\nThey alternate between forest (poison), ocean (pierce) and desert (fire)"
+			}
+			ThresholdCore: {
+				DisplayName: Threshold Core
+				Tooltip: The heart of the Threshold Guardian
+			}
+			StormCore: {
+				DisplayName: Storm Core
+				Tooltip: "A Guardian's heart, still crackling"
+			}
+			WillOWispCore: {
+				DisplayName: Will-o'-Wisp Core
+				Tooltip: "A Guardian's heart, burning without heat"
+			}
+			CrystalCore: {
+				DisplayName: Crystal Core
+				Tooltip: "A Guardian's heart, cold and silent"
+			}
+			StormEye: {
+				DisplayName: Eye of the Storm
+				Tooltip: "8% increased ranged damage and 10% increased ranged critical strike chance"
+			}
+			BlessedLight: {
+				DisplayName: Blessed Light
+				Tooltip: "'Lighter than a feather, and it does not go out'"
+			}
+			ThresholdBag: {
+				DisplayName: Treasure Bag (Threshold Guardian)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+			ThresholdHalo: {
+				DisplayName: Halo of the Threshold
+				Tooltip: "A ring of light surrounds you and changes colour at random\nYour hits may inflict the harm of its colour: fire, frost, venom, shadow or fortune\n'The light arms your soul'"
+			}
+			BlessedPickaxe: {
+				DisplayName: Dawn Pickaxe
+				Tooltip: "Gives light while held"
+			}
+			BlessedHook: {
+				DisplayName: Light Hook
+				Tooltip: "'A thread that will not break'"
+			}
+			BlessedBreezeStaff: {
+				DisplayName: Blessed Breeze Staff
+				Tooltip: "Blessed light bursts where it strikes"
+			}
+			BlessedTideStaff: {
+				DisplayName: Blessed Tide Staff
+				Tooltip: "Blessed light bursts where it strikes"
+			}
+			BlessedOasisStaff: {
+				DisplayName: Blessed Oasis Staff
+				Tooltip: "Blessed light bursts where it strikes"
+			}
+			BlessedBrambleBow: {
+				DisplayName: Blessed Bramble Bow
+				Tooltip: "Blessed light bursts where it strikes"
+			}
+			BlessedSurgeBlade: {
+				DisplayName: Blessed Surge Blade
+				Tooltip: "Blessed light bursts where it strikes"
+			}
+			BlessedDevilLash: {
+				DisplayName: Blessed Devil Lash
+				Tooltip: "Blessed light bursts where it strikes"
+			}
+			BlessedTrinityStaff: {
+				DisplayName: Blessed Staff of the Three Guardians
+				Tooltip: "Blessed light bursts where it strikes"
+			}
+			ImpureCoin: {
+				DisplayName: Impure Coin
+				Tooltip: "Use it by the barrier of the Underworld\nCracks the seal and forces its Guardian to appear"
+			}
+			BreezeStaff: {
+				DisplayName: Breeze Staff
+				Tooltip: "Casts three leaves that flock towards your enemies"
+			}
+			TideStaff: {
+				DisplayName: Tide Staff
+				Tooltip: "Casts a drifting bubble that bursts into a wide splash"
+			}
+			OasisStaff: {
+				DisplayName: Oasis Staff
+				Tooltip: "Releases two wandering embers that look for something to burn"
+			}
+			BrambleBow: {
+				DisplayName: Bramble Bow
+				Tooltip: "Turns arrows into seeds that grow a bramble where they land\nUp to three brambles at once"
+			}
+			SurgeBlade: {
+				DisplayName: Surge Blade
+				Tooltip: "Every third swing releases a water serpent"
+			}
+			DevilLash: {
+				DisplayName: Dust Devil Lash
+				Tooltip: "Your summons focus struck enemies\nRaises a dust devil on what it lashes"
+			}
+			TrinityStaff: {
+				DisplayName: Staff of the Three Guardians
+				Tooltip: "Summons a will-o'-wisp that circles you and strikes with the three elements at once\nTakes 3 minion slots"
+			}
+			GuardianHeart: {
+				DisplayName: Heart of the Guardians
+				Tooltip: "+3 defense and +20 maximum mana\nImmunity to On Fire!"
+			}
+			GladeSeed: {
+				DisplayName: Glade Seed
+				Tooltip: "Summons a little forest fairy to light your way"
+			}
+			TidePearl: {
+				DisplayName: Tide Pearl
+				Tooltip: "Summons a little ocean fairy to light your way"
+			}
+			OasisCinder: {
+				DisplayName: Oasis Cinder
+				Tooltip: "Summons a little desert fairy to light your way"
+			}
+			ForestWill: {
+				DisplayName: Forest Core
+				Tooltip: A Guardian's heart, used in crafting
+			}
+			OceanWill: {
+				DisplayName: Ocean Core
+				Tooltip: A Guardian's heart, used in crafting
+			}
+			DesertWill: {
+				DisplayName: Desert Core
+				Tooltip: A Guardian's heart, used in crafting
+			}
+		}
+		Buffs: {
+			InfernalBurn: {
+				DisplayName: Infernal Burn
+				Description: The seal consumes you: ignores defense
+			}
+			GladePetBuff: {
+				DisplayName: Glade Fairy
+				Description: A forest fairy lights your way
+			}
+			TidePetBuff: {
+				DisplayName: Tide Fairy
+				Description: An ocean fairy lights your way
+			}
+			OasisPetBuff: {
+				DisplayName: Oasis Fairy
+				Description: A desert fairy lights your way
+			}
+			TrinityBuff: {
+				DisplayName: Threefold Wisp
+				Description: A will-o'-wisp fights for you
+			}
+		}
+		Seal: {
+			Near: "Something seals the way to the Underworld below you"
+			Warning: "The seal rejects you. Turn back"
+			Broken: "The barrier of the Underworld gives way"
+			Awaken: "HOW DARE YOU?! No hand of dust breaks what the light has sealed!"
+			Dying: "The seal... was never mine to hold... Light, forgive me..."
+			Leaving: "You do not deserve to cross. I will wait where the light still burns"
+			Shout0: "INSOLENT!"
+			Shout1: "KNEEL!"
+			Shout2: "BURN IN MY LIGHT!"
+			Shout3: "NOT ONE STEP FURTHER!"
+			Death: "{0} crossed the seal too soon"
+		}
+		Projectiles: {
+			ThresholdHaloRing.DisplayName: Halo of the Threshold
+			ThresholdSigil.DisplayName: Threshold Sigil
+			BlessedHookHead.DisplayName: Light Hook
+			ImpureCoinRite.DisplayName: Coin Rite
+			GladePet.DisplayName: Glade Fairy
+			TidePet.DisplayName: Tide Fairy
+			OasisPet.DisplayName: Oasis Fairy
+			LeafDart.DisplayName: Wandering Leaf
+			TideBubble.DisplayName: Tide Bubble
+			SeekingEmber.DisplayName: Wandering Ember
+			ThornSeed.DisplayName: Thorn Seed
+			BramblePatch.DisplayName: Bramble
+			SurgeSerpent.DisplayName: Surge Serpent
+			DevilLashWhip.DisplayName: Dust Devil Lash
+			LashDevil.DisplayName: Dust Devil
+			TrinityWisp.DisplayName: Threefold Wisp
+			TrinityBurst.DisplayName: Convergence
+		}
+	}
+}

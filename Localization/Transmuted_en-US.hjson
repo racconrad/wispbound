@@ -1,0 +1,108 @@
+Mods: {
+	Wispbound: {
+		Buffs: {
+			LunarFinchBuff: {
+				DisplayName: Lunar finch
+				Description: The finch fights by your side
+			}
+			MoonChill: {
+				DisplayName: Moon chill
+				Description: Slowed
+			}
+		}
+		Items: {
+			StarBoomerang: {
+				DisplayName: Star boomerang
+				Tooltip: "Throws two boomerangs that return trailing stars"
+			}
+			TideTrident: {
+				DisplayName: Tide trident
+				Tooltip: "Every thrust sends a trident of water ahead"
+			}
+			EmberWand: {
+				DisplayName: Ember wand
+				Tooltip: "The spark jumps between up to five enemies"
+			}
+			LunarFinchStaff: {
+				DisplayName: Lunar finch staff
+				Tooltip: "Summons a finch that attacks by diving"
+			}
+			GaleAnklet: {
+				DisplayName: Gale anklet
+				Tooltip: "15% more speed\nRunning leaves gusts that hurt"
+			}
+			NovaFury: {
+				DisplayName: Nova fury
+				Tooltip: "Each swing throws a fan of three bursting stars"
+			}
+			MoonGlimmer: {
+				DisplayName: Moon glimmer
+				Tooltip: "Lights and accelerates; faster at night\nRunning leaves stars that hurt"
+			}
+			TideTome: {
+				DisplayName: Tide tome
+				Tooltip: "A bouncing orb that leaves puddles"
+			}
+			FrostWarmer: {
+				DisplayName: Frost warmer
+				Tooltip: "Immune to chill and freeze\nNearby enemies are slowed and frostburnt"
+			}
+			MoonBand: {
+				DisplayName: Blood moon band
+				Tooltip: "Regenerates life, far more at night\nAt night, kills heal"
+			}
+			FloodHook: {
+				DisplayName: Flood hook
+				Tooltip: "Looses a wave where its flight ends"
+			}
+			PrismYoyo: {
+				DisplayName: Prism yoyo
+				Tooltip: "Two shards circle the yoyo and cut"
+			}
+			PrismCaster: {
+				DisplayName: Prism caster
+				Tooltip: "Every shard breaks into three on impact"
+			}
+			MoonSerpentTome: {
+				DisplayName: Moon serpent tome
+				Tooltip: "A serpent that seeks prey and pierces it"
+			}
+			EclipseGrimoire: {
+				DisplayName: Eclipse grimoire
+				Tooltip: "Three scythes circle you, then fly at the cursor"
+			}
+			BlackMoonFlail: {
+				DisplayName: Black moon flail
+				Tooltip: "Looses moon shards when it strikes"
+			}
+			MoonVane: {
+				DisplayName: Moon vane
+				Tooltip: "A whirl that drags enemies along"
+			}
+			BloomChakram: {
+				DisplayName: Bloom chakram
+				Tooltip: "Throws three; thorns grow where they cut"
+			}
+			BloodMoonBow: {
+				DisplayName: Blood moon bow
+				Tooltip: "Arrows leave as two red meteors that fall and burst"
+			}
+			BloodBoomstick: {
+				DisplayName: Ember boomstick
+				Tooltip: "Six pellets that burst"
+			}
+			TideMuramasa: {
+				DisplayName: Tide muramasa
+				Tooltip: "Every swing leaves a water cut that strikes later"
+			}
+			MoonTrinityStaff: {
+				DisplayName: Three moons staff
+				Tooltip: "The three guardians strike in formation"
+			}			MoonGauntletScepter: {
+				DisplayName: Lunar gauntlet scepter
+				Tooltip: "The grip calls the Champion's sword down"
+			}
+
+		}
+	}
+}

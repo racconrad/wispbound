@@ -1,0 +1,58 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			SpiritEssence: {
+				DisplayName: Spirit Essence
+				Tooltip:
+					'''
+					Crafted into Spirit and Forest gear, Wispite armor, Spirit Lantern, Lantern Disc, Lanternist armor, and Fae Slippers
+					Also used for Spirit Sight Potion, Haunt Tonic, Wisp Arrows, Resonance accessories, and Resonance gear
+					'''
+			}
+			FaeMoteWand: {
+				DisplayName: Fae Mote Wand
+				Tooltip:
+					'''
+					Fires motes that curve toward nearby enemies and hit twice
+					Motes ricochet off walls up to 3 times; applies the Haunt mark
+					'''
+			}
+			SerpentCoilTome: {
+				DisplayName: Serpent Coil Tome
+				Tooltip:
+					'''
+					Casts a weaving serpent that hits up to 4 enemies and inflicts Poisoned
+					Applies the Haunt mark
+					'''
+			}
+			CadejoSpiritStaff: {
+				DisplayName: Cadejo Spirit Staff
+				Tooltip:
+					'''
+					Calls a spectral hound that rushes through walls
+					Applies the Haunt mark
+					'''
+			}
+			SpiritRiftScepter: {
+				DisplayName: Spirit Rift Scepter
+				Tooltip:
+					'''
+					Opens a 14-tile rift at the cursor for 5 seconds that pulls non-boss enemies inward (max 1)
+					Applies the Haunt mark
+					'''
+			}
+		}
+		NPCs: {
+			SpiritFairy.DisplayName: Spirit Fairy
+			SpiritCadejo.DisplayName: Spirit Cadejo
+			SpiritSerpentHead.DisplayName: Spirit Serpent
+			SpiritSerpentBody.DisplayName: Spirit Serpent
+			SpiritSerpentTail.DisplayName: Spirit Serpent
+		}
+		Bestiary: {
+			SpiritFairy: Drawn to the oldest trees, these lights hunt in pairs linked by a burning tether. Slaying one leaves its partner stunned.
+			SpiritCadejo: A spectral hound that stalks the edge of sight, backs off when faced, and howls before pouncing in a high arc.
+			SpiritSerpentHead: A coil of cold light that encircles its prey and tightens the ring until a strike to its head breaks the coil.
+		}
+	}
+}

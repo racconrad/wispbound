@@ -1,0 +1,89 @@
+Mods: {
+	Wispbound: {
+		Marble: {
+			InnocentUnveiled: Su velo se llena de reflejos.
+			InnocentWrath: Los hilos dorados se tensan. Ya no esconde los ojos: no la mires.
+		}
+		NPCs: {
+			LastInnocent.DisplayName: El Último Inocente
+		}
+		Projectiles: {
+			GuardianSpearThrown.DisplayName: Lanza de la Guardiana
+			AthenaVeilHeld.DisplayName: Velo de Atenea
+			LamentHeld.DisplayName: Lamento de Mármol
+			AthenaThread.DisplayName: Hilo del velo
+			AthenaSpear.DisplayName: Lanza fantasma
+			AthenaSnake.DisplayName: Serpiente espectral
+			GorgonLockWhip.DisplayName: Mechón de Gorgona
+			LamentShard.DisplayName: Esquirla de mármol
+			InnocentSpearProj.DisplayName: Lanza de la Guardiana
+			InnocentEcho.DisplayName: Reflejo de la Inocente
+			InnocentSnakeBite.DisplayName: Serpiente de mármol
+			InnocentShardProj.DisplayName: Esquirla de mármol
+		}
+		Items: {
+			GuardianSpear: {
+				DisplayName: Lanza de la Guardiana
+				Tooltip: "Se lanza lejos y atraviesa a todos; vuelve a tu mano\nSus primeros tres golpes de cada lanzamiento hacen caer lanzas fantasma sobre el enemigo\nHasta dos lanzas a la vez"
+			}
+			AthenaVeil: {
+				DisplayName: Velo de Atenea
+				Tooltip: "Lanza un flujo de hilos de luz dorada\nCada quinto lanzamiento libera dos serpientes espectrales que persiguen a los enemigos\nSu mordida los ralentiza o los petrifica un momento"
+			}
+			GorgonLock: {
+				DisplayName: Mechón de Gorgona
+				Tooltip:
+					'''
+					{$CommonItemTooltip.Whips}
+					Los enemigos golpeados quedan medio petrificados: se mueven más lento
+					Tus esbirros les infligen 7 de daño adicional
+					'''
+			}
+			MarbleLament: {
+				DisplayName: Llanto de mármol
+				Tooltip: "Inclina la vasija hacia el cursor, la carga de luz y vierte una ráfaga de fragmentos de mármol"
+			}
+			VeiledGaze: {
+				DisplayName: Mirada velada
+				Tooltip: Al recibir daño, petrifica durante 1,5 s a los enemigos cercanos que te miran (15 s de recarga)
+			}
+			InnocentHeart: {
+				DisplayName: Corazón inocente
+				Tooltip: Con menos del 40 % de vida tu cuerpo se vuelve de mármol: 20 % menos de daño recibido, pero 15 % menos de velocidad
+			}
+			LaurelHalo.DisplayName: Halo de laurel
+			InnocentMask.DisplayName: Máscara del Último Inocente
+			InnocentBag: {
+				DisplayName: Bolsa del tesoro (El Último Inocente)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+			InnocentTrophy.DisplayName: Trofeo del Último Inocente
+			InnocentRelic.DisplayName: Reliquia del Último Inocente
+			InnocentTear: {
+				DisplayName: Lágrima de mármol
+				Tooltip:
+					'''
+					Úsala en las cuevas de mármol tras vencer a un jefe mecánico
+					Despierta a El Último Inocente
+					'''
+			}
+		}
+		Buffs: {
+			Petrified: {
+				DisplayName: Petrificado
+				Description: Convertido en piedra
+			}
+			GorgonTag: {
+				DisplayName: Medio petrificado
+				Description: Lento; los esbirros hacen más daño
+			}
+		}
+		Tiles: {
+			InnocentTrophyTile.MapEntry: Trofeo
+			InnocentRelicTile.MapEntry: Reliquia
+		}
+		Bestiary: {
+			LastInnocent: Una doncella de mármol que nunca quiso pelear. Se esconde tras su velo; la lanza y el velo de la diosa luchan por ella. Si levanta el velo, no la mires.
+		}
+	}
+}

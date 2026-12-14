@@ -1,0 +1,51 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			StrayingSickle: {
+				DisplayName: Straying Sickle
+				Tooltip:
+					'''
+					Swing to leave a spirit afterimage that repeats the cut 1 second later
+					Applies the Haunt mark
+					'''
+			}
+			DecoyBow: {
+				DisplayName: Decoy Bow
+				Tooltip:
+					'''
+					Every 3rd shot plants a 6s lantern that pulls nearby non-boss foes; shoot it with an arrow to burst it
+					Applies the Haunt mark
+					'''
+			}
+			WaywardLantern: {
+				DisplayName: Wayward Lantern
+				Tooltip:
+					'''
+					Hold and move the cursor to trace a path; release to send a wisp along it
+					Applies the Haunt mark
+					'''
+			}
+			GuideStaff: {
+				DisplayName: Guide Staff
+				Tooltip:
+					'''
+					Summons a lantern bearer that walks ahead of you
+					Your shots gain 1 extra pierce and apply Haunt after crossing its light
+					'''
+			}
+		}
+		Projectiles: {
+			StrayingSwing.DisplayName: Straying Sickle Swing
+			DecoyLantern.DisplayName: Decoy Lantern
+			DecoyBurst.DisplayName: Decoy Burst
+			WaywardWisp.DisplayName: Wayward Wisp
+			LanternBearer.DisplayName: Lantern Bearer
+		}
+		Buffs: {
+			GuideBuff: {
+				DisplayName: Lantern Bearer
+				Description: A lantern bearer guides your shots.
+			}
+		}
+	}
+}

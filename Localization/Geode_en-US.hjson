@@ -1,0 +1,51 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			PrismShard: {
+				DisplayName: Prism Shard
+				Tooltip:
+					'''
+					Crafted into Geode weapons, Resonance Prism, Chaos Dice, Shard Tonic, and Facet Arrows
+					Also used for rank II Forms and Lenses and Diamonds
+					'''
+			}
+			ShardCaster: {
+				DisplayName: Shard Caster
+				Tooltip:
+					'''
+					Fires three crystal shards in a spread
+					Applies the Shard mark
+					'''
+			}
+			FacetYoyo: {
+				DisplayName: Facet Yoyo
+				Tooltip:
+					'''
+					Hits have a 25% chance to release two crystal shards
+					Applies the Shard mark
+					'''
+			}
+		}
+		NPCs: {
+			PrismBat.DisplayName: Prism Bat
+			Shardback.DisplayName: Shardback
+		}
+		Bestiary: {
+			PrismBat: It hangs upside down from cavern ceilings and fires a refracted beam of light that bounces off stone up to twice.
+			Shardback: Armored in mineral plates, it curls into a ricocheting ball and is vulnerable only when it uncurls dizzy.
+		}
+		Biomes: {
+			GeodeBiome.DisplayName: Geode Warren
+		}
+		Tiles: {
+		}
+		Projectiles: {
+			ShardBurst.DisplayName: Crystal Shard
+			ShardBurstHostile.DisplayName: Jagged Shard
+			FacetYoyoProj.DisplayName: Facet Yoyo
+		}
+		WorldGen: {
+			Geode: Carving the Geode Warren
+		}
+	}
+}

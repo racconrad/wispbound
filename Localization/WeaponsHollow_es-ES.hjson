@@ -1,0 +1,48 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			KoshcheiNeedle: {
+				DisplayName: Aguja de Koschéi
+				Tooltip:
+					'''
+					Cada estocada revela un punto débil en el enemigo durante 3 s
+					Golpear el punto débil garantiza crítico (+25% de daño crítico); aplica Vacío
+					'''
+			}
+			NestedCrossbow: {
+				DisplayName: Ballesta anidada
+				Tooltip:
+					'''
+					Dispara virotes que encadenan hasta 2 veces con el 60% del daño del virote anterior
+					Aplica la marca Vacío
+					'''
+			}
+			ReliquaryTome: {
+				DisplayName: Tomo del relicario
+				Tooltip:
+					'''
+					Maldice a un enemigo a la vez por 3 s, acumulando el 40% de tu daño y liberándolo al terminar
+					Aplica la marca Vacío
+					'''
+			}
+			NestedCasket: {
+				DisplayName: Ataúd anidado
+				Tooltip:
+					'''
+					Coloca un centinela de 3 capas; las muertes cercanas abren una capa y sueltan una sombra 15 s (+25% por capa)
+					Aplica la marca Vacío
+					'''
+			}
+		}
+		Projectiles: {
+			NeedleStab.DisplayName: Aguja de Koschéi
+			NeedleWeakPoint.DisplayName: Punto débil
+			NestedBolt.DisplayName: Virote anidado
+			ReliquaryBolt.DisplayName: Proyectil del relicario
+			ReliquaryCurse.DisplayName: Maldición del relicario
+			ReliquaryBurst.DisplayName: Explosión del relicario
+			CasketSentry.DisplayName: Ataúd anidado
+			CasketShade.DisplayName: Sombra del ataúd
+		}
+	}
+}

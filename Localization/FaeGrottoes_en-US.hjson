@@ -1,0 +1,87 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			FaeCrystalCluster: {
+				DisplayName: Fae Crystal Cluster
+				Tooltip: Chimes softly when walked through
+			}
+			FaeCrystalClusterSmall: {
+				DisplayName: Fae Crystal Spire
+				Tooltip: A slender grotto crystal that rings gently as you pass
+			}
+			LanternCap: {
+				DisplayName: Lantern-Cap Mushroom
+				Tooltip: Brightens warmly as someone approaches
+			}
+			BlightBloom: {
+				DisplayName: Blight Bloom
+				Tooltip: A pale subterranean blossom with a dim sickly glow
+			}
+			FairyRing: {
+				DisplayName: Fairy Ring
+				Tooltip: Step inside to receive Fae Blessing once every 10 minutes
+			}
+			FaeChest: {
+				DisplayName: Fae Chest
+				Tooltip: Can be placed to store items
+			}
+			ChimeShard: {
+				DisplayName: Chime Shard
+				Tooltip:
+					'''
+					Resonance reactions ring up to 3 crystal tiles within 16 tiles for 11 area damage (20 in Hardmode)
+					Rings the target for 8 damage (17 in Hardmode) if no crystals are nearby (0.4s cooldown)
+					'''
+			}
+			CapglowCharm: {
+				DisplayName: Capglow Charm
+				Tooltip:
+					'''
+					Emits a soft bioluminescent aura around you
+					Hitting a Poisoned, Venom, or Spore-marked enemy heals 4 life, boosts glow for 4s, and spreads Spore to 1 foe within 7 tiles (3s cooldown)
+					'''
+			}
+			MoonmossLocket: {
+				DisplayName: Moonmoss Locket
+				Tooltip:
+					'''
+					Condenses a Lunar Dew shield every 7s at night (10s during the day)
+					Absorbs 25% of the next hit (up to 20 damage), restores 20 mana, and marks enemies within 8 tiles with Haunt
+					'''
+			}
+			AmberAmulet: {
+				DisplayName: Amber Amulet
+				Tooltip:
+					'''
+					Hitting a slowed, chilled, or Shard-marked enemy encases them in amber for 2s, applying Slow and Shard (3.5s cooldown)
+					Your next hit on an encased enemy shatters the amber for 24 bonus damage (40 in Hardmode)
+					'''
+			}
+			BlightWard: {
+				DisplayName: Blight Ward
+				Tooltip:
+					'''
+					Reduces the duration of removable debuffs by 25%
+					When a debuff expires on you, purges a 9-tile warding ring dealing 18 damage (32 in Hardmode), applying Spore, and granting +4 defense for 4s (4s cooldown)
+					'''
+			}
+		}
+		Tiles: {
+			FaeCrystalClusterTile.MapEntry: Fae Crystal Cluster
+			FaeCrystalClusterSmallTile.MapEntry: Fae Crystal Spire
+			LanternCapTile.MapEntry: Lantern-Cap Mushroom
+			BlightBloomTile.MapEntry: Blight Bloom
+			FairyRingTile.MapEntry: Fairy Ring
+			FaeChestTile.MapEntry: Fae Chest
+		}
+		Buffs: {
+			FaeBlessing: {
+				DisplayName: Fae Blessing
+				Description: Increases movement speed by 8% and reaction damage by 5%
+			}
+		}
+		WorldGen: {
+			FaeGrottoes: Hollowing fae grottoes
+		}
+	}
+}

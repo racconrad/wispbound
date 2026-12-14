@@ -1,0 +1,89 @@
+Mods: {
+	Wispbound: {
+		Marble: {
+			InnocentUnveiled: Her veil fills with reflections.
+			InnocentWrath: The golden threads pull tight. She no longer hides her eyes: do not look at her.
+		}
+		NPCs: {
+			LastInnocent.DisplayName: The Last Innocent
+		}
+		Projectiles: {
+			GuardianSpearThrown.DisplayName: Guardian's Spear
+			AthenaVeilHeld.DisplayName: Athena's Veil
+			LamentHeld.DisplayName: Marble Lament
+			AthenaThread.DisplayName: Veil Thread
+			AthenaSpear.DisplayName: Phantom Spear
+			AthenaSnake.DisplayName: Spectral Snake
+			GorgonLockWhip.DisplayName: Gorgon Lock
+			LamentShard.DisplayName: Marble Shard
+			InnocentSpearProj.DisplayName: Guardian's Spear
+			InnocentEcho.DisplayName: Reflection of the Innocent
+			InnocentSnakeBite.DisplayName: Marble Snake
+			InnocentShardProj.DisplayName: Marble Shard
+		}
+		Items: {
+			GuardianSpear: {
+				DisplayName: Guardian's Spear
+				Tooltip: "Thrown far, it pierces everything and flies back to your hand\nIts first three hits each throw call phantom spears down on the enemy\nUp to two spears at once"
+			}
+			AthenaVeil: {
+				DisplayName: Athena's Veil
+				Tooltip: "Casts a stream of gold light threads\nEvery fifth cast releases two spectral snakes that hunt enemies\nTheir bite slows them or turns them to stone for a moment"
+			}
+			GorgonLock: {
+				DisplayName: Gorgon Lock
+				Tooltip:
+					'''
+					{$CommonItemTooltip.Whips}
+					Struck enemies turn half to stone and move slower
+					Your minions deal 7 extra damage to them
+					'''
+			}
+			MarbleLament: {
+				DisplayName: Marble Lament
+				Tooltip: "Tips the vessel toward the cursor, fills it with light and pours out a burst of marble shards"
+			}
+			VeiledGaze: {
+				DisplayName: Veiled Gaze
+				Tooltip: When hurt, nearby enemies looking at you are turned to stone for 1.5s (15s cooldown)
+			}
+			InnocentHeart: {
+				DisplayName: Innocent Heart
+				Tooltip: Below 40% life your body turns to marble: 20% less damage taken, but 15% slower
+			}
+			LaurelHalo.DisplayName: Laurel Halo
+			InnocentMask.DisplayName: Last Innocent Mask
+			InnocentBag: {
+				DisplayName: Treasure Bag (The Last Innocent)
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen}"
+			}
+			InnocentTrophy.DisplayName: Last Innocent Trophy
+			InnocentRelic.DisplayName: Last Innocent Relic
+			InnocentTear: {
+				DisplayName: Marble Tear
+				Tooltip:
+					'''
+					Use in the marble caves after defeating a mechanical boss
+					Awakens the Last Innocent
+					'''
+			}
+		}
+		Buffs: {
+			Petrified: {
+				DisplayName: Petrified
+				Description: Turned to stone
+			}
+			GorgonTag: {
+				DisplayName: Half Stone
+				Description: Slowed; minions hit harder
+			}
+		}
+		Tiles: {
+			InnocentTrophyTile.MapEntry: Trophy
+			InnocentRelicTile.MapEntry: Relic
+		}
+		Bestiary: {
+			LastInnocent: A marble maiden who never wanted to fight. She hides behind her veil; the goddess's spear and veil fight for her. When she lifts the veil, do not look at her.
+		}
+	}
+}

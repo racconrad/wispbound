@@ -1,0 +1,53 @@
+Mods: {
+	Wispbound: {
+		NPCs.RingStrider.DisplayName: Ring Strider
+		Bestiary.RingStrider: Carries a sundial toadstool on its back. Step out of its glowing spore circle before time tightens around you.
+		Items: {
+			ChronoCleaver: {
+				DisplayName: Chrono Cleaver
+				Tooltip:
+					'''
+					Every 3rd swing or crit plants a 4.5s slowing fairy ring (max 3)
+					Deals 25% more damage to slowed foes inside a ring; applies Spore
+					'''
+			}
+			SporeRingBow: {
+				DisplayName: Spore Ring Bow
+				Tooltip:
+					'''
+					Arrows plant a slowing fairy ring on impact (33% damage) and apply Spore
+					Shots passing through a ring split off a time-echo arrow (50% damage)
+					'''
+			}
+			HourcapTome: {
+				DisplayName: Hourcap Tome
+				Tooltip:
+					'''
+					Casts an orb that blooms into a wide slowing fairy ring at the cursor (65% damage)
+					Hits inside extend its duration up to +2s; applies Spore
+					'''
+			}
+			ToadstoolDialStaff: {
+				DisplayName: Toadstool Dial Staff
+				Tooltip:
+					'''
+					Summons a mushroom sprite that orbits foes, stamps slowing fairy rings, and dashes at slowed targets
+					Applies the Spore mark
+					'''
+			}
+		}
+		Projectiles: {
+			HostileFairyRing.DisplayName: Temporal Fairy Ring
+			FairyRingZone.DisplayName: Fairy Ring
+			RingSporeArrow.DisplayName: Ring Spore Arrow
+			ChronoSporeOrb.DisplayName: Chrono Spore Orb
+			RingSprite.DisplayName: Ring Sprite
+		}
+		Buffs: {
+			RingSpriteBuff: {
+				DisplayName: Ring Sprite
+				Description: A mushroom sprite circles foes and stamps slowing fairy rings
+			}
+		}
+	}
+}

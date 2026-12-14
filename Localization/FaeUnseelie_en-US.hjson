@@ -1,0 +1,83 @@
+Mods: {
+	Wispbound: {
+		NPCs: {
+			MisfortuneFae.DisplayName: Misfortune Fae
+			BloodFae.DisplayName: Blood Fae
+			EmberFae.DisplayName: Ember Fae
+			ShroudFae.DisplayName: Shroud Fae
+		}
+		Bestiary: {
+			MisfortuneFae: A spiteful Unseelie sprite of the Corruption whose touch sours luck and leaves victims vulnerable.
+			BloodFae: A crimson leech-sprite that drinks stray vitality on contact to knit its own ragged wings.
+			EmberFae: A cinder-winged fiend of the Underworld that scorches the air with brief trails of ash and fire.
+			ShroudFae: A dungeon apparition that slips through brick and hides from sight until it closes within fifteen paces.
+		}
+		Projectiles: {
+			EmberFaeTrail.DisplayName: Ember Trail
+			EmberFaeBomb.DisplayName: Ember
+			CinderRibbonEmber.DisplayName: Cinder Trail
+			MisfortuneHex.DisplayName: Hex
+		}
+		Buffs: {
+			MisfortuneDebuff.DisplayName: Misfortune
+			MisfortuneDebuff.Description: 5% reduced critical strike chance and 5% increased damage taken
+		}
+		Conditions: {
+			RandomGear: Produces a random other rank I Form or Lens
+		}
+		Items: {
+			FaeDust: {
+				DisplayName: Fae Dust
+				Tooltip:
+					'''
+					Shimmering powder shed by hostile Unseelie fairies
+					Used to craft Fae Lanterns and reroll rank I Forms and Lenses
+					'''
+			}
+			HexedThimble: {
+				DisplayName: Hexed Thimble
+				Tooltip:
+					'''
+					Every 5th critical strike stitches a 4s Haunt thread between two foes (14 tiles), inflicting Misfortune and echoing 25% damage between them (3s cooldown)
+					Against a lone foe, pins them to pop for 25 bonus damage (45 in Hardmode) and a Haunt mark after 3 seconds
+					'''
+			}
+			SanguineLocket: {
+				DisplayName: Sanguine Locket
+				Tooltip:
+					'''
+					Every 6th melee or summon hit (2.5s cooldown) or enemy kill (1.5s cooldown) drains 5 life and applies Haunt
+					Grants +12% melee and whip speed for 3 seconds
+					'''
+			}
+			CinderRibbon: {
+				DisplayName: Cinder Ribbon
+				Tooltip: Running at high speed leaves burning embers (16 damage) that ignite enemies and apply Shard
+			}
+			ShroudVeil: {
+				DisplayName: Shroud Veil
+				Tooltip:
+					'''
+					Standing still for 1 second wraps you in a stealth veil (-400 aggro)
+					Your first attack out of the veil is a guaranteed critical strike (+25% crit damage), applies Haunt, and grants +25% speed for 1.5s (5s cooldown)
+					'''
+			}
+			HushBell: {
+				DisplayName: Hush Bell
+				Tooltip:
+					'''
+					Reduces enemy aggro (-250)
+					When an enemy closes within 7 tiles, tolls a 10-tile Haunt wave that slows non-boss enemies by 40% for 3 seconds (6s cooldown)
+					'''
+			}
+			MarshLanternCharm: {
+				DisplayName: Marsh Lantern Charm
+				Tooltip:
+					'''
+					Taking damage flashes a 14-tile marsh flare that confuses non-boss enemies for 2.5s and marks nearby foes with Spore
+					Grants +18% movement speed for 3 seconds (8s cooldown)
+					'''
+			}
+		}
+	}
+}

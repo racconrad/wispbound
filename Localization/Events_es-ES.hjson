@@ -1,0 +1,127 @@
+Mods: {
+	Wispbound: {
+		Events: {
+			Interrupted: Llega un poder mayor. El presagio se dispersa.
+			KupalaNight: {
+				Start: Cae la noche de Kupala. Un helecho florece cerca del punto de aparición; defiéndelo hasta el amanecer.
+				Win: Amanece y la flor del helecho es tuya.
+				Lose: La flor del helecho se ha perdido.
+			}
+		}
+		NPCs.KupalaFern.DisplayName: Helecho de Kupala
+		Items.FernFlower: {
+			DisplayName: Flor de helecho
+			Tooltip:
+				'''
+				Revela tesoros ocultos y emite una luz rosada mientras es visible
+				Recoger un corazón o estrella de maná abre un anillo de polen de 10 bloques: +6 de vida, 18 de daño (30 en Modo Difícil) y Espora (2.5 s de recarga)
+				'''
+		}
+		Events.MillFlood: {
+			Start: Las compuertas del viejo molino ceden. Mantén la posición mientras sube la presión.
+			Boss: El Alguacil de los Juncos viene a cobrar.
+			Win: La inundación se retira.
+			Lose: El molino se inunda sin resistencia.
+		}
+		NPCs.ReedBailiff.DisplayName: Alguacil de los Juncos
+		Items.SluiceKey: {
+			DisplayName: Llave de compuerta
+			Tooltip:
+				'''
+				Úsala en Mirewood para iniciar la inundación del molino
+				Resiste las oleadas y derrota al Alguacil de los Juncos
+				'''
+		}
+		Items.RollingMillstone: {
+			DisplayName: Muela rodante
+			Tooltip:
+				'''
+				Lanza una muela que rueda por el suelo (máximo 2)
+				Gana hasta +30% de daño cuanto más rueda y aplica Espora
+				'''
+		}
+		Projectiles: {
+			EventSignal.DisplayName: Señal del presagio
+			RollingMillstoneProj.DisplayName: Muela rodante
+		}
+		Events.SkyStorm: {
+			Start: El cielo estalla en tormenta. Las chispas se reúnen donde caerá el rayo.
+			Raiju: Un raiju desciende cabalgando el rayo.
+			Win: La tormenta celeste cesa.
+			Lose: La tormenta celeste se disipa sin dejar botín.
+		}
+		NPCs.RaijuBeast.DisplayName: Raiju
+		Projectiles.StormBolt.DisplayName: Relámpago
+		Items.RaijuTail: {
+			DisplayName: Cola de raiju
+			Tooltip:
+				'''
+				+10% de velocidad de movimiento y anula el daño por caída
+				Aterrizar tras caer 6+ bloques descarga una onda eléctrica de 9 bloques de 28-42 de daño (50-75 en Modo Difícil) y Estática (3 s de recarga)
+				'''
+		}
+		Events.WildHunt: {
+			Start: Un cuerno responde desde la oscuridad. La Cacería Salvaje cabalga.
+			Half: La mitad de los jinetes ha caído.
+			Boss: El Montero Mayor entra en combate.
+			Win: La Cacería Salvaje ha sido quebrada.
+			Lose: La Cacería Salvaje prosigue su marcha.
+		}
+		NPCs.SpectralRider.DisplayName: Jinete espectral
+		NPCs.HuntMaster.DisplayName: Montero Mayor
+		Projectiles.PhantomRider.DisplayName: Jinete fantasma
+		Items.CrackedHuntHorn: {
+			DisplayName: Cuerno de caza agrietado
+			Tooltip:
+				'''
+				Convoca la Cacería Salvaje
+				Se usa en la superficie, de noche y en modo difícil
+				'''
+		}
+		Items.HuntSpur: {
+			DisplayName: Espuela del Montero
+			Tooltip:
+				'''
+				Permite correr rápido y otorga +8% de velocidad de movimiento
+				Galopar durante 1.5 s enciende cascos espectrales: tu siguiente golpe desata un cono de 6 bloques por 45 de daño extra y Espectro (3.5 s de recarga)
+				'''
+		}
+		Items.HornOfTheHunt: {
+			DisplayName: Cuerno de la Cacería
+			Tooltip:
+				'''
+				Convoca un jinete fantasma que carga desde atrás a la altura del cursor
+				Atraviesa muros y enemigos; aplica la marca Espectro
+				'''
+		}
+		Events.PoludnitsaHour: {
+			Start: La arena se detiene. La Dama del Mediodía recorre el desierto.
+			Win: La Dama del Mediodía se deshace en paja.
+			BeStill: ¡Quieto!
+			KeepMoving: ¡Muévete!
+			Lose: La Dama del Mediodía se desvanece con el calor.
+		}
+		NPCs.Poludnitsa.DisplayName: Poludnitsa
+		Items.NoonKerchief: {
+			DisplayName: Pañuelo del mediodía
+			Tooltip:
+				'''
+				Otorga inmunidad a la confusión y hasta +8% de daño, máximo al mediodía
+				De día tus golpes desatan un espejismo solar cada 7 s (4.5 s al mediodía): 20 de daño (34 en Modo Difícil), ¡En llamas! 4 s y Esquirla
+				'''
+		}
+		NPCs.PossessedLantern.DisplayName: Farol poseído
+		NPCs.PossessedUmbrella.DisplayName: Paraguas poseído
+		NPCs.PossessedSandal.DisplayName: Sandalia poseída
+		Projectiles.SeizureNet.DisplayName: Red de embargo
+		Projectiles.EventHazard.DisplayName: Corriente terrestre
+		Projectiles.EchoRider.DisplayName: Jinete del eco
+		Projectiles.HuntArrow.DisplayName: Flecha de la cacería
+		Projectiles.HuntHound.DisplayName: Sabueso espectral
+		Projectiles.NoonSickle.DisplayName: Hoz del mediodía
+		Projectiles.MirageFlare.DisplayName: Espejismo abrasador
+		Projectiles.ThunderBall.DisplayName: Rayo globular
+		Projectiles.SparkAftershock.DisplayName: Réplica eléctrica
+		Projectiles.BailiffMillstone.DisplayName: Muela rodante
+	}
+}

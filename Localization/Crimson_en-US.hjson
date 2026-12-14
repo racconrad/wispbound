@@ -1,0 +1,57 @@
+Mods: {
+	Wispbound: {
+		NPCs.Upir.DisplayName: Upir
+		Bestiary.Upir: A blood-drunk crimson vampire that dives in a steep arc, shedding suspended blood drops that plummet behind its wake.
+		Items: {
+			UpirSaber: {
+				DisplayName: Upir Saber
+				Tooltip:
+					'''
+					Alternates a cut of the crimson sabre and one of the bone sabre
+					Steals 3 life on hit into Blood Debt (max 60, repaid in life after 4s without hitting)
+					Deals 15% more damage while carrying Blood Debt; applies the Haunt mark
+					'''
+			}
+			LeechRevolver: {
+				DisplayName: Leech Revolver
+				Tooltip:
+					'''
+					Fires rounds that steal 2 life into Blood Debt (due after 4s without hitting)
+					Rounds pierce 1 extra enemy with 15+ Blood Debt; applies the Haunt mark
+					'''
+			}
+			SanguineChalice: {
+				DisplayName: Sanguine Chalice
+				Tooltip:
+					'''
+					Splashes arcing bolts that steal 3 life into Blood Debt (due after 4s without hitting)
+					Hits restore 4 mana while carrying Blood Debt; applies the Haunt mark
+					'''
+			}
+			UpirSwarmStaff: {
+				DisplayName: Upir Swarm Staff
+				Tooltip:
+					'''
+					Summons batlings whose bites steal 2 life into Blood Debt (due after 4s) and apply Haunt
+					Batlings fly 20% faster while you carry Blood Debt
+					'''
+			}
+		}
+		Projectiles: {
+			UpirBloodDrop.DisplayName: Hanging Blood Drop
+			VampiricRound.DisplayName: Vampiric Round
+			BloodTitheBolt.DisplayName: Blood Tithe Bolt
+			UpirBatling.DisplayName: Upir Batling
+		}
+		Buffs: {
+			BloodDebtBuff: {
+				DisplayName: Blood Debt
+				Description: Keep striking enemies or pay your stolen life back after 4 seconds
+			}
+			UpirSwarmBuff: {
+				DisplayName: Upir Swarm
+				Description: Crimson upir batlings feed on your enemies
+			}
+		}
+	}
+}

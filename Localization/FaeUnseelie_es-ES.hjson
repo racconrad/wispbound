@@ -1,0 +1,83 @@
+Mods: {
+	Wispbound: {
+		NPCs: {
+			MisfortuneFae.DisplayName: Hada del infortunio
+			BloodFae.DisplayName: Hada de sangre
+			EmberFae.DisplayName: Hada de brasas
+			ShroudFae.DisplayName: Hada mortaja
+		}
+		Bestiary: {
+			MisfortuneFae: Un hada Unseelie rencorosa de la Corrupción cuyo toque tuerce la fortuna y debilita a sus presas.
+			BloodFae: Un espíritu carmesí que drena vitalidad al contacto para recomponer sus alas desgarradas.
+			EmberFae: Un ser alado de ceniza del Inframundo que deja breves estelas de fuego tras su paso.
+			ShroudFae: Una aparición de la Mazmorra que atraviesa muros y permanece oculta hasta acercarse a quince bloques.
+		}
+		Projectiles: {
+			EmberFaeTrail.DisplayName: Estela de brasas
+			EmberFaeBomb.DisplayName: Brasa
+			CinderRibbonEmber.DisplayName: Estela de ceniza
+			MisfortuneHex.DisplayName: Maleficio
+		}
+		Buffs: {
+			MisfortuneDebuff.DisplayName: Infortunio
+			MisfortuneDebuff.Description: 5% menos probabilidad de golpe crítico y 5% más daño recibido
+		}
+		Conditions: {
+			RandomGear: Produce otra forma o lente de rango I al azar
+		}
+		Items: {
+			FaeDust: {
+				DisplayName: Polvo feérico
+				Tooltip:
+					'''
+					Polvo centelleante desprendido por hadas Unseelie hostiles
+					Se usa para fabricar faroles feéricos y reasignar formas de rango I
+					'''
+			}
+			HexedThimble: {
+				DisplayName: Dedal maldito
+				Tooltip:
+					'''
+					Cada 5.º golpe crítico cose un hilo de Espectro de 4 s entre dos enemigos (14 bloques), infligiendo Infortunio y replicando el 25% del daño entre ellos (3 s de recarga)
+					Contra un enemigo solitario, lo clava para estallar tras 3 s por 25 de daño extra (45 en Modo Difícil) y marca Espectro
+					'''
+			}
+			SanguineLocket: {
+				DisplayName: Relicario sanguíneo
+				Tooltip:
+					'''
+					Cada 6.º golpe cuerpo a cuerpo o de invocación (2.5 s de recarga) o al matar un enemigo (1.5 s de recarga) drena 5 de vida y aplica Espectro
+					Otorga +12% de velocidad cuerpo a cuerpo y de látigo durante 3 segundos
+					'''
+			}
+			CinderRibbon: {
+				DisplayName: Cinta de brasas
+				Tooltip: Correr a gran velocidad deja brasas ardientes (16 de daño) que incendian enemigos y aplican Esquirla
+			}
+			ShroudVeil: {
+				DisplayName: Velo mortaja
+				Tooltip:
+					'''
+					Permanecer quieto durante 1 segundo te envuelve en un velo de sigilo (-400 de amenaza)
+					Tu primer ataque al salir del velo es un crítico garantizado (+25% de daño crítico), aplica Espectro y otorga +25% de velocidad durante 1.5 s (5 s de recarga)
+					'''
+			}
+			HushBell: {
+				DisplayName: Campana del silencio
+				Tooltip:
+					'''
+					Reduce la amenaza de los enemigos (-250)
+					Cuando un enemigo se acerca a 7 bloques, tañe una onda de Espectro de 10 bloques que ralentiza un 40% a los enemigos no jefes durante 3 segundos (6 s de recarga)
+					'''
+			}
+			MarshLanternCharm: {
+				DisplayName: Amuleto de farol pantanoso
+				Tooltip:
+					'''
+					Recibir daño libera un destello pantanoso de 14 bloques que confunde a los enemigos no jefes durante 2.5 s y marca con Espora a los rivales cercanos
+					Otorga +18% de velocidad de movimiento durante 3 segundos (8 s de recarga)
+					'''
+			}
+		}
+	}
+}

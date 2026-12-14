@@ -1,0 +1,47 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			SluiceHook: {
+				DisplayName: Sluice Hook
+				Tooltip:
+					'''
+					Release to throw the hook and pull the first enemy caught toward you
+					Hold up to 1.5s to empower the ground wave (40% to 125% damage); applies Spore
+					'''
+			}
+			ReedBlowpipe: {
+				DisplayName: Reed Blowpipe
+				Tooltip:
+					'''
+					Darts plant spore buds that burst after 3s (24% damage); hit a glowing bud for 135% damage
+					Applies the Spore mark
+					'''
+			}
+			FogPitcher: {
+				DisplayName: Fog Pitcher
+				Tooltip:
+					'''
+					Places up to 3 damaging 12s fog banks at the cursor; applies Spore
+					Your magic shots passing through fog duplicate once for 50% damage
+					'''
+			}
+			MillwheelRod: {
+				DisplayName: Millwheel Rod
+				Tooltip:
+					'''
+					Places a sentry that fires spore pods; whip hits speed it up (max 5 stacks, fades after 4s)
+					Applies the Spore mark
+					'''
+			}
+		}
+		Projectiles: {
+			SluiceHookHead.DisplayName: Sluice Hook
+			SluiceWave.DisplayName: Sluice Wave
+			ReedDart.DisplayName: Reed Dart
+			ReedSporeBud.DisplayName: Spore Bud
+			FogBank.DisplayName: Fog Bank
+			MillwheelSentry.DisplayName: Millwheel Sentry
+			MillwheelPod.DisplayName: Millwheel Spore Pod
+		}
+	}
+}

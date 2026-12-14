@@ -1,0 +1,14 @@
+Mods: {
+	Wispbound: {
+		Projectiles: {
+			TempleFist.DisplayName: Puño del templo
+			TempleRubble.DisplayName: Escombro del templo
+			TempleVenom.DisplayName: Veneno del templo
+			FairyTetherBeam.DisplayName: Vínculo feérico
+			SporeRingShroom.DisplayName: Hongo del anillo
+			PrismBounceBeam.DisplayName: Rayo prismático
+			GaleGust.DisplayName: Ráfaga de vendaval
+			StormChargeNode.DisplayName: Carga de tormenta
+		}
+	}
+}

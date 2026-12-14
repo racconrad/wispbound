@@ -1,0 +1,58 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			SpiritEssence: {
+				DisplayName: Esencia espiritual
+				Tooltip:
+					'''
+					Se usa para fabricar equipo espiritual y del bosque, armadura de wispita, farol espiritual, disco del farol, armadura del farolero y zapatillas fae
+					También sirve para poción de vista espiritual, tónico espectral, flechas de fuego fatuo, accesorios de resonancia y equipo de resonancia
+					'''
+			}
+			FaeMoteWand: {
+				DisplayName: Varita de motas fae
+				Tooltip:
+					'''
+					Dispara motas que se curvan hacia enemigos cercanos e impactan dos veces
+					Las motas rebotan en muros hasta 3 veces y aplican la marca Espectro
+					'''
+			}
+			SerpentCoilTome: {
+				DisplayName: Tomo de la serpiente enroscada
+				Tooltip:
+					'''
+					Lanza una serpiente ondulante que golpea hasta 4 enemigos y aplica Envenenamiento
+					Aplica la marca Espectro
+					'''
+			}
+			CadejoSpiritStaff: {
+				DisplayName: Baculo del cadejo espiritual
+				Tooltip:
+					'''
+					Invoca un sabueso espectral que atraviesa muros
+					Aplica la marca Espectro
+					'''
+			}
+			SpiritRiftScepter: {
+				DisplayName: Cetro de la grieta espiritual
+				Tooltip:
+					'''
+					Abre una grieta de 14 bloques en el cursor durante 5 segundos que atrae enemigos comunes (máximo 1)
+					Aplica la marca Espectro
+					'''
+			}
+		}
+		NPCs: {
+			SpiritFairy.DisplayName: Hada espiritual
+			SpiritCadejo.DisplayName: Cadejo espiritual
+			SpiritSerpentHead.DisplayName: Serpiente espiritual
+			SpiritSerpentBody.DisplayName: Serpiente espiritual
+			SpiritSerpentTail.DisplayName: Serpiente espiritual
+		}
+		Bestiary: {
+			SpiritFairy: Atraídas por los árboles más viejos, estas luces cazan en parejas unidas por un haz ardiente. Derribar a una aturde a su compañera.
+			SpiritCadejo: Un sabueso espectral que acecha en el borde de la vista, retrocede si lo miras de frente y aúlla antes de saltar en un arco alto.
+			SpiritSerpentHead: Un anillo de luz fría que rodea a su presa y estrecha el lazo hasta que un golpe en su cabeza rompe el cerco.
+		}
+	}
+}

@@ -1,0 +1,59 @@
+Mods: {
+	Wispbound: {
+		Biomes: {
+			StormBiome.DisplayName: Stormglass Isles
+		}
+		WorldGen: {
+			Storm: Raising the Stormglass Isles
+		}
+		Tiles: {
+		}
+		Items: {
+			StormShard: {
+				DisplayName: Storm Shard
+				Tooltip:
+					'''
+					Crafted into Storm and Sky gear, Resonance Prism, and Chaos Dice
+					Also used for Static Tonic, Static Arrows, rank II Sigils, Cloud in a Bottle, and Sapphires
+					'''
+			}
+			Thunderfork: {
+				DisplayName: Thunderfork
+				Tooltip:
+					'''
+					Every 3rd thrust fires a bolt of static electricity
+					Applies the Static mark
+					'''
+			}
+			CloudCaller: {
+				DisplayName: Cloud Caller
+				Tooltip:
+					'''
+					Summons a storm cloud overhead that rains static bolts on enemies
+					Applies the Static mark
+					'''
+			}
+		}
+		Buffs: {
+			StormCloudBuff: {
+				DisplayName: Storm Cloud
+				Description: A storm cloud fights for you
+			}
+		}
+		NPCs: {
+			GaleWisp.DisplayName: Gale Wisp
+			StormManta.DisplayName: Storm Manta
+		}
+		Bestiary: {
+			GaleWisp: A playful wind spirit that avoids direct contact, conjuring gusts that shove foes and bend their projectiles off course.
+			StormManta: This broad-winged hunter sweeps overhead in a straight strafing run, leaving hanging charges that strike down in sequence.
+		}
+		Projectiles: {
+			ThunderforkProj.DisplayName: Thunderfork
+			StormCloud.DisplayName: Storm Cloud
+			StaticBolt.DisplayName: Static Bolt
+			StaticBoltSummon.DisplayName: Static Bolt
+			StaticBoltHostile.DisplayName: Static Bolt
+		}
+	}
+}

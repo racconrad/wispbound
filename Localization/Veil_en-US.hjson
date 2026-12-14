@@ -1,0 +1,43 @@
+Mods: {
+	Wispbound: {
+		Common: {
+			VeilRises: The Spirit Veil rises. Restless lights roam the surface.
+			VeilFades: The Spirit Veil fades with the dawn.
+			VeilDropCondition: During the Spirit Veil
+		}
+		Commands: {
+			VeilDescription: Toggles the Spirit Veil for testing; it ends at dawn.
+			BarrierDescription: Turns the Underworld barrier on or off for testing.
+			BarrierOn: Barrier on
+			BarrierOff: Barrier off
+		}
+		Items: {
+			VeilShard: {
+				DisplayName: Veil Shard
+				Tooltip: Crafted into Veil weapons, Spirit Lantern, Cracked Hunting Horn, rank I Forms, and Silk
+			}
+			WispiteBar: {
+				DisplayName: Wispite Bar
+				Tooltip: Crafted into Wispite armor, tools, weapons, rosaries, knots and the Resonance Prism
+			}
+			WispitePickaxe: {
+				DisplayName: Wispite Pickaxe
+				Tooltip: Mines rock by the light of its own spirit
+			}
+			WispiteSword: {
+				DisplayName: Wispite Sword
+				Tooltip: Applies the Haunt mark
+			}
+		}
+		Tiles: {
+		}
+		NPCs: {
+			HollowShade.DisplayName: Hollow Shade
+			VeilWanderer.DisplayName: Veil Wanderer
+		}
+		Bestiary: {
+			HollowShade: A possessing spirit that dives into solid stone and erupts from the nearest floor or wall beside its prey.
+			VeilWanderer: A tiny hooded ghost that drifts through the forest when the Spirit Veil rises. It hurts no one, and fades away if chased.
+		}
+	}
+}

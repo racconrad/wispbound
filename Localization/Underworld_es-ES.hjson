@@ -1,0 +1,53 @@
+Mods: {
+	Wispbound: {
+		NPCs.ZmeyHatchling.DisplayName: Cría de zmey
+		Bestiary.ZmeyHatchling: Sus tres gargantas brillan antes de lanzar brasas en abanico por las cavernas del Inframundo.
+		Items.CauterizingBlade: {
+			DisplayName: Hoja cauterizante
+			Tooltip:
+				'''
+				Combo de tres tajos: el tercero cae desde arriba y arranca 3 esquirlas de meteorito (40% de daño)
+				Cauteriza 5 s e impide regenerar vida; tu siguiente golpe consume el sello para +60% de daño; aplica Estática
+				'''
+		}
+		Items.TriMawFlamer: {
+			DisplayName: Lanzallamas de triple fauce
+			Tooltip:
+				'''
+				Dispara 3 chorros por gel que aplican ¡En llamas! y Estática
+				De cerca, cada chorro extra que impacta a la vez inflige +25% de daño adicional
+				'''
+		}
+		Items.AshTome: {
+			DisplayName: Tomo de cenizas
+			Tooltip:
+				'''
+				Lanza 3 motas de ceniza que reposan 8 s (máx. 12); aplica Estática
+				Enciéndelas con fuego o enemigos en llamas para detonar con 200% de daño
+				'''
+		}
+		Items.ZmeyBroodStaff: {
+			DisplayName: Báculo de la prole de zmey
+			Tooltip:
+				'''
+				Invoca un zmey que exhala fuego; vuelve a lanzar para gastar 1 espacio por cabeza extra (máx. 3)
+				Aplica la marca Estática
+				'''
+		}
+		Projectiles: {
+			CauterSwing.DisplayName: Tajo cauterizante
+			MeteorShard.DisplayName: Esquirla de meteorito
+			HatchlingJet.DisplayName: Chorro de fuego de la cría
+			Cauterized.DisplayName: Sello cauterizado
+			TriMawFlame.DisplayName: Llama de triple fauce
+			AshMote.DisplayName: Mota de ceniza
+			AshEruption.DisplayName: Erupción de cenizas
+			ZmeyBrood.DisplayName: Prole de zmey
+			BroodFlame.DisplayName: Llama de la prole
+		}
+		Buffs.ZmeyBroodBuff: {
+			DisplayName: Prole de zmey
+			Description: Tu zmey exhala fuego por cada una de sus cabezas
+		}
+	}
+}

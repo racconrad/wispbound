@@ -1,0 +1,54 @@
+Mods: {
+	Wispbound: {
+		NPCs.Umibozu.DisplayName: Umibozu
+		Bestiary.Umibozu: Aparición silenciosa de monje marino que se hincha con salmuera oscura e invoca un remolino descendente que estalla en olas.
+		Items: {
+			AnchorFlail: {
+				DisplayName: Mangual de ancla
+				Tooltip:
+					'''
+					Mantén para girar el ancla (60% de daño) y suelta para lanzarla
+					Los golpes en caída infligen 35% de daño extra; aplica la marca Estática
+					'''
+			}
+			TetheredHarpoon: {
+				DisplayName: Arpón atado
+				Tooltip:
+					'''
+					Lanza un arpón atado que atrae enemigos hacia ti (o te impulsa hacia jefes)
+					Aplica la marca Estática
+					'''
+			}
+			TideLadle: {
+				DisplayName: Cucharón de marea
+				Tooltip:
+					'''
+					Vierte un torrente que hunde enemigos durante 3 s (+15% de daño recibido)
+					Aplica la marca Estática
+					'''
+			}
+			DrownedSailorBell: {
+				DisplayName: Campana de marinero ahogado
+				Tooltip:
+					'''
+					Invoca marineros ahogados que se mueven y atacan un 25% más rápido en agua o lluvia
+					Aplica la marca Estática
+					'''
+			}
+		}
+		Projectiles: {
+			UmibozuWhirlpool.DisplayName: Resaca abisal
+			UmibozuWave.DisplayName: Ola de espuma
+			AnchorFlailProj.DisplayName: Ancla de hierro
+			HarpoonHead.DisplayName: Arpón atado
+			TideFlood.DisplayName: Marea creciente
+			DrownedSailor.DisplayName: Marinero ahogado
+		}
+		Buffs: {
+			DrownedSailorBuff: {
+				DisplayName: Tripulación ahogada
+				Description: Los marineros ahogados funayurei combaten a tu lado
+			}
+		}
+	}
+}

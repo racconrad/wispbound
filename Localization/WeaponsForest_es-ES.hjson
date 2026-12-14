@@ -1,0 +1,51 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			StrayingSickle: {
+				DisplayName: Hoz errante
+				Tooltip:
+					'''
+					Al atacar dejas una imagen espectral que repite el corte 1 segundo después
+					Aplica la marca Espectro
+					'''
+			}
+			DecoyBow: {
+				DisplayName: Arco señuelo
+				Tooltip:
+					'''
+					Cada tercer disparo coloca un farol de 6 s que atrae enemigos comunes; dispárale una flecha para detonarlo
+					Aplica la marca Espectro
+					'''
+			}
+			WaywardLantern: {
+				DisplayName: Farol errabundo
+				Tooltip:
+					'''
+					Mantén pulsado y mueve el cursor para trazar una ruta; suelta para lanzar un fuego fatuo por ella
+					Aplica la marca Espectro
+					'''
+			}
+			GuideStaff: {
+				DisplayName: Báculo del guía
+				Tooltip:
+					'''
+					Invoca un farolero que camina delante de ti
+					Tus disparos ganan 1 perforación extra y aplican Espectro al cruzar su luz
+					'''
+			}
+		}
+		Projectiles: {
+			StrayingSwing.DisplayName: Corte de la hoz errante
+			DecoyLantern.DisplayName: Farol señuelo
+			DecoyBurst.DisplayName: Estallido del señuelo
+			WaywardWisp.DisplayName: Fuego fatuo errante
+			LanternBearer.DisplayName: Farolero
+		}
+		Buffs: {
+			GuideBuff: {
+				DisplayName: Farolero
+				Description: Un farolero guía tus disparos.
+			}
+		}
+	}
+}

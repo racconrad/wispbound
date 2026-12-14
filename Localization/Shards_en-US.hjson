@@ -1,0 +1,86 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			ForestShard: {
+				DisplayName: Forest Shard
+				Tooltip: Reactions that use the Spore element deal +10% damage. Crafted from Wood
+			}
+			CorruptionShard: {
+				DisplayName: Corruption Shard
+				Tooltip: Reactions that use the Void element deal +10% damage. Crafted from Ebonstone
+			}
+			CrimsonShard: {
+				DisplayName: Crimson Shard
+				Tooltip: Reactions that use the Void element deal +10% damage. Crafted from Crimstone
+			}
+			DesertShard: {
+				DisplayName: Desert Shard
+				Tooltip: Reactions that use the Haunt element deal +10% damage. Crafted from Sand
+			}
+			SnowShard: {
+				DisplayName: Snow Shard
+				Tooltip: Reactions that use the Shard element deal +10% damage. Crafted from Snow Blocks
+			}
+			JungleShard: {
+				DisplayName: Jungle Shard
+				Tooltip: Reactions that use the Spore element deal +10% damage. Crafted from Jungle Spores
+			}
+			OceanShard: {
+				DisplayName: Ocean Shard
+				Tooltip: Reactions that use the Static element deal +10% damage. Crafted from Coral
+			}
+			HallowShard: {
+				DisplayName: Hallow Shard
+				Tooltip: Reactions that use the Shard element deal +10% damage. Crafted from Pixie Dust
+			}
+			UnderworldShard: {
+				DisplayName: Underworld Shard
+				Tooltip: Reactions that use the Haunt element deal +10% damage. Crafted from Hellstone
+			}
+			MushroomShard: {
+				DisplayName: Mushroom Shard
+				Tooltip: Reactions that use the Static element deal +10% damage. Crafted from Glowing Mushrooms
+			}
+			EyeShard: {
+				DisplayName: Eye Shard
+				Tooltip: Reactions that use the Void element deal +20% damage, reaction cooldown 0.13 s shorter. Dropped by Eye of Cthulhu
+			}
+			HiveShard: {
+				DisplayName: Hive Shard
+				Tooltip: Reactions that use the Spore element deal +20% damage, reaction cooldown 0.13 s shorter. Dropped by Queen Bee
+			}
+			BoneShard: {
+				DisplayName: Bone Shard
+				Tooltip: Reactions that use the Haunt element deal +20% damage, reaction cooldown 0.13 s shorter. Dropped by Skeletron
+			}
+			FleshShard: {
+				DisplayName: Flesh Shard
+				Tooltip: Reactions that use the Void element deal +20% damage, reaction cooldown 0.13 s shorter. Dropped by Wall of Flesh
+			}
+			BloomShard: {
+				DisplayName: Bloom Shard
+				Tooltip: Reactions that use the Spore element deal +20% damage, reaction cooldown 0.13 s shorter. Dropped by Plantera
+			}
+			TempleShard: {
+				DisplayName: Temple Shard
+				Tooltip: Reactions that use the Shard element deal +20% damage, reaction cooldown 0.13 s shorter. Dropped by Golem
+			}
+			TideShard: {
+				DisplayName: Tide Shard
+				Tooltip: Reactions that use the Static element deal +20% damage, reaction cooldown 0.13 s shorter. Dropped by Duke Fishron
+			}
+			BloodMoonShard: {
+				DisplayName: Blood Moon Shard
+				Tooltip: Reactions that use the Haunt element deal +20% damage, reaction cooldown 0.13 s shorter. Dropped by Blood Moon enemies
+			}
+			EclipseShard: {
+				DisplayName: Eclipse Shard
+				Tooltip: Reactions that use the Static element deal +20% damage, reaction cooldown 0.13 s shorter. Dropped by Solar Eclipse enemies
+			}
+			LunarShard: {
+				DisplayName: Lunar Shard
+				Tooltip: Reactions that use the Shard element deal +20% damage, reaction cooldown 0.13 s shorter. Dropped by Moon Lord
+			}
+		}
+	}
+}

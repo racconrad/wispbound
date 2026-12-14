@@ -1,0 +1,227 @@
+Mods: {
+	Wispbound: {
+		Gift: {
+			Hint: "Reúne {0} estrellas caídas de noche y enséñamelas. Conozco la forma de atar su luz a ti"
+			HintStars: "Las estrellas caídas bajan del cielo de noche y brillan en el suelo. Recoge {0} y vuelve conmigo"
+			Partial: "Llevas {0} de {1} estrellas caídas. Sigue buscando de noche y luego enséñamelas"
+			Received: "Estrellas caídas... aún guardan un deseo. Ve a un yunque: con su luz podrás forjar una runa. Te he abierto su lugar: mira en tu inventario"
+		}
+		Items: {
+			HauntForm1: {
+				DisplayName: Forma de Espectro I
+				Tooltip: Un eco fantasmal repite tu golpe con 40% de daño cada 0.75 s. Aplica Espectro
+			}
+			HauntForm2: {
+				DisplayName: Forma de Espectro II
+				Tooltip: Un eco fantasmal repite tu golpe con 60% de daño cada 0.6 s. Aplica Espectro
+			}
+			HauntForm3: {
+				DisplayName: Forma de Espectro III
+				Tooltip: Un eco fantasmal repite tu golpe con 80% de daño cada 0.45 s. Aplica Espectro
+			}
+			SporeForm1: {
+				DisplayName: Forma de Espora I
+				Tooltip: Los golpes pegan una vaina que estalla con 50% de daño cada 1 s. Aplica Espora
+			}
+			SporeForm2: {
+				DisplayName: Forma de Espora II
+				Tooltip: Los golpes pegan una vaina que estalla con 70% de daño cada 0.8 s. Aplica Espora
+			}
+			SporeForm3: {
+				DisplayName: Forma de Espora III
+				Tooltip: Los golpes pegan una vaina que estalla con 90% de daño cada 0.65 s. Aplica Espora
+			}
+			ShardForm1: {
+				DisplayName: Forma de Esquirla I
+				Tooltip: Los golpes clavan cristales; el siguiente los revienta con 60% de daño. Aplica Esquirla
+			}
+			ShardForm2: {
+				DisplayName: Forma de Esquirla II
+				Tooltip: Los golpes clavan cristales; el siguiente los revienta con 80% de daño. Aplica Esquirla
+			}
+			ShardForm3: {
+				DisplayName: Forma de Esquirla III
+				Tooltip: Los golpes clavan cristales; el siguiente los revienta con 100% de daño. Aplica Esquirla
+			}
+			StaticForm1: {
+				DisplayName: Forma de Estática I
+				Tooltip: Los golpes saltan en rayo hasta 2 enemigos cercanos con 35% de daño. Aplica Estática
+			}
+			StaticForm2: {
+				DisplayName: Forma de Estática II
+				Tooltip: Los golpes saltan en rayo hasta 3 enemigos cercanos con 50% de daño. Aplica Estática
+			}
+			StaticForm3: {
+				DisplayName: Forma de Estática III
+				Tooltip: Los golpes saltan en rayo hasta 4 enemigos cercanos con 65% de daño. Aplica Estática
+			}
+			VoidForm1: {
+				DisplayName: Forma de Vacío I
+				Tooltip: Cada 6 golpes una implosión atrae enemigos con 120% de daño. Aplica Vacío
+			}
+			VoidForm2: {
+				DisplayName: Forma de Vacío II
+				Tooltip: Cada 5 golpes una implosión atrae enemigos con 150% de daño. Aplica Vacío
+			}
+			VoidForm3: {
+				DisplayName: Forma de Vacío III
+				Tooltip: Cada 4 golpes una implosión atrae enemigos con 180% de daño. Aplica Vacío
+			}
+			VanguardLens1: {
+				DisplayName: Lente del Vanguardia I
+				Tooltip: Reacciones cuerpo a cuerpo: +10% de daño, reducen 8 de armadura durante 4 s
+			}
+			VanguardLens2: {
+				DisplayName: Lente del Vanguardia II
+				Tooltip: Reacciones cuerpo a cuerpo: +20% de daño, reducen 12 de armadura durante 4 s
+			}
+			VanguardLens3: {
+				DisplayName: Lente del Vanguardia III
+				Tooltip: Reacciones cuerpo a cuerpo: +30% de daño, reducen 16 de armadura durante 4 s
+			}
+			MarksmanLens1: {
+				DisplayName: Lente del Tirador I
+				Tooltip: Reacciones a distancia: +10% de daño, 0.17 s menos de recarga, +10% de área
+			}
+			MarksmanLens2: {
+				DisplayName: Lente del Tirador II
+				Tooltip: Reacciones a distancia: +20% de daño, 0.33 s menos de recarga, +20% de área
+			}
+			MarksmanLens3: {
+				DisplayName: Lente del Tirador III
+				Tooltip: Reacciones a distancia: +30% de daño, 0.5 s menos de recarga, +30% de área
+			}
+			ArcanistLens1: {
+				DisplayName: Lente del Arcanista I
+				Tooltip: Reacciones mágicas: +10% de daño, las marcas duran 25% más, restauran 10 de maná
+			}
+			ArcanistLens2: {
+				DisplayName: Lente del Arcanista II
+				Tooltip: Reacciones mágicas: +20% de daño, las marcas duran 50% más, restauran 20 de maná
+			}
+			ArcanistLens3: {
+				DisplayName: Lente del Arcanista III
+				Tooltip: Reacciones mágicas: +30% de daño, las marcas duran 75% más, restauran 30 de maná
+			}
+			ShepherdLens1: {
+				DisplayName: Lente del Pastor I
+				Tooltip: Reacciones de invocación: +10% de daño, liberan 1 rayo teledirigido de fuego fatuo
+			}
+			ShepherdLens2: {
+				DisplayName: Lente del Pastor II
+				Tooltip: Reacciones de invocación: +20% de daño, liberan 2 rayos teledirigidos de fuego fatuo
+			}
+			ShepherdLens3: {
+				DisplayName: Lente del Pastor III
+				Tooltip: Reacciones de invocación: +30% de daño, liberan 3 rayos teledirigidos de fuego fatuo
+			}
+			HauntSigil1: {
+				DisplayName: Sello de Espectro I
+				Tooltip: Reacciones de Espectro: +12% de daño, curan 2 + 1% de vida máxima
+			}
+			HauntSigil2: {
+				DisplayName: Sello de Espectro II
+				Tooltip: Reacciones de Espectro: +24% de daño, curan 2 + 2% de vida máxima
+			}
+			HauntSigil3: {
+				DisplayName: Sello de Espectro III
+				Tooltip: Reacciones de Espectro: +36% de daño, curan 2 + 3% de vida máxima
+			}
+			SporeSigil1: {
+				DisplayName: Sello de Espora I
+				Tooltip: Reacciones de Espora: +12% de daño, 40% de probabilidad de reaplicar la marca
+			}
+			SporeSigil2: {
+				DisplayName: Sello de Espora II
+				Tooltip: Reacciones de Espora: +24% de daño, 70% de probabilidad de reaplicar la marca
+			}
+			SporeSigil3: {
+				DisplayName: Sello de Espora III
+				Tooltip: Reacciones de Espora: +36% de daño, 100% de probabilidad de reaplicar la marca
+			}
+			ShardSigil1: {
+				DisplayName: Sello de Esquirla I
+				Tooltip: Reacciones de Esquirla: +12% de daño, reducen 8 de armadura durante 5 s
+			}
+			ShardSigil2: {
+				DisplayName: Sello de Esquirla II
+				Tooltip: Reacciones de Esquirla: +24% de daño, reducen 12 de armadura durante 5 s
+			}
+			ShardSigil3: {
+				DisplayName: Sello de Esquirla III
+				Tooltip: Reacciones de Esquirla: +36% de daño, reducen 16 de armadura durante 5 s
+			}
+			StaticSigil1: {
+				DisplayName: Sello de Estática I
+				Tooltip: Reacciones de Estática: +12% de daño, copian la marca a 1 enemigo cercano
+			}
+			StaticSigil2: {
+				DisplayName: Sello de Estática II
+				Tooltip: Reacciones de Estática: +24% de daño, copian la marca a 2 enemigos cercanos
+			}
+			StaticSigil3: {
+				DisplayName: Sello de Estática III
+				Tooltip: Reacciones de Estática: +36% de daño, copian la marca a 3 enemigos cercanos
+			}
+			VoidSigil1: {
+				DisplayName: Sello de Vacío I
+				Tooltip: Reacciones de Vacío: +12% de daño, detonan de nuevo tras 1 s con 30% de daño
+			}
+			VoidSigil2: {
+				DisplayName: Sello de Vacío II
+				Tooltip: Reacciones de Vacío: +24% de daño, detonan de nuevo tras 1 s con 40% de daño
+			}
+			VoidSigil3: {
+				DisplayName: Sello de Vacío III
+				Tooltip: Reacciones de Vacío: +36% de daño, detonan de nuevo tras 1 s con 50% de daño
+			}
+		}
+		Crystals: {
+			Tag: "Equipo de resonancia - {0} {1} (rango {2} de {3})"
+			Role: {
+				Form: Forma
+				Lens: Lente
+				Sigil: Sello
+				Shard: Esquirla
+			}
+			Slot: {
+				Form: Ranura de forma
+				Lens: Ranura de lente
+				Sigil: Ranura de sello
+				Shard: Ranura de esquirla
+			}
+			Panel: Runas
+			Hide: Ocultar runas
+			Show: Mostrar runas
+			Unlocked: {
+				Form: "Runa desbloqueada: Forma. Su ranura se ha abierto en tu inventario. Coloca ahí una runa de Forma y orbitará a tu alrededor."
+				Lens: "Runa desbloqueada: Lente. Se ha abierto una segunda ranura en tu inventario."
+				Sigil: "Runa desbloqueada: Sigilo. Se ha abierto una tercera ranura en tu inventario."
+				Shard: "Runa desbloqueada: Fragmento. Se ha abierto la cuarta ranura en tu inventario."
+			}
+			Hint: {
+				Form: Cambia el ataque que libera un golpe de arma.
+				Lens: Cambia cómo reacciona una clase de arma.
+				Sigil: Potencia las reacciones que usan un elemento.
+				Shard: Potencia toda reacción que use su elemento.
+			}
+			ShardTag: "Esquirla de resonancia - {0} ({1})"
+			Element: {
+				Haunt: Espectro
+				Spore: Espora
+				Shard: Esquirla
+				Static: Estática
+				Void: Vacío
+			}
+			Tier: {
+				1: bioma
+				2: jefe
+			}
+			Core: Núcleo: solo se puede equipar un núcleo de resonancia a la vez
+			Synergy: {
+				Attunement: Sintonía: la Forma y el Sello comparten elemento, +15% de daño de reacción
+				Harmony: Armonía: los tres en rango III, +15% de daño de reacción
+			}
+		}
+	}
+}

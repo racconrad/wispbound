@@ -1,0 +1,14 @@
+Mods: {
+	Wispbound: {
+		NPCs: {
+			PetrifiedMaiden.DisplayName: Doncella petrificada
+			MarbleSerpentHead.DisplayName: Serpiente de mármol
+			MarbleSerpentBody.DisplayName: Serpiente de mármol
+			MarbleSerpentTail.DisplayName: Serpiente de mármol
+		}
+		Bestiary: {
+			PetrifiedMaiden: Recorre las ruinas y arroja esquirlas de sí misma a quien pasa. Si falla, se queda lamentándolo.
+			MarbleSerpentHead: Talladas para adornar las salas, ahora excavan el mármol y salen a morder.
+		}
+	}
+}

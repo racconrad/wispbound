@@ -1,0 +1,257 @@
+Mods: {
+	Wispbound: {
+		WorldGen: {
+			MoonBlessing: The Moon Priestess: "The moon blesses this world"
+			MoonFall: The moon has fallen
+		}
+
+		NPCs: {
+			UnfinishedTale.DisplayName: The Oracle
+			SunkenForeman.DisplayName: The Sunken Foreman
+			OneEyedLikho.DisplayName: One-Eyed Likho
+			KoscheiDeathless.DisplayName: Koschei the Deathless
+			BabaYaga.DisplayName: Baba Yaga
+			ZmeyGorynych.DisplayName: Zmey Gorynych
+			Vodyanoy.DisplayName: Vodyanoy, Lord of the Whirlpool
+			MoonPriestess: {
+				DisplayName: Moon Priestess
+				TownNPCMood.NoHome: The moon has no home either, but I need one.
+			}
+		}
+		Keybinds: {
+			MoonRelease.DisplayName: Release the moon tide
+		}
+		Buffs: {
+			MoonOwlBuff: {
+				DisplayName: Lunar owl
+				Description: The lunar owl fights for you
+			}
+			MoonDrowsyBuff: {
+				DisplayName: Lunar slumber
+				Description: Takes 15% more damage
+			}
+			LunarChallengeBuff: {
+				DisplayName: Lunar Challenge
+				Description: The next boss arrives under the moon
+			}
+			OracleBookBuff: {
+				DisplayName: Wandering Tome
+				Description: A cursed book carries you
+			}
+		}
+		Bestiary: {
+			UnfinishedTale: A cursed book that writes your fate in ink and carries it out. The evil of the world lends it its fangs.
+			SunkenForeman: The foreman of a mine that flooded with his crew inside. He still brings the ceiling down on whoever climbs in.
+			OneEyedLikho: Misfortune in person. Its single eye looks at whoever it is about to ruin.
+			KoscheiDeathless: He hid his death in a needle, inside an egg. He has to be killed twice.
+			BabaYaga: She flies her mortar through the jungle and pounds whoever does not step aside.
+			ZmeyGorynych: A three-headed dragon whose heads breathe in turns, so there is never a quiet moment.
+			Vodyanoy: The old man of the waters. Whoever blows the conch gets the whole tide.
+			MoonPriestess: She gathers the tributes the moon claims and returns its blessing onto steel.
+		}
+		Items: {
+			MoonSovereignSigil: {
+				DisplayName: Moon lord's sigil
+				Tooltip: "Released moon tides burst on nearby enemies\nFullness uses all your recent damage, Edge adds 10% and Harvest and Guard give 20% damage"
+			}
+			EclipseScythe: {
+				DisplayName: Eclipse scythe
+				Tooltip: "Every swing throws an eclipse that returns to the hand\nEvery third swing opens an eclipse on the cursor that drags enemies in and bursts"
+			}
+			HighTideBow: {
+				DisplayName: High tide bow
+				Tooltip: "Every third shot sends a wave through walls and enemies"
+			}
+			BrokenMoonTome: {
+				DisplayName: Tome of the broken moon
+				Tooltip: "Drops a piece of the moon on the cursor\nIts shards seek enemies when it breaks"
+			}
+			GreatOwlStaff: {
+				DisplayName: Great owl staff
+				Tooltip: "Summons a great owl that looses two shards\nEvery fourth time it dives on its prey"
+			}
+			WorldMirror: {
+				DisplayName: World mirror
+				Tooltip: "Opens the map; right-click to travel to any point\n30 s cooldown. Does not work while a boss lives"
+			}
+			MoonMirror: {
+				DisplayName: Lunar mirror
+				Tooltip: "Returns you to where you last died"
+			}
+			TributeLantern: {
+				DisplayName: Tribute lantern
+				Tooltip: "One use\nBosses pay 25% more tributes"
+			}
+			TideSeal: {
+				DisplayName: Tide seal
+				Tooltip: "One use\nYour lunar tides fill 25% faster"
+			}
+			BlueMoonLantern: {
+				DisplayName: Blue moon lamp
+				Tooltip: "Calls the blue moon\nNight only"
+			}
+			StarNightChime: {
+				DisplayName: Star chime
+				Tooltip: "Calls the starry night\nNight only"
+			}
+			MoonBow: {
+				DisplayName: Tide bow
+				Tooltip: "Every fifth shot drops a rain of light on the cursor"
+			}
+			MoonTome: {
+				DisplayName: Tome of the full moon
+				Tooltip: "Casts a moon that grows and bursts"
+			}
+			MoonOwlStaff: {
+				DisplayName: Lunar owl staff
+				Tooltip: "Summons an owl that looses moon shards"
+			}
+			OracleBookKey: {
+				DisplayName: Wandering Tome
+				Tooltip: "Summons a cursed book as a mount\nCarries you standing, floating above the ground\nHold jump in the air to glide like a Flying Carpet"
+			}
+			RottenBookmark: {
+				DisplayName: Rotten Bookmark
+				Tooltip: "Your hits poison the enemy\nEvery fifth hit on a poisoned enemy bursts in rotten ink\nDropped by the Oracle in Corruption worlds"
+			}
+			BleedingBookmark: {
+				DisplayName: Bleeding Bookmark
+				Tooltip: "Your hits heal you a little\nDropped by the Oracle in Crimson worlds"
+			}
+			TornPage: {
+				DisplayName: Cursed Page
+				Tooltip: "Summons the Oracle\nAfter the Eye of Cthulhu"
+			}
+			LunarTribute: {
+				DisplayName: Lunar Tribute
+				Tooltip: Dropped by bosses. The Moon Priestess explains its use
+			}
+			MoonCrescentBlade: {
+				DisplayName: Lunar Blessing
+				Tooltip: Every swing lets a crescent moon fly
+			}
+			LunarChallenge: {
+				DisplayName: Lunar Challenge
+				Tooltip: "The next boss you summon arrives in its lunar version\nMore life, more damage and a ring of projectiles\nPays more tributes"
+			}
+			CrackedMineLamp: {
+				DisplayName: Cracked Mine Lamp
+				Tooltip: "Summons the Sunken Foreman\nAfter Skeletron, underground"
+			}
+			ClosedEyeAmulet: {
+				DisplayName: Closed Eye Amulet
+				Tooltip: "Summons One-Eyed Likho\nHardmode, at night"
+			}
+			NeedleEgg: {
+				DisplayName: Needle Egg
+				Tooltip: "Summons Koschei the Deathless\nAfter all mechanical bosses, at night"
+			}
+			YagaMortar: {
+				DisplayName: Yaga's Mortar
+				Tooltip: "Summons Baba Yaga\nAfter all mechanical bosses, in the jungle"
+			}
+			GorynychHorn: {
+				DisplayName: Gorynych Horn
+				Tooltip: "Summons Zmey Gorynych\nAfter Plantera"
+			}
+			DrownedConch: {
+				DisplayName: Drowned Conch
+				Tooltip: "Summons Vodyanoy\nAfter the three mechanical bosses, at the ocean"
+			}
+		}
+		Tale: {
+			Opening: "Prologue. You opened the book, and your ending is already written."
+			InkRain: "Ink will rain upon you."
+			Inkwell: "The inkwell overflows."
+			Chapter1: "Chapter II: The Pages. Every leaf you tore out comes back for you."
+			PageStorm: "The pages will fly to find you."
+			Bite: "And the book will be hungry."
+			Chapter2: "Chapter III: The Curse. The world lends the story its fangs."
+			Chapter3: "Final chapter. Only the last page remains."
+			FirstCurseCorrupt: "Ink will burst from the rotten earth."
+			SecondCurseCorrupt: "The ink rots and hunts you."
+			FirstCurseCrimson: "Ink will burst from the wounded flesh."
+			SecondCurseCrimson: "The ink bleeds and hunts you."
+			Ending: "This was not written."
+		}
+		Moon: {
+			TransmuteName: Lunar transmutation
+			Transmute: Transmute
+			TransmuteHint: "It will become {0}."
+			Transmuted: The moon has changed it. Take it.
+			ClickMap: Right-click to travel
+			NotOwned: Not owned
+			Arrived: "{0} has come down with the moon."
+			Currency: Lunar Tribute
+			Favor: "The moon favors {0} tonight: +25% to its reactions."
+			Eclipse: Eclipse!
+			BloodTide: The blood tide rises!
+			BlessingButton: Lunar blessing
+			PanelTitle: Lunar blessing
+			PanelHint: "Lay a weapon at the center and touch a moon."
+			NoWeapon: Lay a weapon at the center.
+			Already: The weapon already bears that moon.
+			TooPoor: Not enough lunar tributes.
+			Current: "Current: {0}"
+			Rebless: Bless again
+			Done: The moon has answered.
+			Rite: The moon answers...
+			Tide: "tide {0}%"
+			Distrust: I do not trust her.
+			ChatTide: "Your weapon bears {0}; its tide stands at {1}%."
+			ChatTonight: "{0} rules tonight: that moon costs you half."
+			Choose: Choose one of the eight moons.
+			PriceLine: "Price: {0} lunar tributes"
+			Bless: Bless
+			NightOnly: Night only
+			Chat1: "I came down when the Wall fell. Bosses now drop lunar tributes, many the first time and fewer after. Spend them here and, at night, bless a weapon with a moon: strike until its tide is full, then let it go with the moon key."
+			Chat2: "Each night one phase shines brighter: its blessing costs half."
+			Chat3: "Great beasts keep the moon's coins. Call them in their lunar version if you want more."
+			Name: {
+				Fullness: Fullness
+				Harvest: Harvest
+				Edge: Edge
+				Reverie: Reverie
+				Eclipse: Eclipse
+				Impulse: Impulse
+				Guard: Guard
+				Echo: Echo
+			}
+			Effect: {
+				Fullness: {
+					Any: "Tide (6 s): a blow with 75% of your recent damage; its shape follows the class"
+					Melee: "Tide (6 s): a ring around you with 75% of your recent damage"
+					Ranged: "Tide (6 s): a volley that seeks the target with 75% of your recent damage"
+					Magic: "Tide (6 s): a pillar on the target with 75% of your recent damage"
+					Summon: "Tide (6 s): your minions unleash 75% of your recent damage"
+				}
+				Harvest: {
+					Any: "Tide (5 s): 6 s of recovery, shaped by the weapon's class"
+					Melee: "Tide (5 s): 6 s stealing 8% of your damage as life"
+					Ranged: "Tide (5 s): 6 s healing 5%; critical hits drop hearts"
+					Magic: "Tide (5 s): mana refilled and 6 s healing 5% of damage"
+					Summon: "Tide (5 s): 6 s, your minions heal 8% and you gain 10 defense"
+				}
+				Edge: {
+					Any: "Tide (6 s): 8 s of power, shaped by the weapon's class"
+					Melee: "Tide (6 s): 8 s with +35% damage and +20% speed"
+					Ranged: "Tide (6 s): 8 s with +30% damage and no ammo spent"
+					Magic: "Tide (6 s): 8 s with +30% damage and no mana spent"
+					Summon: "Tide (6 s): 8 s with +50% summon damage"
+				}
+				Reverie: {
+					Any: "Tide (5 s): 6 s in which bosses take 25% more damage"
+					Melee: "Tide (5 s): 6 s, bosses take +25% damage and you gain 15 defense"
+					Ranged: "Tide (5 s): 6 s, bosses take +25% damage and you gain 20% crit"
+					Magic: "Tide (5 s): 6 s, bosses take +25% damage and mana floods back"
+					Summon: "Tide (5 s): 6 s, bosses take +25% damage and minions hit +10"
+				}
+				Eclipse: "Tide (6 s): 2 s in which nothing touches you"
+				Impulse: "Tide (3 s): dash toward the cursor, untouchable, with flight restored"
+				Guard: "Tide (4 s): 5 s taking half damage"
+				Echo: "Tide (5 s): return to where you were 3 s ago and recover life"
+				Foreign: "Tide (6 s): 8 s with +30% damage"
+			}
+		}
+	}
+}

@@ -1,0 +1,152 @@
+Mods: {
+	Wispbound: {
+		Town: {
+			Guide: {
+				Solo: "Now, what did that recipe say..."
+				Pair: "Could you paint me a map of the area?"
+				Reply: "Get the side of me that knows recipes."
+			}
+			Painter: {
+				Solo: "Oops, too much blue."
+				Pair: "Hold still, I'm painting you."
+				Reply: "Gladly, but in my colors."
+			}
+			Merchant: {
+				Solo: "Five, ten, fifteen... all there."
+				Pair: "Balls on sale, nearly new."
+				Reply: "For you, a friend's price: higher."
+			}
+			Golfer: {
+				Solo: "Hole in one. Almost."
+				Pair: "How much for that old club?"
+				Reply: "I know those. I lost them."
+			}
+			Nurse: {
+				Solo: "Steady pulse. Good sign."
+				Pair: "No shooting near my kit today."
+				Reply: "The same finger again..."
+			}
+			ArmsDealer: {
+				Solo: "Shines like new."
+				Pair: "I've got a cut. Take a look?"
+				Reply: "For you, I'll aim far off today."
+			}
+			Demolitionist: {
+				Solo: "This fuse came out a bit short."
+				Pair: "A mug, and don't ask about my eyebrows."
+				Reply: "Perfect. It'd even light a fuse."
+			}
+			Tavernkeep: {
+				Solo: "This keg can rest a while longer."
+				Pair: "Strong batch today. Care to try?"
+				Reply: "On the house if nothing blows up."
+			}
+			DyeTrader: {
+				Solo: "Just a touch more color."
+				Pair: "This violet would look superb on you."
+				Reply: "Careful, they're this season's."
+			}
+			Stylist: {
+				Solo: "Snip, snip. No clients, so I practise."
+				Pair: "Let me even out those ends."
+				Reply: "Only if I try it first."
+			}
+			Angler: {
+				Solo: "I almost had it!"
+				Pair: "Tell the kraken one again."
+				Reply: "I'll tell you for a chest."
+			}
+			Pirate: {
+				Solo: "Arr... I miss the sea."
+				Pair: "Lad, where are they biting today?"
+				Reply: "It was this big, deckhand."
+			}
+			GoblinTinkerer: {
+				Solo: "This metal can still be saved."
+				Pair: "Reforged your wrench. It's legendary now."
+				Reply: "For you I'd hold both poles."
+			}
+			Mechanic: {
+				Solo: "If it sparks, it works."
+				Pair: "Hold this wire for a second."
+				Reply: "It grips better than ever."
+			}
+			WitchDoctor: {
+				Solo: "The spirits are chatty today."
+				Pair: "The frogs are singing: rain is coming."
+				Reply: "She decides, not me."
+			}
+			Zoologist: {
+				Solo: "Meow...! I mean, uh-huh."
+				Pair: "May I pet your snake?"
+				Reply: "I can hear them too!"
+			}
+			Wizard: {
+				Solo: "Where did I leave that spell?"
+				Pair: "Watch: confetti without a cannon."
+				Reply: "Years of study, to blow up balloons..."
+			}
+			PartyGirl: {
+				Solo: "Surprise party! For me."
+				Pair: "Can you conjure balloons?"
+				Reply: "You're hired for the party!"
+			}
+			Clothier: {
+				Solo: "One more stitch... ouch."
+				Pair: "I knitted you a hat."
+				Reply: "In fashion since you arrived."
+			}
+			Truffle: {
+				Solo: "Smells like wet soil. Lovely."
+				Pair: "Are mushrooms in fashion?"
+				Reply: "I have one already... but thanks."
+			}
+			TaxCollector: {
+				Solo: "Three coins owed to me. I remember."
+				Pair: "Gifts are taxable too."
+				Reply: "That they pay on time. Bah!"
+			}
+			SantaClaus: {
+				Solo: "Ho ho... not the date yet."
+				Pair: "What should I bring you this year?"
+				Reply: "You're on the list. You know which."
+			}
+			Steampunker: {
+				Solo: "Pressure is perfect."
+				Pair: "A cog for two of your chips?"
+				Reply: "It's steam with style."
+			}
+			Cyborg: {
+				Solo: "System stable. How dull."
+				Pair: "Your boiler is losing pressure."
+				Reply: "Deal accepted. Calculating..."
+			}
+			Princess: {
+				Solo: "The town looks lovely today."
+				Pair: "Anything from distant lands?"
+				Reply: "I love it! Shall we share?"
+			}
+			TravellingMerchant: {
+				Solo: "I'll be on the road again soon."
+				Pair: "Highness, a rarity from far away."
+				Reply: "For a princess, always."
+			}
+			Dryad: {
+				Solo: "Grow slowly, little one."
+				Pair: "Your moon wakes my flowers."
+				Reply: "I don't trust you... but thank you."
+			}
+			Priestess: {
+				Solo: "The moon's tide is rising."
+				Pair: "The moon will watch your shoots tonight."
+				Reply: "Then we shall bloom together."
+			}
+			SkeletonMerchant: {
+				Solo: "My bones still rattle nicely."
+			}
+			OldMan: {
+				Solo: "The nights here are so long..."
+			}
+		}
+	}
+}

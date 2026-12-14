@@ -1,0 +1,56 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			KamaitachiSickle: {
+				DisplayName: Kamaitachi Sickle
+				Tooltip:
+					'''
+					Right-click to dash 12 tiles forward (1.25s cooldown)
+					3 wind cuts slice the dash path 0.4s later; applies the Static mark
+					'''
+			}
+			LightningRod: {
+				DisplayName: Lightning Rod
+				Tooltip:
+					'''
+					Fires rods that stick in foes (max 3 per foe, 6 total); applies Static
+					With 3+ stuck, lightning chains every second for 3s (150% damage)
+					'''
+			}
+			GroundCoil: {
+				DisplayName: Ground Coil
+				Tooltip:
+					'''
+					Running builds charge (up to +140% damage and 37.5-tile range); standing still drains it
+					Applies the Static mark
+					'''
+			}
+			RaijuStaff: {
+				DisplayName: Raiju Staff
+				Tooltip:
+					'''
+					Summons a single raiju that leaps as lightning between enemies; applies the Static mark
+					Each extra minion slot raises its level (+20 damage)
+					Level 2: thunderbolts. Level 3: more leaps and forking bolts
+					Level 4: thunder falls on every enemy it touches
+					'''
+			}
+		}
+		Projectiles: {
+			KamaitachiCut.DisplayName: Wind Cut
+			LightningRodShot.DisplayName: Lightning Rod
+			RodArc.DisplayName: Rod Lightning
+			GroundArc.DisplayName: Ground Arc
+			RaijuMinion.DisplayName: Raiju
+			RaijuCharge.DisplayName: Raiju Charge
+			RaijuArc.DisplayName: Forked Bolt
+			RaijuStrike.DisplayName: Raiju Strike
+		}
+		Buffs: {
+			RaijuBuff: {
+				DisplayName: Raiju
+				Description: A raiju leaps between your enemies as lightning
+			}
+		}
+	}
+}

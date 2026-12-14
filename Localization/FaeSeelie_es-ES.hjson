@@ -1,0 +1,106 @@
+Mods: {
+	Wispbound: {
+		NPCs: {
+			FireflyFae.DisplayName: Hada luciérnaga
+			FrostFae.DisplayName: Hada de escarcha
+			MirageFae.DisplayName: Hada espejismo
+			Kodama.DisplayName: Kodama
+			FoamFae.DisplayName: Hada de espuma
+			PrismFae.DisplayName: Hada prisma
+			SporeFae.DisplayName: Hada espora
+			CloudFae.DisplayName: Hada de nube
+			QuartzFae.DisplayName: Hada de cuarzo
+		}
+		Bestiary: {
+			FireflyFae: Un espíritu luminoso de los bosques serenos que guía a los viajeros hacia grutas feéricas ocultas.
+			FrostFae: Tejida con escarcha y luz estelar invernal; su frescor protege del frío extremo en lugar de herir.
+			MirageFae: Un hada trémula de los oasis que danza sobre las dunas y alivia el peso de las tormentas de arena.
+			Kodama: Un espíritu silente de los árboles en la selva profunda cuya cabeza tintinea al aprobar a un viajero.
+			FoamFae: Nacida donde las olas reflejan la luna, concede a los nadadores un aliento marino sereno.
+			PrismFae: Un hada cristalina de la Bendición cuya luz refractada aguza los hechizos y la puntería.
+			SporeFae: Un espíritu bioluminiscente de las cavernas fúngicas que fortalece la piel con bruma fresca.
+			CloudFae: Un hada de los cirros altos que amortigua las caídas y eleva los saltos entre las islas flotantes.
+			QuartzFae: Un hada de cuarzo rosado propia de las geodas profundas, que vibra cerca de vetas minerales.
+		}
+		Tiles: {
+			FaeLanternTile.MapEntry: Farol feérico
+			FaeJarTile.MapEntry: Frasco feérico
+		}
+		Buffs: {
+			FireflyFaeBuff.DisplayName: Gracia de luciérnaga
+			FireflyFaeBuff.Description: 8% más velocidad de minería y colocación, además de un brillo cálido
+			FrostFaeBuff.DisplayName: Gracia de escarcha
+			FrostFaeBuff.Description: 5% más velocidad de movimiento sobre hielo e inmunidad a Quemadura de hielo
+			MirageFaeBuff.DisplayName: Gracia de espejismo
+			MirageFaeBuff.Description: 6% más velocidad de movimiento, saltos más altos e inmunidad al viento fuerte
+			KodamaBuff.DisplayName: Bendición del Kodama
+			KodamaBuff.Description: +2 de regeneración de vida por segundo
+			FoamFaeBuff.DisplayName: Gracia de espuma
+			FoamFaeBuff.Description: Mayor duración de aliento y nado libre en el agua
+			PrismFaeBuff.DisplayName: Gracia prismática
+			PrismFaeBuff.Description: Mayor regeneración de maná y 4% más probabilidad de golpe crítico
+			SporeFaeBuff.DisplayName: Gracia de espora
+			SporeFaeBuff.Description: +4 de defensa y +1 de regeneración de vida por segundo
+			CloudFaeBuff.DisplayName: Gracia de nube
+			CloudFaeBuff.Description: Caída lenta, saltos más altos e inmunidad al daño por caída
+			QuartzFaeBuff.DisplayName: Gracia de cuarzo
+			QuartzFaeBuff.Description: +5 de defensa y 10% más velocidad de minería
+		}
+		Items: {
+			FireflyFaeItem.DisplayName: Hada luciérnaga
+			FireflyFaeItem.Tooltip: Se puede liberar, usar como cebo o fabricar un farol o frasco
+			FrostFaeItem.DisplayName: Hada de escarcha
+			FrostFaeItem.Tooltip: Se puede liberar, usar como cebo o fabricar un farol o frasco
+			MirageFaeItem.DisplayName: Hada espejismo
+			MirageFaeItem.Tooltip: Se puede liberar, usar como cebo o fabricar un farol o frasco
+			KodamaItem.DisplayName: Kodama
+			KodamaItem.Tooltip: Se puede liberar, usar como cebo o fabricar un farol o frasco
+			FoamFaeItem.DisplayName: Hada de espuma
+			FoamFaeItem.Tooltip: Se puede liberar, usar como cebo o fabricar un farol o frasco
+			PrismFaeItem.DisplayName: Hada prisma
+			PrismFaeItem.Tooltip: Se puede liberar, usar como cebo o fabricar un farol o frasco
+			SporeFaeItem.DisplayName: Hada espora
+			SporeFaeItem.Tooltip: Se puede liberar, usar como cebo o fabricar un farol o frasco
+			CloudFaeItem.DisplayName: Hada de nube
+			CloudFaeItem.Tooltip: Se puede liberar, usar como cebo o fabricar un farol o frasco
+			QuartzFaeItem.DisplayName: Hada de cuarzo
+			QuartzFaeItem.Tooltip: Se puede liberar, usar como cebo o fabricar un farol o frasco
+			FireflyFaeLantern.DisplayName: Farol de hada luciérnaga
+			FireflyFaeLantern.Tooltip: Se cuelga del techo y emite una luz dorada cálida
+			FrostFaeLantern.DisplayName: Farol de hada de escarcha
+			FrostFaeLantern.Tooltip: Se cuelga del techo y emite una luz helada pálida
+			MirageFaeLantern.DisplayName: Farol de hada espejismo
+			MirageFaeLantern.Tooltip: Se cuelga del techo y emite una luz ámbar trémula
+			KodamaLantern.DisplayName: Farol de Kodama
+			KodamaLantern.Tooltip: Se cuelga del techo y emite una suave luz verde jade
+			FoamFaeLantern.DisplayName: Farol de hada de espuma
+			FoamFaeLantern.Tooltip: Se cuelga del techo y emite una luz turquesa serena
+			PrismFaeLantern.DisplayName: Farol de hada prisma
+			PrismFaeLantern.Tooltip: Se cuelga del techo y emite una luz prismática rosada
+			SporeFaeLantern.DisplayName: Farol de hada espora
+			SporeFaeLantern.Tooltip: Se cuelga del techo y emite una luz azul fúngica
+			CloudFaeLantern.DisplayName: Farol de hada de nube
+			CloudFaeLantern.Tooltip: Se cuelga del techo y emite una luz marfil celeste
+			QuartzFaeLantern.DisplayName: Farol de hada de cuarzo
+			QuartzFaeLantern.Tooltip: Se cuelga del techo y emite una luz rosa cuarzo intensa
+			FireflyFaeJar.DisplayName: Frasco de hada luciérnaga
+			FireflyFaeJar.Tooltip: Frasco de vidrio colocable que emite una luz dorada cálida
+			FrostFaeJar.DisplayName: Frasco de hada de escarcha
+			FrostFaeJar.Tooltip: Frasco de vidrio colocable que emite una luz helada pálida
+			MirageFaeJar.DisplayName: Frasco de hada espejismo
+			MirageFaeJar.Tooltip: Frasco de vidrio colocable que emite una luz ámbar trémula
+			KodamaJar.DisplayName: Frasco de Kodama
+			KodamaJar.Tooltip: Frasco de vidrio colocable que emite una suave luz verde jade
+			FoamFaeJar.DisplayName: Frasco de hada de espuma
+			FoamFaeJar.Tooltip: Frasco de vidrio colocable que emite una luz turquesa serena
+			PrismFaeJar.DisplayName: Frasco de hada prisma
+			PrismFaeJar.Tooltip: Frasco de vidrio colocable que emite una luz prismática rosada
+			SporeFaeJar.DisplayName: Frasco de hada espora
+			SporeFaeJar.Tooltip: Frasco de vidrio colocable que emite una luz azul fúngica
+			CloudFaeJar.DisplayName: Frasco de hada de nube
+			CloudFaeJar.Tooltip: Frasco de vidrio colocable que emite una luz marfil celeste
+			QuartzFaeJar.DisplayName: Frasco de hada de cuarzo
+			QuartzFaeJar.Tooltip: Frasco de vidrio colocable que emite una luz rosa cuarzo intensa
+		}
+	}
+}

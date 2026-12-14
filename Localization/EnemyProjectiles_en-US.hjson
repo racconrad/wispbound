@@ -1,0 +1,14 @@
+Mods: {
+	Wispbound: {
+		Projectiles: {
+			TempleFist.DisplayName: Temple Fist
+			TempleRubble.DisplayName: Temple Rubble
+			TempleVenom.DisplayName: Temple Venom
+			FairyTetherBeam.DisplayName: Fairy Tether
+			SporeRingShroom.DisplayName: Spore Ring Cap
+			PrismBounceBeam.DisplayName: Prism Ray
+			GaleGust.DisplayName: Gale Gust
+			StormChargeNode.DisplayName: Storm Charge
+		}
+	}
+}

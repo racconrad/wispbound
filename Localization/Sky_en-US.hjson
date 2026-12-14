@@ -1,0 +1,54 @@
+Mods: {
+	Wispbound: {
+		NPCs.SirinCantor.DisplayName: Sirin Cantor
+		Bestiary.SirinCantor: A prophetic songbird of the upper skies. Listen for her opening chord and slip through the quiet gap in her expanding ring of song.
+		Items: {
+			AlkonostLuteBlade: {
+				DisplayName: Alkonost Lute Blade
+				Tooltip:
+					'''
+					Swings a wave that pacifies non-boss enemies for 2.5s; +20% damage to bosses
+					Applies the Static mark
+					'''
+			}
+			SirinHarpBow: {
+				DisplayName: Sirin Harp Bow
+				Tooltip:
+					'''
+					Turns arrows into piercing dirge notes that make non-boss foes flee for 3s; +20% damage to bosses
+					Applies the Static mark
+					'''
+			}
+			ChoraleLyre: {
+				DisplayName: Chorale Lyre
+				Tooltip:
+					'''
+					Sends a piercing wave that lures non-boss foes toward the cast point for 3s; +20% damage to bosses
+					Applies the Static mark
+					'''
+			}
+			TwinSongStaff: {
+				DisplayName: Twin Song Staff
+				Tooltip:
+					'''
+					Summons alternating songbirds whose notes ground and sway non-boss foes (+20% damage to bosses)
+					Applies the Static mark
+					'''
+			}
+		}
+		Projectiles: {
+			SirenSongWave.DisplayName: Siren Song Wave
+			LullWave.DisplayName: Lullaby Wave
+			DirgeArrow.DisplayName: Dirge Arrow
+			ChoraleWave.DisplayName: Chorale Wave
+			DuetNote.DisplayName: Duet Note
+			SongbirdDuo.DisplayName: Songbird Duo
+		}
+		Buffs: {
+			SongbirdDuoBuff: {
+				DisplayName: Songbird Duo
+				Description: Alkonost and Sirin songbirds sing static notes that disorient foes
+			}
+		}
+	}
+}

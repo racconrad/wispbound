@@ -1,0 +1,227 @@
+Mods: {
+	Wispbound: {
+		Gift: {
+			Hint: "Gather {0} fallen stars after dark and show them to me. I know a way to bind their light to you"
+			HintStars: "Fallen stars drop from the night sky and glow on the ground. Pick up {0} and come back to me"
+			Partial: "You carry {0} of {1} fallen stars. Keep looking at night, then show them to me"
+			Received: "Fallen stars... they still hold a wish. Go to an anvil: with their light you can craft a rune. I have opened its place in you: look in your inventory"
+		}
+		Items: {
+			HauntForm1: {
+				DisplayName: Haunt Form I
+				Tooltip: A ghost echo repeats your hit for 40% damage every 0.75 s. Applies Haunt
+			}
+			HauntForm2: {
+				DisplayName: Haunt Form II
+				Tooltip: A ghost echo repeats your hit for 60% damage every 0.6 s. Applies Haunt
+			}
+			HauntForm3: {
+				DisplayName: Haunt Form III
+				Tooltip: A ghost echo repeats your hit for 80% damage every 0.45 s. Applies Haunt
+			}
+			SporeForm1: {
+				DisplayName: Spore Form I
+				Tooltip: Hits stick a pod that bursts for 50% damage every 1 s. Applies Spore
+			}
+			SporeForm2: {
+				DisplayName: Spore Form II
+				Tooltip: Hits stick a pod that bursts for 70% damage every 0.8 s. Applies Spore
+			}
+			SporeForm3: {
+				DisplayName: Spore Form III
+				Tooltip: Hits stick a pod that bursts for 90% damage every 0.65 s. Applies Spore
+			}
+			ShardForm1: {
+				DisplayName: Shard Form I
+				Tooltip: Hits plant crystals; the next hit shatters them for 60% damage. Applies Shard
+			}
+			ShardForm2: {
+				DisplayName: Shard Form II
+				Tooltip: Hits plant crystals; the next hit shatters them for 80% damage. Applies Shard
+			}
+			ShardForm3: {
+				DisplayName: Shard Form III
+				Tooltip: Hits plant crystals; the next hit shatters them for 100% damage. Applies Shard
+			}
+			StaticForm1: {
+				DisplayName: Static Form I
+				Tooltip: Hits arc to up to 2 nearby enemies for 35% damage. Applies Static
+			}
+			StaticForm2: {
+				DisplayName: Static Form II
+				Tooltip: Hits arc to up to 3 nearby enemies for 50% damage. Applies Static
+			}
+			StaticForm3: {
+				DisplayName: Static Form III
+				Tooltip: Hits arc to up to 4 nearby enemies for 65% damage. Applies Static
+			}
+			VoidForm1: {
+				DisplayName: Void Form I
+				Tooltip: Every 6 hits an implosion pulls enemies in for 120% damage. Applies Void
+			}
+			VoidForm2: {
+				DisplayName: Void Form II
+				Tooltip: Every 5 hits an implosion pulls enemies in for 150% damage. Applies Void
+			}
+			VoidForm3: {
+				DisplayName: Void Form III
+				Tooltip: Every 4 hits an implosion pulls enemies in for 180% damage. Applies Void
+			}
+			VanguardLens1: {
+				DisplayName: Vanguard Lens I
+				Tooltip: Melee reactions: +10% damage, strip 8 armor for 4 s
+			}
+			VanguardLens2: {
+				DisplayName: Vanguard Lens II
+				Tooltip: Melee reactions: +20% damage, strip 12 armor for 4 s
+			}
+			VanguardLens3: {
+				DisplayName: Vanguard Lens III
+				Tooltip: Melee reactions: +30% damage, strip 16 armor for 4 s
+			}
+			MarksmanLens1: {
+				DisplayName: Marksman Lens I
+				Tooltip: Ranged reactions: +10% damage, 0.17 s faster cooldown, +10% area
+			}
+			MarksmanLens2: {
+				DisplayName: Marksman Lens II
+				Tooltip: Ranged reactions: +20% damage, 0.33 s faster cooldown, +20% area
+			}
+			MarksmanLens3: {
+				DisplayName: Marksman Lens III
+				Tooltip: Ranged reactions: +30% damage, 0.50 s faster cooldown, +30% area
+			}
+			ArcanistLens1: {
+				DisplayName: Arcanist Lens I
+				Tooltip: Magic reactions: +10% damage, marks last 25% longer, restore 10 mana
+			}
+			ArcanistLens2: {
+				DisplayName: Arcanist Lens II
+				Tooltip: Magic reactions: +20% damage, marks last 50% longer, restore 20 mana
+			}
+			ArcanistLens3: {
+				DisplayName: Arcanist Lens III
+				Tooltip: Magic reactions: +30% damage, marks last 75% longer, restore 30 mana
+			}
+			ShepherdLens1: {
+				DisplayName: Shepherd Lens I
+				Tooltip: Summon reactions: +10% damage, release 1 homing wisp bolt
+			}
+			ShepherdLens2: {
+				DisplayName: Shepherd Lens II
+				Tooltip: Summon reactions: +20% damage, release 2 homing wisp bolts
+			}
+			ShepherdLens3: {
+				DisplayName: Shepherd Lens III
+				Tooltip: Summon reactions: +30% damage, release 3 homing wisp bolts
+			}
+			HauntSigil1: {
+				DisplayName: Haunt Sigil I
+				Tooltip: Haunt reactions: +12% damage, heal 2 + 1% max life
+			}
+			HauntSigil2: {
+				DisplayName: Haunt Sigil II
+				Tooltip: Haunt reactions: +24% damage, heal 2 + 2% max life
+			}
+			HauntSigil3: {
+				DisplayName: Haunt Sigil III
+				Tooltip: Haunt reactions: +36% damage, heal 2 + 3% max life
+			}
+			SporeSigil1: {
+				DisplayName: Spore Sigil I
+				Tooltip: Spore reactions: +12% damage, 40% chance to reapply the mark
+			}
+			SporeSigil2: {
+				DisplayName: Spore Sigil II
+				Tooltip: Spore reactions: +24% damage, 70% chance to reapply the mark
+			}
+			SporeSigil3: {
+				DisplayName: Spore Sigil III
+				Tooltip: Spore reactions: +36% damage, 100% chance to reapply the mark
+			}
+			ShardSigil1: {
+				DisplayName: Shard Sigil I
+				Tooltip: Shard reactions: +12% damage, strip 8 armor for 5 s
+			}
+			ShardSigil2: {
+				DisplayName: Shard Sigil II
+				Tooltip: Shard reactions: +24% damage, strip 12 armor for 5 s
+			}
+			ShardSigil3: {
+				DisplayName: Shard Sigil III
+				Tooltip: Shard reactions: +36% damage, strip 16 armor for 5 s
+			}
+			StaticSigil1: {
+				DisplayName: Static Sigil I
+				Tooltip: Static reactions: +12% damage, copy the mark to 1 nearby enemy
+			}
+			StaticSigil2: {
+				DisplayName: Static Sigil II
+				Tooltip: Static reactions: +24% damage, copy the mark to 2 nearby enemies
+			}
+			StaticSigil3: {
+				DisplayName: Static Sigil III
+				Tooltip: Static reactions: +36% damage, copy the mark to 3 nearby enemies
+			}
+			VoidSigil1: {
+				DisplayName: Void Sigil I
+				Tooltip: Void reactions: +12% damage, detonate again after 1 s for 30% damage
+			}
+			VoidSigil2: {
+				DisplayName: Void Sigil II
+				Tooltip: Void reactions: +24% damage, detonate again after 1 s for 40% damage
+			}
+			VoidSigil3: {
+				DisplayName: Void Sigil III
+				Tooltip: Void reactions: +36% damage, detonate again after 1 s for 50% damage
+			}
+		}
+		Crystals: {
+			Tag: "Resonance gear - {0} {1} (rank {2} of {3})"
+			Role: {
+				Form: Form
+				Lens: Lens
+				Sigil: Sigil
+				Shard: Shard
+			}
+			Slot: {
+				Form: Form slot
+				Lens: Lens slot
+				Sigil: Sigil slot
+				Shard: Shard slot
+			}
+			Panel: Runes
+			Hide: Hide runes
+			Show: Show runes
+			Unlocked: {
+				Form: "Rune unlocked: Form. Its slot has opened in your inventory. Place a Form rune there and it will orbit you."
+				Lens: "Rune unlocked: Lens. A second slot has opened in your inventory."
+				Sigil: "Rune unlocked: Sigil. A third slot has opened in your inventory."
+				Shard: "Rune unlocked: Shard. The fourth slot has opened in your inventory."
+			}
+			Hint: {
+				Form: Changes the attack a weapon hit releases.
+				Lens: Changes how one weapon class reacts.
+				Sigil: Boosts the reactions that use one element.
+				Shard: Boosts every reaction that uses its element.
+			}
+			ShardTag: "Resonance shard - {0} ({1})"
+			Element: {
+				Haunt: Haunt
+				Spore: Spore
+				Shard: Shard
+				Static: Static
+				Void: Void
+			}
+			Tier: {
+				1: biome
+				2: boss
+			}
+			Core: Core: only one resonance core can be equipped at a time
+			Synergy: {
+				Attunement: Attunement: Form and Sigil share an element, +15% reaction damage
+				Harmony: Harmony: all three at rank III, +15% reaction damage
+			}
+		}
+	}
+}

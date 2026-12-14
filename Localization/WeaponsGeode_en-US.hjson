@@ -1,0 +1,53 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			MasterChisel: {
+				DisplayName: Master Chisel
+				Tooltip:
+					'''
+					Carve up to 4 facets into an enemy, then strike during the flash to shatter into 5 shards
+					Applies the Shard mark
+					'''
+			}
+			PrismRock: {
+				DisplayName: Prism Rock
+				Tooltip:
+					'''
+					The thrown rock breaks into 3 shards on the enemy (35% damage)
+					Every fourth throw looses a prism that ricochets between 4 enemies; applies Shard
+					'''
+			}
+			PolishingLens: {
+				DisplayName: Polishing Lens
+				Tooltip:
+					'''
+					Hold to aim a beam that splits into 3 colored rays when damaging an enemy
+					Applies the Shard mark
+					'''
+			}
+			StoneflowerScepter: {
+				DisplayName: Stoneflower Scepter
+				Tooltip:
+					'''
+					Summons orbiting stone petals (0.5 minion slots each, 70% orbit damage)
+					With 5+ petals, all dash toward your cursor every 8s for 175% damage; applies Shard
+					'''
+			}
+		}
+		Projectiles: {
+			ChiselFacets.DisplayName: Chiseled Facets
+			ChiselShrapnel.DisplayName: Facet Shrapnel
+			PrismPebble.DisplayName: Prism Rock
+			SlingPrism.DisplayName: Ricochet Prism
+			LensBeam.DisplayName: Polishing Beam
+			LensSpectrum.DisplayName: Refracted Beam
+			StoneflowerPetal.DisplayName: Stoneflower Petal
+		}
+		Buffs: {
+			StoneflowerBuff: {
+				DisplayName: Stoneflower
+				Description: Stone petals orbit you and bloom together when at least five are active
+			}
+		}
+	}
+}

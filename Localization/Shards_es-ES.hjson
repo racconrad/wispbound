@@ -1,0 +1,86 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			ForestShard: {
+				DisplayName: Esquirla del Bosque
+				Tooltip: Las reacciones que usan el elemento Espora hacen +10% de daño
+			}
+			CorruptionShard: {
+				DisplayName: Esquirla de la Corrupción
+				Tooltip: Las reacciones que usan el elemento Vacío hacen +10% de daño
+			}
+			CrimsonShard: {
+				DisplayName: Esquirla de la Carmesí
+				Tooltip: Las reacciones que usan el elemento Vacío hacen +10% de daño
+			}
+			DesertShard: {
+				DisplayName: Esquirla del Desierto
+				Tooltip: Las reacciones que usan el elemento Espectro hacen +10% de daño
+			}
+			SnowShard: {
+				DisplayName: Esquirla de la Nieve
+				Tooltip: Las reacciones que usan el elemento Esquirla hacen +10% de daño
+			}
+			JungleShard: {
+				DisplayName: Esquirla de la Selva
+				Tooltip: Las reacciones que usan el elemento Espora hacen +10% de daño
+			}
+			OceanShard: {
+				DisplayName: Esquirla del Océano
+				Tooltip: Las reacciones que usan el elemento Estática hacen +10% de daño
+			}
+			HallowShard: {
+				DisplayName: Esquirla del Sacro
+				Tooltip: Las reacciones que usan el elemento Esquirla hacen +10% de daño
+			}
+			UnderworldShard: {
+				DisplayName: Esquirla del Inframundo
+				Tooltip: Las reacciones que usan el elemento Espectro hacen +10% de daño
+			}
+			MushroomShard: {
+				DisplayName: Esquirla del Hongo
+				Tooltip: Las reacciones que usan el elemento Estática hacen +10% de daño
+			}
+			EyeShard: {
+				DisplayName: Esquirla del Ojo
+				Tooltip: Las reacciones que usan el elemento Vacío hacen +20% de daño, enfriamiento de reacción 0,13 s menor. Lo suelta el Ojo de Cthulhu
+			}
+			HiveShard: {
+				DisplayName: Esquirla de la Colmena
+				Tooltip: Las reacciones que usan el elemento Espora hacen +20% de daño, enfriamiento de reacción 0,13 s menor. Lo suelta la Reina Abeja
+			}
+			BoneShard: {
+				DisplayName: Esquirla del Hueso
+				Tooltip: Las reacciones que usan el elemento Espectro hacen +20% de daño, enfriamiento de reacción 0,13 s menor. Lo suelta Skeletron
+			}
+			FleshShard: {
+				DisplayName: Esquirla de la Carne
+				Tooltip: Las reacciones que usan el elemento Vacío hacen +20% de daño, enfriamiento de reacción 0,13 s menor. Lo suelta el Muro de Carne
+			}
+			BloomShard: {
+				DisplayName: Esquirla del Brote
+				Tooltip: Las reacciones que usan el elemento Espora hacen +20% de daño, enfriamiento de reacción 0,13 s menor. Lo suelta Plantera
+			}
+			TempleShard: {
+				DisplayName: Esquirla del Templo
+				Tooltip: Las reacciones que usan el elemento Esquirla hacen +20% de daño, enfriamiento de reacción 0,13 s menor. Lo suelta el Golem
+			}
+			TideShard: {
+				DisplayName: Esquirla de la Marea
+				Tooltip: Las reacciones que usan el elemento Estática hacen +20% de daño, enfriamiento de reacción 0,13 s menor. Lo suelta el Duque Peceazo
+			}
+			BloodMoonShard: {
+				DisplayName: Esquirla de la Luna de Sangre
+				Tooltip: Las reacciones que usan el elemento Espectro hacen +20% de daño, enfriamiento de reacción 0,13 s menor. Lo suelta enemigos de la Luna de Sangre
+			}
+			EclipseShard: {
+				DisplayName: Esquirla del Eclipse
+				Tooltip: Las reacciones que usan el elemento Estática hacen +20% de daño, enfriamiento de reacción 0,13 s menor. Lo suelta enemigos del Eclipse Solar
+			}
+			LunarShard: {
+				DisplayName: Esquirla Lunar
+				Tooltip: Las reacciones que usan el elemento Esquirla hacen +20% de daño, enfriamiento de reacción 0,13 s menor. Lo suelta el Señor de la Luna
+			}
+		}
+	}
+}

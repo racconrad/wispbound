@@ -1,0 +1,22 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			GeodeBloom: {
+				DisplayName: Geode Bloom
+				Tooltip: A flower that grows from geode stone and glows in the dark
+			}
+		}
+		Tiles: {
+			MarbleIvyTile.MapEntry: Marble Ivy
+			MarbleRubbleTile.MapEntry: Marble Rubble
+			GlowVineTile.MapEntry: Glow Vine
+			GeodeBloomTile.MapEntry: Geode Bloom
+			CrystalFernTile.MapEntry: Crystal Fern
+			QuartzFungusTile.MapEntry: Quartz Fungus
+			GraniteLichenTile.MapEntry: Glowing Lichen
+		}
+		WorldGen: {
+			MineralGarden: Growing the mineral gardens
+		}
+	}
+}

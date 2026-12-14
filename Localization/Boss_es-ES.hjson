@@ -1,0 +1,41 @@
+Mods: {
+	Wispbound: {
+		NPCs: {
+			ElderWisp.DisplayName: Farolero amortajado
+		}
+		Bestiary: {
+			ElderWisp: Un espectro con sombrero y gabardina que se esconde en la oscuridad tras su farol. Sus manos de hueso lo balancean con la cadena, lo estrellan contra el suelo y lo lanzan, dejando fuego donde cae; las calaveras aullantes y los fantasmas salen del cristal abierto. Cuando se cansa de usar los brazos, deja el farol en el suelo y desaparece.
+		}
+		Projectiles: {
+			ElderRoot.DisplayName: Raíz atenazante
+			ElderHand.DisplayName: Mano esquelética
+			LanternFlame.DisplayName: Fuego del farol
+			LanternSkull.DisplayName: Cráneo en llamas
+			LanternPulse.DisplayName: Destello del farol
+			ElderLanternBody.DisplayName: Farol endemoniado
+			ElderGhost.DisplayName: Fantasma del farol
+			WispPath.DisplayName: Senda de fuego fatuo
+			SovereignShard.DisplayName: Esquirla de granito
+			SovereignRock.DisplayName: Escombros
+			SovereignFissure.DisplayName: Grieta de granito
+		}
+		Items: {
+			SpiritLantern: {
+				DisplayName: Farol apagado
+				Tooltip:
+					'''
+					Invoca al Farolero amortajado
+					Solo se puede usar de noche
+					'''
+			}
+			ElderWispBag: {
+				DisplayName: Bolsa del tesoro (Farolero amortajado)
+				Tooltip: Haz clic derecho para abrirla
+			}
+			WispCore: {
+				DisplayName: Ascua enjaulada
+				Tooltip: Se usa para fabricar el disco del farol, la armadura del farolero, dados del caos y equipo de resonancia de rango III
+			}
+		}
+	}
+}

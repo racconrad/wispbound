@@ -1,0 +1,50 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			DebugLight: {
+				DisplayName: Luz de depuración
+				Tooltip: Ilumina toda la pantalla mientras esté en el inventario
+			}
+			GraniteGeodeItem: {
+				DisplayName: Geoda de granito
+				Tooltip: ""
+			}
+			GraniteVeinstoneItem: {
+				DisplayName: Granito veteado
+				Tooltip: ""
+			}
+			GraniteSpireItem: {
+				DisplayName: Agujas de granito
+				Tooltip: ""
+			}
+			MarbleDrumItem: {
+				DisplayName: Tambor de columna caído
+				Tooltip: ""
+			}
+			MarbleCorniceItem: {
+				DisplayName: Cornisa caída
+				Tooltip: ""
+			}
+			MarbleSlabItem: {
+				DisplayName: Losas de mármol agrietadas
+				Tooltip: ""
+			}
+			MarbleTorsoItem: {
+				DisplayName: Estatua de mármol sin cabeza
+				Tooltip: ""
+			}
+			MarbleAltarItem: {
+				DisplayName: Altar de mármol agrietado
+				Tooltip: ""
+			}
+			MarbleCapitalItem: {
+				DisplayName: Capitel derribado
+				Tooltip: ""
+			}
+		}
+		Tiles: {
+			MarbleRelicTile.MapEntry: Reliquia de mármol
+			GraniteGlowstoneTile.MapEntry: Piedra luminosa de granito
+		}
+	}
+}

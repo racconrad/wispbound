@@ -1,0 +1,54 @@
+Mods: {
+	Wispbound: {
+		NPCs.JungleKodama.DisplayName: Kodama
+		Bestiary.JungleKodama: A forest tree spirit that clicks its pale wooden mask before blinking through nearby trunks to unleash a spore pulse.
+		Items: {
+			RootBlade: {
+				DisplayName: Root Blade
+				Tooltip:
+					'''
+					Striking grounded enemies binds them with roots for 2s (20% damage, 33% on bosses)
+					Applies the Spore mark
+					'''
+			}
+			SeedSpitter: {
+				DisplayName: Seed Spitter
+				Tooltip:
+					'''
+					Fires seeds that sprout into walkable thorny vine bridges for 8s (max 3)
+					Applies the Spore mark
+					'''
+			}
+			KodamaRattle: {
+				DisplayName: Kodama Rattle
+				Tooltip:
+					'''
+					Launches homing clicking heads that mark enemies for 5s (+15% damage taken)
+					Hits on marked foes chime 25% damage to other marked foes within 12 tiles; applies Spore
+					'''
+			}
+			KodamaColonyStaff: {
+				DisplayName: Kodama Colony Staff
+				Tooltip:
+					'''
+					Summons forest kodama sprites that use 0.5 minion slots near trees
+					Applies the Spore mark
+					'''
+			}
+		}
+		Projectiles: {
+			KodamaHostilePulse.DisplayName: Kodama Spore Pulse
+			RootSnare.DisplayName: Clutching Roots
+			VineBridgeSeed.DisplayName: Bridge Seed
+			VineBridge.DisplayName: Living Vine Bridge
+			KodamaRattleHead.DisplayName: Clicking Kodama Head
+			KodamaSprite.DisplayName: Kodama Sprite
+		}
+		Buffs: {
+			KodamaColonyBuff: {
+				DisplayName: Kodama Colony
+				Description: Forest kodama sprites gather around you, doubling their numbers near trees
+			}
+		}
+	}
+}

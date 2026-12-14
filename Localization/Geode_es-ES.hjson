@@ -1,0 +1,51 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			PrismShard: {
+				DisplayName: Fragmento prismático
+				Tooltip:
+					'''
+					Se usa para fabricar armas de geoda, prisma de resonancia, dados del caos, tónico de esquirlas y flechas facetadas
+					También sirve para formas y lentes de rango II y diamantes
+					'''
+			}
+			ShardCaster: {
+				DisplayName: Bastón de esquirlas
+				Tooltip:
+					'''
+					Dispara tres esquirlas de cristal en abanico
+					Aplica la marca Esquirla
+					'''
+			}
+			FacetYoyo: {
+				DisplayName: Yoyó facetado
+				Tooltip:
+					'''
+					Cada impacto tiene un 25% de probabilidad de liberar dos esquirlas de cristal
+					Aplica la marca Esquirla
+					'''
+			}
+		}
+		NPCs: {
+			PrismBat.DisplayName: Murciélago prismático
+			Shardback.DisplayName: Lomo de esquirlas
+		}
+		Bestiary: {
+			PrismBat: Cuelga boca abajo del techo de las cavernas y dispara un haz de luz refractada que rebota hasta dos veces en la roca.
+			Shardback: Acorazado en placas minerales, se enrolla en una bola que rebota contra los muros y solo queda vulnerable al desenrollarse mareado.
+		}
+		Biomes: {
+			GeodeBiome.DisplayName: Cavernas de geoda
+		}
+		Tiles: {
+		}
+		Projectiles: {
+			ShardBurst.DisplayName: Esquirla de cristal
+			ShardBurstHostile.DisplayName: Esquirla dentada
+			FacetYoyoProj.DisplayName: Yoyó facetado
+		}
+		WorldGen: {
+			Geode: Excavando las cavernas de geoda
+		}
+	}
+}

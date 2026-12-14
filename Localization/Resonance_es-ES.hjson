@@ -1,0 +1,182 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			VoidFocus: {
+				DisplayName: Foco del vacío
+				Tooltip:
+					'''
+					Fija una retícula de Vacío sobre el enemigo más cercano al cursor
+					Golpear al objetivo fijado inflige +20% de daño y aplica la marca Vacío (3 s para refijar)
+					'''
+			}
+			ChaosDice: {
+				DisplayName: Dados del caos
+				Tooltip: Lanza 1 de 8 efectos aleatorios de combate o Resonancia cada 10 segundos
+			}
+			ResonancePrism: {
+				DisplayName: Prisma de resonancia
+				Tooltip:
+					'''
+					Aumenta el daño de las reacciones de resonancia un 15%
+					Las reacciones refractan 3 haces de Esquirla a enemigos cercanos (16 bloques) con 35% del daño de reacción y marca Esquirla (2 s de recarga)
+					'''
+			}
+			EchoCore: {
+				DisplayName: Núcleo de eco
+				Tooltip:
+					'''
+					Las reacciones de resonancia tienen un 25% de probabilidad de repetirse una vez
+					Los ecos o cada 3.ª reacción dejan una singularidad de Vacío de 1.5 s que atrae enemigos y estalla por 35% del daño de reacción (3 s de recarga)
+					'''
+			}
+			PrismaticCatalyst: {
+				DisplayName: Catalizador prismático
+				Tooltip:
+					'''
+					Aumenta el daño de las reacciones un 25% y la probabilidad de eco un 25%
+					Cada 3.ª reacción desata una nova de 14 bloques que aplica Estática, reinicia el enfriamiento y fuerza un eco (4 s de recarga)
+					'''
+			}
+		}
+		Buffs: {
+			RotDebuff: {
+				DisplayName: Putrefacción
+				Description: Se descompone rápidamente por una reacción de Espora y Vacío
+			}
+		}
+		Keybinds.ResonanceCodex.DisplayName: Códice de resonancia
+		Projectiles: {
+			ReactionBolt.DisplayName: Rayo de reacción
+			FormStrike.DisplayName: Golpe elemental
+			BossDart.DisplayName: Proyectil del jefe
+			BossLine.DisplayName: Descarga del jefe
+			EchoSingularity.DisplayName: Singularidad de eco
+		}
+		Commands: {
+			VfxTestDescription: Prueba un efecto, patrón o criatura del cielo junto al cursor (solo un jugador). /vfxtest list muestra las opciones.
+			MarkDescription: Aplica una marca de resonancia al enemigo más cercano al cursor.
+			MarkUsage: Uso: /mark <Haunt|Spore|Shard|Static|Void>
+			MarkNoTarget: No se encontró ningún enemigo válido.
+			MarkApplied: Marca {0} aplicada a {1}.
+		}
+		Resonance: {
+			ConcordTag: Concordia
+			DiscoverFormat: Resonancia descubierta - {0}: {1}
+			ShiftPrompt: Mantén Shift para ver la guía de resonancia completa
+			BestiaryBossHint: Resonancia: Resiste el desplazamiento y recibe un 25% menos de daño por reacción, pero sigue vulnerable a Putrefacción, reducción de defensa y Concordia.
+			Tooltip: "Marca {0} - {1}"
+			MarkEffect: {
+				Haunt: Espectral. Alimenta fuegos teledirigidos, golpes al alma y curación.
+				Spore: Tóxica. Alimenta estallidos venenosos, putrefacción y empujes.
+				Shard: Cristalina. Alimenta fragmentos que rebotan y lanzas celestiales.
+				Static: Eléctrica. Alimenta relámpagos encadenados y vórtices.
+				Void: Gravitatoria. Alimenta atracciones, rotura de defensa y putrefacción.
+			}
+			ReactsWith: "Reacciona:"
+			TonicNote: Mientras dure, cada cuarto golpe con arma aplica esta marca.
+			ConcordEffect: las marcas de 2 clases infligen +30% de daño, con un anillo dorado.
+			FinisherLine: "{0} (remate de clase): {1}"
+			Finisher: {
+				ShatterCleave: {
+					Name: Tajo demoledor
+					Effect: Explosión extra y -10 de defensa si el objetivo está bajo el 40% de vida o ya sin armadura.
+				}
+				SalvoConvergence: {
+					Name: Salva convergente
+					Effect: Dos proyectiles teledirigidos salen de ti hacia el objetivo.
+				}
+				ArcaneFeedback: {
+					Name: Retorno arcano
+					Effect: Prolonga 1,5 s las marcas cercanas y restaura 12 de maná.
+				}
+				PackResonance: {
+					Name: Resonancia de manada
+					Effect: Hasta 4 esbirros o centinelas cercanos golpean al objetivo.
+				}
+			}
+			Hint: {
+				FirstMark: "Aplicaste una marca {0}. Golpea al mismo enemigo con otra marca para provocar una reacción. Pulsa {1} para abrir el códice de resonancia."
+				FirstReaction: "Primera reacción: {0}. Las reacciones consumen las marcas y requieren una breve espera. Pulsa {1} para verlas todas."
+			}
+			Codex: {
+				Title: Códice de resonancia
+				Button: "Códice de resonancia ({0})"
+				Unbound: sin tecla
+				Tab: {
+					Marks: Marcas
+					Pairs: Parejas
+					Classes: Clases
+				}
+				How: {
+					Marks: Las marcas duran 5 s. Pasa el cursor sobre un objeto para ver su nombre; las armas originales también marcan.
+					Pairs: Cada enemigo lleva una sola marca; golpéalo con otra para consumirla. La misma 3 veces seguidas provoca una oleada.
+					Classes: La clase del golpe que provoca la reacción añade su remate.
+				}
+				ClassTitle: "{0}: {1}"
+				Class: {
+					Melee: Cuerpo a cuerpo
+					Ranged: A distancia
+					Magic: Magia
+					Summon: Invocación
+				}
+				Swap: {
+					Melee: Cada tercer golpe o un crítico cercano aplica Estática (Esquirla si el arma es Estática o Vacío).
+					Ranged: Cada cuarto golpe o un crítico aplica Estática (Esquirla si el arma es Estática o Vacío).
+					Magic: Cambiar de hechizo en 4 s aplica Espectro; cada cuarto golpe, Estática (se alternan si ya lo son).
+					Summon: Los esbirros marcan como máximo cada 0,75 s. Los látigos no tienen límite y reaccionan un 15% más.
+				}
+				RulesTitle: Reglas
+				Rules:
+					'''
+					Tras una reacción el enemigo no admite marcas durante 1 s. A corta distancia las marcas duran 7,5 s.
+					Los jefes reciben un 25% menos de daño de reacción. Las alteraciones y municiones originales también marcan.
+					La ranura de Forma admite una sola pieza: añade a tus golpes su propia forma de ataque.
+					'''
+			}
+			MarkName: {
+				Haunt: Espectro
+				Spore: Espora
+				Shard: Esquirla
+				Static: Estática
+				Void: Vacío
+			}
+			GuidePairs: Parejas - aplica esta marca y luego otra distinta:
+			Reaction: {
+				BloomSpirit: Espíritu floreciente
+				PhantomPrism: Prisma fantasmal
+				GhostLightning: Relámpago espectral
+				SoulRend: Desgarro del alma
+				SporeShatter: Estallido de esporas
+				OvergrowthBurst: Explosión silvestre
+				Rot: Putrefacción
+				PrismStorm: Tormenta prismática
+				GravityCollapse: Colapso gravitatorio
+				Maelstrom: Vorágine
+				ResonantSurge: Oleada resonante
+			}
+			Discover: {
+				BloomSpirit: Libera 3 rayos espirituales perseguidores.
+				PhantomPrism: Dispara 4 fragmentos prismáticos que rebotan.
+				GhostLightning: Descarga 3 rayos espectrales sobre enemigos cercanos.
+				SoulRend: Golpe concentrado que restaura vida y maná.
+				SporeShatter: Explosión venenosa de esporas.
+				OvergrowthBurst: Onda expansiva que empuja a los enemigos.
+				Rot: Inflige descomposición corrosiva durante 5 segundos.
+				PrismStorm: Une hasta 4 enemigos con arcos de cristal.
+				GravityCollapse: Atrae enemigos y reduce su defensa.
+				Maelstrom: Deja un vórtice eléctrico que confunde a los enemigos.
+				ResonantSurge: Tres marcas iguales activan un pulso elemental menor.
+			}
+			Chaos: {
+				Damage: +30% daño
+				Speed: +25% velocidad de movimiento
+				Critical: +15% probabilidad crítica
+				Regeneration: +6 regeneración de vida
+				Protection: -20% daño recibido
+				Resonance: +50% daño de reacción
+				Mana: +50% maná y hechizos gratis
+				Reckless: -15% defensa, x2 daño de reacción
+			}
+		}
+	}
+}

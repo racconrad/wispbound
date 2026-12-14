@@ -1,0 +1,48 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			KoshcheiNeedle: {
+				DisplayName: Koshchei's Needle
+				Tooltip:
+					'''
+					Each stab reveals a weak point on the enemy for 3s
+					Stabbing the weak point guarantees a critical hit (+25% crit damage); applies Void
+					'''
+			}
+			NestedCrossbow: {
+				DisplayName: Nested Crossbow
+				Tooltip:
+					'''
+					Fires bolts that chain up to twice to nearby enemies, dealing 60% of the previous bolt's damage
+					Applies the Void mark
+					'''
+			}
+			ReliquaryTome: {
+				DisplayName: Reliquary Tome
+				Tooltip:
+					'''
+					Curses one enemy at a time for 3s, storing 40% of damage you deal and bursting it at expiry
+					Applies the Void mark
+					'''
+			}
+			NestedCasket: {
+				DisplayName: Nested Casket
+				Tooltip:
+					'''
+					Places a 3-layer sentry; nearby enemy deaths open a layer and spawn a 15s shade (+25% stronger per layer)
+					Applies the Void mark
+					'''
+			}
+		}
+		Projectiles: {
+			NeedleStab.DisplayName: Koshchei's Needle
+			NeedleWeakPoint.DisplayName: Weak Point
+			NestedBolt.DisplayName: Nested Bolt
+			ReliquaryBolt.DisplayName: Reliquary Bolt
+			ReliquaryCurse.DisplayName: Reliquary Curse
+			ReliquaryBurst.DisplayName: Reliquary Burst
+			CasketSentry.DisplayName: Nested Casket
+			CasketShade.DisplayName: Casket Shade
+		}
+	}
+}

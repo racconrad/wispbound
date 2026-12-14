@@ -1,0 +1,53 @@
+Mods: {
+	Wispbound: {
+		Tiles: {
+			RelicPedestal.MapEntry: Relic Pedestal
+		}
+		Items: {
+			RustedBlade: {
+				DisplayName: Rusted enchanted sword
+				Tooltip: "It shone once. Someone wielded it,\nbut nobody knows who anymore.\nIt barely cuts. The Shimmer can wake it."
+			}
+			RustedBow: {
+				DisplayName: Rusted enchanted bow
+				Tooltip: "It shone once. Someone wielded it,\nbut nobody knows who anymore.\nIt barely shoots. The Shimmer can wake it."
+			}
+			RustedStaff: {
+				DisplayName: Rusted enchanted staff
+				Tooltip: "It shone once. Someone wielded it,\nbut nobody knows who anymore.\nIt barely sparks. The Shimmer can wake it."
+			}
+			RustedLash: {
+				DisplayName: Rusted enchanted whip
+				Tooltip: "It shone once. Someone wielded it,\nbut nobody knows who anymore.\nIt barely stings. The Shimmer can wake it."
+			}
+			EnchantedBow: {
+				DisplayName: Enchanted bow
+				Tooltip: "Wooden arrows leave as feathers of light\nEvery fourth shot opens the wings and looses two that hunt"
+			}
+			EnchantedStaff: {
+				DisplayName: Enchanted staff
+				Tooltip: "Throws a crystal that bursts into light"
+			}
+			EnchantedLash: {
+				DisplayName: Enchanted whip
+				Tooltip: "Bursts into light when fully stretched\nYour minions focus what it strikes"
+			}
+			TrueBlade: {
+				DisplayName: True enchanted sword
+				Tooltip: "Every swing sends a wave of pure light\nEvery third swing, three swords of light fly from behind you"
+			}
+			TrueBow: {
+				DisplayName: True enchanted bow
+				Tooltip: "Two feathers of light ride with every arrow\nEvery fifth shot the great wings open"
+			}
+			TrueStaff: {
+				DisplayName: True enchanted staff
+				Tooltip: "Throws three crystals\nTwo guardian crystals fire on the nearest enemy"
+			}
+			TrueLash: {
+				DisplayName: True enchanted whip
+				Tooltip: "Bursts into light and looses hunting shards when fully stretched\nYour minions focus what it strikes"
+			}
+		}
+	}
+}

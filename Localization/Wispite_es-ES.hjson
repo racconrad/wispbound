@@ -1,0 +1,93 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			PilgrimBlade: {
+				DisplayName: Hoja del peregrino
+				Tooltip:
+					'''
+					Cada tercer tajo suelta un fuego fatuo
+					Aplica la marca Espectro
+					'''
+			}
+			VowBow: {
+				DisplayName: Arco del Voto
+				Tooltip:
+					'''
+					Las flechas de madera atraviesan un enemigo y dejan un fuego fatuo
+					Aplica la marca Espectro
+					'''
+			}
+			BeadWhip: {
+				DisplayName: Látigo de cuentas
+				Tooltip:
+					'''
+					Cada cuarto golpe de esbirro sobre el enemigo azotado suelta una cuenta que rebota
+					Aplica la marca Espectro
+					'''
+			}
+			LanternHook: {
+				DisplayName: Gancho del farol
+				Tooltip: Deja una luz donde se engancha
+			}
+			MonkRosary: {
+				DisplayName: Rosario del monje
+				Tooltip:
+					'''
+					+8 % de velocidad cuerpo a cuerpo
+					Suelta un fuego fatuo contra enemigos cercanos
+					Con la armadura de wispita suelta uno más
+					'''
+			}
+			AsceticRosary: {
+				DisplayName: Rosario del asceta
+				Tooltip:
+					'''
+					+12 % de velocidad cuerpo a cuerpo y ataque automático
+					Fuegos fatuos más fuertes que aplican Espectro
+					'''
+			}
+			EnlightenedRosary: {
+				DisplayName: Rosario del iluminado
+				Tooltip:
+					'''
+					+12 % de daño y velocidad cuerpo a cuerpo
+					Efectos del Guantelete de fuego
+					Dos fuegos fatuos fuertes que aplican Espectro
+					'''
+			}
+			PilgrimKnot: {
+				DisplayName: Nudo del peregrino
+				Tooltip:
+					'''
+					+10 % de alcance y velocidad de látigo
+					Los latigazos sueltan un fuego fatuo
+					'''
+			}
+			AsceticKnot: {
+				DisplayName: Nudo del asceta
+				Tooltip:
+					'''
+					+15 % de alcance y velocidad de látigo
+					+1 esbirro
+					El fuego fatuo aplica Espectro
+					'''
+			}
+			EnlightenedKnot: {
+				DisplayName: Nudo del iluminado
+				Tooltip:
+					'''
+					+20 % de alcance y velocidad de látigo
+					+2 esbirros, +15 % de daño y retroceso de invocación
+					Los latigazos sueltan dos fuegos fatuos
+					'''
+			}
+		}
+		Projectiles: {
+			VowArrow.DisplayName: Flecha del Voto
+			BeadWhipLash.DisplayName: Látigo de cuentas
+			WhipBead.DisplayName: Cuenta
+			LanternHookHead.DisplayName: Gancho del farol
+			LanternGlow.DisplayName: Luz de farol
+		}
+	}
+}

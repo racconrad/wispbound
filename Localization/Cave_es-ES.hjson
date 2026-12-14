@@ -1,0 +1,23 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			GeodeBloom: {
+				DisplayName: Flor de geoda
+				Tooltip: Una flor que crece de la piedra de geoda y brilla en la oscuridad
+			}
+		}
+		Tiles: {
+			GraniteCrystalTile.MapEntry: Cristal de granito
+			MarbleIvyTile.MapEntry: Hiedra de mármol
+			MarbleRubbleTile.MapEntry: Escombros de mármol
+			GlowVineTile.MapEntry: Enredadera luminosa
+			GeodeBloomTile.MapEntry: Flor de geoda
+			CrystalFernTile.MapEntry: Helecho de cristal
+			QuartzFungusTile.MapEntry: Hongo de cuarzo
+			GraniteLichenTile.MapEntry: Liquen luminoso
+		}
+		WorldGen: {
+			MineralGarden: Cultivando los jardines minerales
+		}
+	}
+}

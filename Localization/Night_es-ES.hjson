@@ -1,0 +1,16 @@
+Mods: {
+	Wispbound: {
+		Night: {
+			BlueRises: La luna azul se alza. Los muertos caminan y lo que caza viene más fuerte.
+			BlueFades: La luna azul se apaga.
+			Blessed: "{0} (bendición lunar)"
+			TempleWest: Un templo ha surgido en el cielo, hacia el oeste. Búscalo entre las nubes.
+			TempleEast: Un templo ha surgido en el cielo, hacia el este. Búscalo entre las nubes.
+			StarRises: Noche de estrellas. El cielo se llena de luz y la superficie se calma.
+			StarFades: Las estrellas se retiran.
+			StarCondition: Durante una noche de estrellas
+			StarCommandDescription: Inicia o termina la noche de estrellas (solo de noche).
+			CommandDescription: Inicia o termina la luna azul (solo de noche).
+		}
+	}
+}
