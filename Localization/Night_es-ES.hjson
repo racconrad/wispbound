@@ -6,6 +6,8 @@ Mods: {
 			Blessed: "{0} (bendición lunar)"
 			TempleWest: Un templo ha surgido en el cielo, hacia el oeste. Búscalo entre las nubes.
 			TempleEast: Un templo ha surgido en el cielo, hacia el este. Búscalo entre las nubes.
+			RotWest: El mal que le faltaba a este mundo se pudre a solas en el cielo, hacia el oeste.
+			RotEast: El mal que le faltaba a este mundo se pudre a solas en el cielo, hacia el este.
 			StarRises: Noche de estrellas. El cielo se llena de luz y la superficie se calma.
 			StarFades: Las estrellas se retiran.
 			StarCondition: Durante una noche de estrellas

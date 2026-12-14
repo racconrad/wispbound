@@ -25,7 +25,7 @@ public static class IriyTemple
 		return false;
 	}
 
-	private static bool Clear(Rectangle area) {
+	internal static bool Clear(Rectangle area) {
 		if (!WorldGen.InWorld(area.Left, area.Top, 20) || !WorldGen.InWorld(area.Right, area.Bottom, 20)) return false;
 		for (int x = area.Left; x < area.Right; x += 2)
 			for (int y = area.Top; y < area.Bottom; y += 2)

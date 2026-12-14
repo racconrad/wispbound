@@ -1,10 +1,10 @@
 namespace Wispbound.Common.Systems;
 
-// What new worlds generate. Storm islands stay off until their fate is decided.
+// What new worlds generate.
 internal static class WorldFeatures
 {
     public static readonly bool SkyTemple = true;
-    public static readonly bool StormIslands = false;
+    public static readonly bool SkyIslands = true;
     public static readonly bool GeodeCaves = true;
     public static readonly bool HollowDeep = true;
     public static readonly bool FaeGrottoes = true;

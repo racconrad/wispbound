@@ -6,6 +6,8 @@ Mods: {
 			Blessed: "{0} (lunar blessing)"
 			TempleWest: A temple has risen in the western sky. Look for it among the clouds.
 			TempleEast: A temple has risen in the eastern sky. Look for it among the clouds.
+			RotWest: The missing evil festers alone in the western sky.
+			RotEast: The missing evil festers alone in the eastern sky.
 			StarRises: A starry night. The sky fills with light and the surface grows calm.
 			StarFades: The stars withdraw.
 			StarCondition: During a starry night

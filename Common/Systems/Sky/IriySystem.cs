@@ -90,11 +90,13 @@ namespace Wispbound.Common.Systems.Sky
 			TempleBounds = new Rectangle(x, y, w, h);
 		}
 
-		// One search when Hardmode begins, or on loading a world already in it. A sky with no room is tried again next load.
+		// One search for each temple when Hardmode begins, or on loading a world already in it. A sky with no room is tried again next load.
 		public override void PostUpdateWorld() {
 			if (GuardCooldown > 0) GuardCooldown--;
-			if (waited > Settle || !Main.hardMode || HasTemple || Main.netMode == NetmodeID.MultiplayerClient || !WorldFeatures.SkyTemple) return;
-			if (++waited > Settle && IriyTemple.TryBuild()) IriyNotice.Announce();
+			if (waited > Settle || !Main.hardMode || HasTemple && RotShrineSite.Raised || Main.netMode == NetmodeID.MultiplayerClient || !WorldFeatures.SkyTemple) return;
+			if (++waited <= Settle) return;
+			if (!HasTemple && IriyTemple.TryBuild()) IriyNotice.Announce();
+			if (!RotShrineSite.Raised) RotShrineSite.TryRaise();
 		}
 	}
 }

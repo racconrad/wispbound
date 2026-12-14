@@ -20,26 +20,12 @@ public sealed class IriyEncounter : ModSystem
     private static readonly IriyParticipation participation = new(Main.maxPlayers);
     private static ulong lastTick = ulong.MaxValue;
     private static bool updateSucceeded;
-    // Ticks left of a /vfxtest preview: the choir's hazards live outside a fight and the player is kept immune.
-    public static int Preview { get; private set; }
-    public static bool Harmless => Clock < 0 && Preview <= 0;
-
-    internal static void StartPreview(Vector2 anchor, int ticks) {
-        Anchor = anchor;
-        Preview = System.Math.Max(Preview, ticks);
-    }
-
-    public override void PostUpdateEverything() {
-        if (Preview <= 0) return;
-        Preview--;
-        if (Main.netMode != NetmodeID.Server) Main.LocalPlayer.SetImmuneTimeForAllTypes(2);
-    }
+    public static bool Harmless => Clock < 0;
     public static int Beat => IriyScore.Beat(Clock);
     public static int Attack => IriyScore.Attack(Clock, Phase);
 
     public override void ClearWorld() {
         Begin(Vector2.Zero);
-        Preview = 0;
     }
 
     public static void Begin(Vector2 anchor) {
