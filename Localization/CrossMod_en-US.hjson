@@ -1,0 +1,13 @@
+Mods: {
+	Wispbound: {
+		CrossMod: {
+			Priestess: Comes down at night once Hardmode has begun.
+			UnfinishedTale: Use the Cursed Page.
+			ElderWisp: Use the Extinguished Lantern at night.
+			ThresholdGuardian: Use the Impure Coin by the Underworld barrier.
+			IriySisters: Use the Crystal Egg under open sky.
+			LastInnocent: Use the Marble Tear in the marble caves.
+			HollowSovereign: Use the Abyssal Beacon in the Hollow Deep.
+		}
+	}
+}

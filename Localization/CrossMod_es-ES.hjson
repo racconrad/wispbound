@@ -1,0 +1,13 @@
+Mods: {
+	Wispbound: {
+		CrossMod: {
+			Priestess: Baja de noche una vez comenzado el Modo Difícil.
+			UnfinishedTale: Usa la Página maldita.
+			ElderWisp: Usa el Farol apagado de noche.
+			ThresholdGuardian: Usa la Moneda impura junto a la barrera del Inframundo.
+			IriySisters: Usa el Huevo de Cristal a cielo abierto.
+			LastInnocent: Usa la Lágrima de mármol en las cuevas de mármol.
+			HollowSovereign: Usa la Baliza abisal en el Abismo Hueco.
+		}
+	}
+}
