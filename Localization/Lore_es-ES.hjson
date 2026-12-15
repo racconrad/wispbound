@@ -1,0 +1,143 @@
+Mods: {
+	Wispbound: {
+		Lore: {
+			Guide: {
+				S0: {
+					"1": "Hay cuatro estatuas en el mundo que nadie limpia y nadie se atreve a romper."
+				}
+				S1: {
+					"1": "Los ojos de la noche vienen de algún sitio. Deberían haberse quedado allí."
+				}
+				S2: {
+					"1": "Antes de ser mazmorra había calles ahí abajo. No me preguntes cómo lo sé."
+				}
+				S3: {
+					"1": "Algo soltó lo que estaba guardado. No me quejo del muñeco: ya me han quemado antes."
+				}
+				S4: {
+					"1": "Tras las flores, la mazmorra se quedó callada. No es buena señal."
+				}
+				S5: {
+					"1": "El templo guardaba una cerradura, no un tesoro. Lo entendí tarde."
+				}
+				S6: {
+					"1": "Ese hombre quería abrir una puerta. Alguien más antiguo que él ya la había cerrado."
+				}
+				S7: {
+					"1": "La puerta estaba abierta y la luna sigue ahí. Eso tampoco me gusta."
+				}
+			}
+			Dryad: {
+				S0: {
+					"1": "Mi gente no desapareció. Se gastó."
+				}
+				S1: {
+					"1": "No fueron los ojos los que nos hirieron. Fue lo que vino detrás."
+				}
+				S2: {
+					"1": "Arrancamos esos huesos para que no volvieran a levantarse. Nadie nos dio las gracias."
+				}
+				S3: {
+					"1": "Esos espíritus no nacieron espíritus. Era gente, y sigue sin descanso."
+				}
+				S4: {
+					"1": "Las arpías tuvieron lo que merecían. Eso me enseñaron. No me enseñaron por qué."
+				}
+				S5: {
+					"1": "Los lagartos cerraron su puerta antes que nadie. Quizá fueron los más sensatos."
+				}
+				S6: {
+					"1": "Si lo que quiere ese hombre vuelve, que me encuentre en pie."
+				}
+				S7: {
+					"1": "Lo que cayó no era el final. Era el último cerrojo."
+				}
+			}
+			Priestess: {
+				S0: {
+					"1": "La luna no escucha. Está ocupada."
+				}
+				S1: {
+					"1": "Hubo más de nosotras. No pregunto adónde fueron las plumas."
+				}
+				S2: {
+					"1": "La maldición de abajo no es la nuestra. Aun así la compartimos."
+				}
+				S3: {
+					"1": "Algo se aflojó. Lo noté en la marea antes que tú."
+				}
+				S4: {
+					"1": "Las dríadas dicen que lo dejamos vivir por miedo. Tienen razón a medias."
+				}
+				S5: {
+					"1": "Hay otra cerradura del lado del sol. Nunca me contestó."
+				}
+				S6: {
+					"1": "Ese hombre llamaba a la luna con nuestro mismo canto. Lo aprendió de alguien."
+				}
+				S7: {
+					"1": "Ahora sé qué guardábamos. Prefiero no decírtelo."
+				}
+			}
+			Arms: {
+				S0: {
+					"1": "Hay plumas con sangre vieja en las islas del cielo. No son de caza."
+				}
+				S2: {
+					"1": "Hay cuatro armas en sitios que nadie visita. Todas pesan más de lo que deberían."
+				}
+				S3: {
+					"1": "Desde la Muralla las balas me suenan distinto. No sé decirlo mejor."
+				}
+				S5: {
+					"1": "En el templo vi marcas de armas. No eran nuestras."
+				}
+				S7: {
+					"1": "Dicen que terminó. Las armas viejas no suelen estar de acuerdo."
+				}
+			}
+			Wizard: {
+				S0: {
+					"1": "Los hechizos más viejos no tienen nombre. Los nombres vinieron después."
+				}
+				S2: {
+					"1": "Hay magia en esa mazmorra que no es de nadie que viva."
+				}
+				S3: {
+					"1": "Los espíritus de luz y de oscuridad tienen la misma voz. Eso me inquieta más que el resto."
+				}
+				S5: {
+					"1": "Ese rostro de piedra no era un dios. Era un candado."
+				}
+				S6: {
+					"1": "Todo sello se paga. Lo difícil es saber quién deja de pagar primero."
+				}
+			}
+			Witch: {
+				S0: {
+					"1": "Los espíritus no se van. Se cansan."
+				}
+				S3: {
+					"1": "Ahora se oyen mejor. Preferiría que no."
+				}
+				S4: {
+					"1": "La selva se calló cuando cayó la flor. Nunca la había oído así."
+				}
+				S5: {
+					"1": "Los lagartos no se fueron. Siguen dentro, esperando a que alguien deje de llamar a la puerta."
+				}
+			}
+			Old: {
+				S0: {
+					"1": "Fui alguien antes de la maldición. Esa ciudad también."
+				}
+				S2: {
+					"1": "Me dolía la maldición, y ahora me duele que se haya ido."
+				}
+				S4: {
+					"1": "Ahí abajo hay más calles que antes. Lo digo sin que me guste."
+				}
+			}
+		}
+	}
+}

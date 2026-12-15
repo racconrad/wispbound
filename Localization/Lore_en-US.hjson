@@ -1,0 +1,143 @@
+Mods: {
+	Wispbound: {
+		Lore: {
+			Guide: {
+				S0: {
+					"1": "There are four statues out there that nobody cleans and nobody dares to break."
+				}
+				S1: {
+					"1": "The eyes of the night come from somewhere. They should have stayed there."
+				}
+				S2: {
+					"1": "Before it was a dungeon there were streets down there. Do not ask me how I know."
+				}
+				S3: {
+					"1": "Something let out what was kept. I do not mind the doll: I have been burned before."
+				}
+				S4: {
+					"1": "After the flowers, the dungeon went quiet. That is not a good sign."
+				}
+				S5: {
+					"1": "The temple kept a lock, not a treasure. I understood it late."
+				}
+				S6: {
+					"1": "That man wanted to open a door. Someone older than him had already closed it."
+				}
+				S7: {
+					"1": "The door was open and the moon is still there. I do not like that either."
+				}
+			}
+			Dryad: {
+				S0: {
+					"1": "My people did not vanish. They were spent."
+				}
+				S1: {
+					"1": "It was not the eyes that wounded us. It was what came after."
+				}
+				S2: {
+					"1": "We tore out those bones so they would not rise again. Nobody thanked us."
+				}
+				S3: {
+					"1": "Those spirits were not born spirits. They were people, and they still have no rest."
+				}
+				S4: {
+					"1": "The harpies got what they deserved. That is what I was taught. Not why."
+				}
+				S5: {
+					"1": "The lizards closed their door before anyone. Perhaps they were the wisest."
+				}
+				S6: {
+					"1": "If what that man wants comes back, let it find me standing."
+				}
+				S7: {
+					"1": "What fell was not the end. It was the last lock."
+				}
+			}
+			Priestess: {
+				S0: {
+					"1": "The moon does not listen. It is busy."
+				}
+				S1: {
+					"1": "There were more of us. I do not ask where the feathers went."
+				}
+				S2: {
+					"1": "The curse below is not ours. We share it all the same."
+				}
+				S3: {
+					"1": "Something loosened. I felt it in the tide before you did."
+				}
+				S4: {
+					"1": "The dryads say we let it live out of fear. They are half right."
+				}
+				S5: {
+					"1": "There is another lock on the sun side. It never answered me."
+				}
+				S6: {
+					"1": "That man called to the moon with our own chant. He learned it from someone."
+				}
+				S7: {
+					"1": "Now I know what we kept. I would rather not tell you."
+				}
+			}
+			Arms: {
+				S0: {
+					"1": "There are feathers with old blood on the sky islands. Not from hunting."
+				}
+				S2: {
+					"1": "There are four weapons in places nobody visits. All of them weigh more than they should."
+				}
+				S3: {
+					"1": "Since the Wall the bullets sound different to me. I cannot put it better."
+				}
+				S5: {
+					"1": "In the temple I saw weapon marks. They were not ours."
+				}
+				S7: {
+					"1": "They say it is over. Old weapons rarely agree."
+				}
+			}
+			Wizard: {
+				S0: {
+					"1": "The oldest spells have no name. The names came later."
+				}
+				S2: {
+					"1": "There is magic in that dungeon that belongs to no one living."
+				}
+				S3: {
+					"1": "The spirits of light and darkness share one voice. That bothers me more than the rest."
+				}
+				S5: {
+					"1": "That stone face was no god. It was a padlock."
+				}
+				S6: {
+					"1": "Every seal is paid for. The hard part is who stops paying first."
+				}
+			}
+			Witch: {
+				S0: {
+					"1": "Spirits do not leave. They tire."
+				}
+				S3: {
+					"1": "They are easier to hear now. I would rather they were not."
+				}
+				S4: {
+					"1": "The jungle went silent when the flower fell. I have never heard it so."
+				}
+				S5: {
+					"1": "The lizards did not leave. They are still inside, waiting for someone to stop knocking."
+				}
+			}
+			Old: {
+				S0: {
+					"1": "I was someone before the curse. So was that city."
+				}
+				S2: {
+					"1": "The curse hurt, and now it hurts that it is gone."
+				}
+				S4: {
+					"1": "There are more streets down there than before. I say it without liking it."
+				}
+			}
+		}
+	}
+}
