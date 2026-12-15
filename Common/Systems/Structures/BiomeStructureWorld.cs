@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -10,8 +11,13 @@ namespace Wispbound.Common.Systems.Structures;
 // Small furnished buildings in every biome of a new world, beside the dungeon and around the jungle temple.
 public class BiomeStructureWorld : ModSystem
 {
+	// Tiles kept between two of these, and between the forest house and the spawn point.
+	private const int Apart = 90, FromSpawn = 200;
+	private readonly List<Rectangle> built = new();
+
 	public override void PostWorldGen() {
 		if (!WorldFeatures.BiomeStructures) return;
+		built.Clear();
 		int surface = (int)Main.worldSurface, rock = (int)Main.rockLayer, hell = Main.UnderworldLayer;
 		Rectangle under = new(100, surface + 20, Main.maxTilesX - 200, hell - surface - 60);
 		var sites = new (string Name, StructureStyle Style, Rectangle[] Search)[] {
@@ -32,8 +38,9 @@ public class BiomeStructureWorld : ModSystem
 		// Every kind appears at least once, hive nests included; the rest of the world's share lands at random.
 		int[] wanted = new int[sites.Length + 1];
 		Array.Fill(wanted, 1);
-		for (int extra = WorldScale.Roll((12, 16), (16, 22), (22, 30)) - wanted.Length; extra > 0; extra--)
-			wanted[WorldGen.genRand.Next(wanted.Length)]++;
+		for (int extra = WorldScale.Roll((12, 13), (14, 16), (17, 20)) - wanted.Length; extra > 0; extra--)
+			// The first is the forest one, the only kind in plain sight: there is never a second.
+			wanted[WorldGen.genRand.Next(1, wanted.Length)]++;
 
 		for (int n = 0; n < sites.Length; n++)
 			Scatter(sites[n].Name, sites[n].Style, wanted[n], sites[n].Search);
@@ -71,11 +78,20 @@ public class BiomeStructureWorld : ModSystem
 			if (!WorldGen.InWorld(x, y, 40) || !Ground(style, x, y) || Main.tile[x, y - 1].HasTile && Main.tileSolid[Main.tile[x, y - 1].TileType] && attempt < 20000) continue;
 			string[] plan = style.Layout();
 			Rectangle area = StructureBuilder.Area(plan, x, y);
-			if (!StructureBuilder.Free(area, style.Ground)) continue;
+			if (!StructureBuilder.Free(area, style.Ground) || Crowded(area, attempt)) continue;
+			if (style == StructureStyle.Forest && Math.Abs(x - Main.spawnTileX) < FromSpawn) continue;
 			StructureBuilder.Build(plan, style, area);
+			built.Add(area);
 			made++;
 		}
 		Mod.Logger.Info($"Structures, {name}: {made}/{wanted}");
+	}
+
+	// Spacing is given up late in the search, so a cramped world still gets one of each kind.
+	private bool Crowded(Rectangle area, int attempt) {
+		if (attempt > 40000) return false;
+		area.Inflate(Apart, Apart);
+		return built.Exists(other => other.Intersects(area));
 	}
 
 	private static bool Ground(StructureStyle style, int x, int y) =>

@@ -11,7 +11,7 @@ public class LivingTreeWorld : ModSystem
 {
 	public override void PostWorldGen() {
 		if (!WorldFeatures.BiomeStructures) return;
-		int wanted = WorldScale.Roll((1, 2), (2, 3), (3, 4)), made = 0, hearts = 0;
+		int wanted = WorldScale.Roll((1, 1), (1, 2), (1, 2)), made = 0, hearts = 0;
 		for (int attempt = 0; attempt < 20000 && made < wanted; attempt++) {
 			int x = WorldGen.genRand.Next(300, Main.maxTilesX - 300);
 			if (Math.Abs(x - Main.spawnTileX) < 100) continue;
