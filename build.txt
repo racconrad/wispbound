@@ -1,5 +1,5 @@
 displayName = Wispbound
 author = randly
-version = 0.100
+version = 0.105
 modReferences = Luminance
 buildIgnore = *.csproj, *.user, obj\*, bin\*, .vs\*, tools\*, README.md
