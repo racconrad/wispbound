@@ -70,7 +70,7 @@ public class TownRoutine : GlobalNPC
 
 	private void Start(NPC npc) {
 		wait = Main.rand.Next(1200, 2400);
-		if (TownHomeless.Frightened(npc)) return;
+		if (TownHomeless.Frightened(npc) || Cutscenes.FleshRitual.Holds(npc)) return;
 		if (npc.velocity.Y != 0f || npc.ai[0] is not (0f or 1f or 5f) || Danger(npc)) return;
 		if (!Main.player[Player.FindClosest(npc.position, npc.width, npc.height)].Hitbox.Center.ToVector2().WithinRange(npc.Center, PlayerNear)) return;
 		if (!TownPlan.TryPick(npc, out int activity, out spot, out walker)) return;
@@ -142,7 +142,7 @@ public class TownRoutine : GlobalNPC
 	}
 
 	private static bool Interrupted(NPC npc) => npc.justHit || Danger(npc) || Neighbours.TalkedTo(npc)
-		|| TownHomeless.Frightened(npc);
+		|| Cutscenes.FleshRitual.Holds(npc) || TownHomeless.Frightened(npc);
 
 	private static bool Danger(NPC npc) {
 		if (Main.bloodMoon || Main.eclipse || Main.invasionType > 0) return true;
