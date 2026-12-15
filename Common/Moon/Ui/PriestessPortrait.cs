@@ -5,6 +5,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 using Terraria.UI;
+using Wispbound.Common.Config;
 using Wispbound.Content.NPCs.Town;
 
 namespace Wispbound.Common.Moon.Ui;
@@ -22,7 +23,7 @@ public class PriestessPortrait : ModSystem
 
 	private static bool Draw() {
 		Player player = Main.LocalPlayer;
-		if (player.talkNPC < 0 || string.IsNullOrEmpty(Main.npcChatText)
+		if (!ModContent.GetInstance<WispboundClientConfig>().PriestessPortrait || player.talkNPC < 0 || string.IsNullOrEmpty(Main.npcChatText)
 			|| Main.npc[player.talkNPC].type != ModContent.NPCType<MoonPriestess>())
 			return true;
 		Texture2D bust = ModContent.Request<Texture2D>("Wispbound/Content/NPCs/Town/MoonPriestess_Portrait").Value;

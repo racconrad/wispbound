@@ -24,6 +24,10 @@ public class WispboundClientConfig : ModConfig
 	[DefaultValue(true)]
 	public bool BossAttackCamera;
 
+	[Header("Town")]
+	[DefaultValue(true)]
+	public bool PriestessPortrait;
+
 	[Header("Effects")]
 	// Share of the mod's particles that are actually created; lower it on slow machines.
 	[Range(0, 100)]

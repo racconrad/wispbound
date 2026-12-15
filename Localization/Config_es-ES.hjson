@@ -4,6 +4,7 @@ Mods: {
 			WispboundClientConfig: {
 				DisplayName: "Opciones visuales"
 				Headers: {
+					Town: "Pueblo"
 					Bosses: "Jefes"
 					Effects: "Efectos"
 				}
@@ -26,6 +27,10 @@ Mods: {
 				BossAttackCamera: {
 					Label: "Cámara hacia el jefe"
 					Tooltip: "La cámara se inclina hacia un jefe cercano mientras prepara un ataque."
+				}
+				PriestessPortrait: {
+					Label: "Retrato de la Sacerdotisa"
+					Tooltip: "Muestra el retrato enmarcado junto a su diálogo."
 				}
 				ParticleAmount: {
 					Label: "Cantidad de partículas"
