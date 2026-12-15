@@ -3,19 +3,20 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI;
+using Wispbound.Common.Players;
 
 namespace Wispbound.Common.Resonance.Ui
 {
-	// Codex button beside the inventory and the window itself. Opening closes the inventory, so Esc closes the codex.
+	// The Guide's codex: a button beside his dialogue opens it. Esc opens the inventory, which closes it.
 	public class CodexSystem : ModSystem
 	{
 		public const int Width = 660, Height = 510;
 		private static bool open;
 		private static int tab;
-		private static string buttonLabel;
 
 		private readonly LegacyGameInterfaceLayer layer = new(
 			"Wispbound: Resonance Codex",
@@ -35,26 +36,31 @@ namespace Wispbound.Common.Resonance.Ui
 			open = !open;
 			SoundEngine.PlaySound(open ? SoundID.MenuOpen : SoundID.MenuClose);
 			if (!open) return;
+			Main.LocalPlayer.SetTalkNPC(-1);
+			Main.npcChatText = "";
 			Main.playerInventory = false;
 			CodexPages.Build(tab);
 		}
 
 		private static void DrawLayer() {
-			if (open && Main.playerInventory) open = false;
+			if (open && (Main.playerInventory || Main.LocalPlayer.talkNPC >= 0)) open = false;
 			if (open) DrawWindow(Main.spriteBatch);
-			else if (Main.playerInventory) DrawButton(Main.spriteBatch);
+			else if (AtTheGuide()) DrawButton(Main.spriteBatch);
+		}
+
+		private static bool AtTheGuide() {
+			Player player = Main.LocalPlayer;
+			return player.talkNPC >= 0 && !string.IsNullOrEmpty(Main.npcChatText) && Main.npc[player.talkNPC].type == NPCID.Guide
+				&& GearGiftPlayer.Has(player);
 		}
 
 		private static void DrawButton(SpriteBatch sb) {
-			Rectangle area = new(574, 20, 40, 40);
+			Rectangle area = new(Main.screenWidth / 2 + TextureAssets.ChatBack.Width() / 2 + 8, 100, 40, 40);
 			bool hover = Hover(area);
 			ResonanceIcons.Box(sb, area, new Color(44, 52, 92, 220), hover ? Color.Gold : new Color(110, 130, 175));
 			ResonanceIcons.Draw(sb, ResonanceIcons.Codex, area.Center.ToVector2(), 32f, Color.White);
-			if (!hover) {
-				buttonLabel = null;
-				return;
-			}
-			Main.instance.MouseText(buttonLabel ??= ResonanceGuide.Format("Codex.Button", CodexKey.Bound()));
+			if (!hover) return;
+			Main.instance.MouseText(ResonanceGuide.Text("Codex.Button"));
 			if (Clicked()) Toggle();
 		}
 

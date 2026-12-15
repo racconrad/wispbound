@@ -5,15 +5,15 @@ namespace Wispbound.Common.Guide;
 
 public class GuideAdvicePlayer : ModPlayer
 {
-	// The goal the Guide last explained to this character; a different one raises the mark over his head.
-	public string heardGoal = "";
-	public int cursor;
+	// What the Guide last began to explain to this character; a different subject makes him call for attention.
+	public string heard = "";
+	public int cursor, tip;
 
-	public bool HasNews => GuideAdvice.CurrentGoal() is { } goal && goal != heardGoal;
+	public bool HasNews => GuideAdvice.Subject(Player) is { } subject && subject != heard;
 
 	public override void SaveData(TagCompound tag) {
-		if (heardGoal != "") tag["guideHeard"] = heardGoal;
+		if (heard != "") tag["guideHeard"] = heard;
 	}
 
-	public override void LoadData(TagCompound tag) => heardGoal = tag.GetString("guideHeard");
+	public override void LoadData(TagCompound tag) => heard = tag.GetString("guideHeard");
 }

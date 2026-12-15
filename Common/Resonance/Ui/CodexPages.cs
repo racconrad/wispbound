@@ -9,8 +9,8 @@ namespace Wispbound.Common.Resonance.Ui
 	// Rows are built when a tab opens (so language changes apply) and only drawn afterwards.
 	internal static partial class CodexPages
 	{
-		public const int Tabs = 3;
-		private static readonly string[] TabKeys = { "Marks", "Pairs", "Classes" };
+		public const int Tabs = 2;
+		private static readonly string[] TabKeys = { "Marks", "Pairs" };
 		private static readonly string[] TabNames = new string[Tabs];
 
 		private record Row(string Title, string Body, Color Color, int Height, Mark[] Marks = null, ReactionId Id = ReactionId.None);
@@ -30,7 +30,6 @@ namespace Wispbound.Common.Resonance.Ui
 			header = ResonanceGuide.Text("Codex.How." + TabKeys[tab]);
 			Rows.Clear();
 			if (tab == 0) BuildMarks();
-			else if (tab == 2) BuildClasses();
 			else BuildReactions();
 		}
 
@@ -44,18 +43,6 @@ namespace Wispbound.Common.Resonance.Ui
 			}
 			Rows.Add(new Row(ResonanceGuide.ReactionName(ReactionId.ResonantSurge),
 				ResonanceGuide.Effect(ReactionId.ResonantSurge), Color.White, 36, null, ReactionId.ResonantSurge));
-		}
-
-		private static void BuildClasses() {
-			for (HitClass cls = HitClass.Melee; cls <= HitClass.Summon; cls++) {
-				ClassFinisher finisher = ResonanceGuide.FinisherFor(cls);
-				string title = ResonanceGuide.Format("Codex.ClassTitle", ResonanceGuide.Text("Codex.Class." + cls),
-					ResonanceGuide.Text($"Finisher.{finisher}.Name"));
-				Rows.Add(new Row(title, ResonanceGuide.Text($"Finisher.{finisher}.Effect") + "\n" + ResonanceGuide.Text("Codex.Swap." + cls),
-					Color.Orange, 60));
-			}
-			Rows.Add(new Row(ResonanceGuide.Text("ConcordTag"), ResonanceGuide.Text("ConcordEffect"), Color.Gold, 40));
-			Rows.Add(new Row(ResonanceGuide.Text("Codex.RulesTitle"), ResonanceGuide.Text("Codex.Rules"), Color.LightSkyBlue, 76));
 		}
 
 		public static void Draw(SpriteBatch sb, Rectangle area) {

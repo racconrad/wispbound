@@ -20,14 +20,6 @@ namespace Wispbound.Common.Resonance
 
 		public static string MarkLine(Mark m) => $"{Tag(m)} {Format("Tooltip", MarkName(m), Text("MarkEffect." + m))}";
 
-		public static ClassFinisher FinisherFor(HitClass cls) => cls switch {
-			HitClass.Melee => ClassFinisher.ShatterCleave,
-			HitClass.Ranged => ClassFinisher.SalvoConvergence,
-			HitClass.Magic => ClassFinisher.ArcaneFeedback,
-			HitClass.Summon => ClassFinisher.PackResonance,
-			_ => ClassFinisher.None
-		};
-
 		public static TooltipLine Line(Mod mod, string name, string text, Color color) =>
 			new(mod, name, text) { OverrideColor = color };
 	}

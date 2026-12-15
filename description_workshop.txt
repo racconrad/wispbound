@@ -18,7 +18,7 @@ Spirits wake in your world. An expansion of vanilla Terraria: more things in the
 [h2]Grow[/h2]
 [list]
 [*]More than 300 items: 95 weapons and over 100 accessories
-[*][b]Resonance[/b]: hit an enemy with two different weapon marks to trigger a reaction. Press K for the codex.
+[*][b]Resonance[/b]: hit an enemy with two different weapon marks to trigger a reaction. The Guide explains it and keeps the codex.
 [*][b]Lunar blessings[/b]: after the Wall of Flesh, the Moon Priestess blesses your weapons
 [/list]
 

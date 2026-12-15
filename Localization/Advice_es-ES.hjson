@@ -1,35 +1,74 @@
 Mods: {
 	Wispbound: {
 		Advice: {
-			News: "(Tengo algo nuevo que contarte: pulsa Ayuda.)"
-			Eye: "Lo primero es el Ojo de Cthulhu. Cuando caiga se despiertan cosas nuevas: el Oráculo, el Velo espiritual y las lunas de sangre."
-			Oracle: "El Oráculo ya puede ser llamado. Une 20 de gel, 5 de seda, 1 libro y 8 trozos podridos o vértebras en un altar demoníaco para hacer la Página maldita."
-			Lantern: "El Farolero amortajado es una alternativa a la Abeja Reina. Necesitas el Farol apagado: 6 de esencia espiritual, 5 esquirlas del velo y 1 antorcha en una mesa de trabajo. Úsalo de noche. La esencia la sueltan los Errantes del velo en las noches de Velo; las esquirlas, los enemigos en esas mismas noches."
-			Keeper: "Una barrera cierra el Inframundo y su Guardiana la sostiene. Haz la Moneda impura en un altar demoníaco (8 trozos podridos o vértebras, 3 margaritas, 3 estrellas caídas y 5 plumas) y úsala junto a la barrera."
-			Wall: "La barrera cayó. El Muro de Carne te espera: después llegan el Modo Difícil, el templo del cielo y la segunda runa."
-			Sky: "Un templo en forma de media luna flota ahora en el cielo. El cofre central guarda el Huevo de Cristal. Úsalo a cielo abierto para llamar a Alkonost y Sirin."
-			Mechs: "Quedan jefes mecánicos. Tras el primero, algo despierta también en las cuevas de mármol."
-			Innocent: "El Último Inocente aguarda en las cuevas de mármol. Haz la Lágrima de mármol en un yunque de mitrilo: 30 de mármol, 8 almas de luz y 10 polvos de hada."
-			Sovereign: "Bajo tierra hay una arena de granito: el Abismo Hueco. En el cofre de su altar está la Baliza abisal; úsala allí para enfrentar al Último Campeón. Vencerlo abre la ranura de Sello."
-			Plantera: "Los tres mecánicos cayeron. Plantera abre la cuarta ranura, la de Esquirla."
-			Marks: "Cada arma deja una marca elemental en el enemigo. Golpéalo con otra marca y estallan en una reacción. La misma tres veces seguidas provoca una oleada. Pulsa {0} para ver el códice con todas las parejas."
-			Runes: "Las runas son piezas de resonancia que orbitan a tu alrededor. Hay cuatro ranuras: Forma (enséñame 3 estrellas caídas), Lente (en Modo Difícil), Sello (tras el Último Campeón) y Esquirla (tras Plantera)."
-			Panel: "El panel de runas está en tu inventario, a la izquierda del equipo. Solo muestra las ranuras abiertas. Pasa el cursor sobre cada una para saber qué acepta; el botón del ojo oculta las runas que orbitan."
-			Forms: "La Forma cambia tu golpe: ecos, vainas, cristales, rayos o implosiones según su elemento."
-			Lenses: "La Lente cambia cómo reacciona una clase: cuerpo a cuerpo, distancia, magia o invocación. Además sube el daño de sus reacciones un 10% por rango."
-			Sigils: "El Sello potencia las reacciones que usan su elemento: 12% más de daño por rango, y añade su propio efecto."
-			Shards: "La cuarta ranura es de Esquirlas: las de bioma se fabrican en un yunque con esencia espiritual; las de jefes y eventos se obtienen al vencerlos. Potencian las reacciones de su elemento."
-			Synergy: "Sinergias: si la Forma y el Sello son del mismo elemento hay Sintonía y las reacciones hacen 15% más de daño; los conductos del panel se encienden. Con Forma, Lente y Sello en rango III hay Armonía, otro 15%."
-			Ranks: "Cada runa tiene tres rangos. En un yunque de mitrilo mejoras la que ya tienes; el rango nuevo sustituye al anterior."
-			Crescendo: "Encadena reacciones distintas: cada paso suma 6% de daño y al quinto estalla un Eclipse. Repetir una reacción corta la cadena."
-			Cores: "Entre los accesorios de resonancia solo puedes llevar uno a la vez: es el núcleo de tu estilo. Míralo en su descripción."
-			Veil: "Algunas noches se alza el Velo espiritual. Salen espíritus y los enemigos pueden soltar esquirlas del velo."
-			Moon: "Tras el Muro de Carne, de noche desciende la Sacerdotisa de la Luna. Desde entonces los jefes sueltan tributos lunares: con ellos bendices un arma con una de las ocho fases."
-			Tide: "Un arma bendecida tiene su propia marea: cada golpe la llena y, al llenarse, el siguiente libera el efecto de su luna. La Sacerdotisa puede cambiarle la luna, pero la marea empieza de cero."
-			Challenge: "La Sacerdotisa vende el Desafío lunar. Úsalo antes de llamar a un jefe: llegará más duro y soltará muchos más tributos."
-			Relics: "Cuatro santuarios ocultos guardan las armas oxidadas de héroes perdidos: la espada, lejos del Shimmer; el báculo, bajo un árbol gigante; el látigo, en lo más cerrado de la jungla; el arco, en las cuevas del desierto. Sumérgelas en el Shimmer para despertarlas; con almas de luz y noche y barras sagradas se vuelven verdaderas."
-			Guardians: "Las guardianas protegen su lugar y no atacan hasta que las provoques. Sueltan su núcleo y a veces una mascota."
-			Caves: "Hay grutas de hadas de piedra repartidas bajo tierra, con un cofre feérico y vetas de gemas y minerales en el fondo."
+			Call: "Psst... ven un momento."
+			Gift: {
+				"1": "Las noches dejan caer cosas que brillan. No son adornos."
+				"2": "Si juntas tres, enséñamelas. Tengo una idea."
+			}
+			Stars: {
+				"1": "Eso que llevas... habla conmigo otra vez y te lo explico."
+			}
+			Eye: {
+				"1": "Algo mira desde la noche. Aún no hace falta que lo mires tú."
+				"2": "Los ojos que vuelan sueltan algo. Junta seis y busca un altar."
+				"3": "Antes de llamarlo, hazte un suelo largo."
+			}
+			Oracle: {
+				"1": "Desde que cayó el Ojo, alguien escribe cuentos sin terminar."
+				"2": "Gel, seda, un libro y algo podrido. El altar sabe coserlo."
+				"3": "No dejes que termine de contar el tuyo."
+			}
+			Lantern: {
+				"1": "Hay noches en que el aire se vuelve pálido. Lo que cae en ellas sirve."
+				"2": "Un farol apagado pide esencia, esquirlas y una antorcha."
+				"3": "De día nadie responde a esa luz."
+			}
+			Keeper: {
+				"1": "Abajo algo cierra el paso, y no cede a los picos."
+				"2": "Una moneda sucia abre conversaciones. El altar sabe acuñarla."
+				"3": "Flores, estrellas y plumas. No preguntes quién inventó la receta."
+			}
+			Wall: {
+				"1": "La barrera cayó. Abajo te han oído."
+				"2": "Cierto muñeco con mi cara no debería tocar la lava. Debería."
+				"3": "Prepara antes un camino largo. Correrás."
+			}
+			Sky: {
+				"1": "Mira arriba: hay una luna que no es la luna."
+				"2": "En su cofre central duerme un huevo de cristal."
+				"3": "Son dos hermanas. Lo que hagas a una, la otra lo recuerda."
+			}
+			Mechs: {
+				"1": "Las noches traen ruido de metal."
+				"2": "Cuando caiga el primero, algo despertará en el mármol."
+				"3": "Cambia de arma a mitad del combate. Dos marcas pesan más que una."
+			}
+			Innocent: {
+				"1": "En las cuevas blancas alguien espera sin querer pelear."
+				"2": "Una lágrima de piedra, luz y polvo de hada. Pide un yunque duro."
+				"3": "No te quedes mirando: hay miradas que petrifican."
+			}
+			Sovereign: {
+				"1": "Bajo tierra hay un páramo de granito con un altar."
+				"2": "El cofre del altar guarda una baliza. Úsala allí mismo."
+				"3": "Si lo vences, se abrirá un hueco más en tu equipo."
+			}
+			Plantera: {
+				"1": "Los tres metales cayeron. La selva late distinto."
+				"2": "Busca un brote rosado bajo la jungla. Rómpelo cuando estés listo."
+				"3": "Quien lo vence abre la cuarta ranura."
+			}
+			Tip: {
+				Marks: "Dos marcas distintas en un mismo cuerpo no se llevan bien."
+				Rarity: "Un arma humilde susurra; una rara grita."
+				Runes: "Lo que flota a tu lado pide cristales. El primero pide velo y estrellas."
+				Veil: "Si la noche se pone pálida, recoge lo que caiga."
+				Moon: "La Sacerdotisa cobra en tributos. Los jefes los llevan encima."
+				Relics: "Hay armas oxidadas esperando. El Shimmer despierta lo dormido."
+				Guardians: "No todo lo que vigila quiere pelear. Hasta que tú empiezas."
+				Caves: "Las grutas de hadas esconden cofres. Escucha antes de picar."
+			}
 		}
 	}
 }

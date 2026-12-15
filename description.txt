@@ -4,7 +4,7 @@ An expansion of vanilla Terraria: more things in the world and more ways to grow
 
 - More than 300 items: 95 weapons and over 100 accessories.
 - 6 new boss fights and 7 elemental Guardians.
-- Resonance: hit an enemy with two different weapon marks to trigger a reaction. Press K for the codex.
+- Resonance: hit an enemy with two different weapon marks to trigger a reaction. The Guide explains it and keeps the codex.
 - Lunar blessings for your weapons after the Wall of Flesh.
 - Sky islands, a sky temple, fairy grottoes and reworked caves (new worlds only).
 - New nights and weather, and new attacks for vanilla bosses.

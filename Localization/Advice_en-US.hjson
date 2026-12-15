@@ -1,35 +1,74 @@
 Mods: {
 	Wispbound: {
 		Advice: {
-			News: "(I have something new to tell you: press Help.)"
-			Eye: "The Eye of Cthulhu comes first. Once it falls new things wake: the Oracle, the Spirit Veil and the blood moons."
-			Oracle: "The Oracle can now be called. Combine 20 gel, 5 silk, 1 book and 8 rotten chunks or vertebrae at a demon altar into the Cursed Page."
-			Lantern: "The Shrouded Lanternist is an alternative to the Queen Bee. You need the Extinguished Lantern: 6 spirit essence, 5 veil shards and 1 torch at a work bench. Use it at night. Veil Wanderers drop the essence on Veil nights; enemies drop veil shards on those same nights."
-			Keeper: "A barrier seals the Underworld and its keeper holds it. Make the Impure Coin at a demon altar (8 rotten chunks or vertebrae, 3 daybloom, 3 fallen stars and 5 feathers) and use it at the barrier."
-			Wall: "The barrier is gone. The Wall of Flesh waits: after it come Hardmode, the sky temple and the second rune."
-			Sky: "A crescent temple now floats in the sky. Its central chest holds the Crystal Egg. Use it under open sky to call Alkonost and Sirin."
-			Mechs: "Mechanical bosses remain. After the first one, something also wakes in the marble caves."
-			Innocent: "The Last Innocent waits in the marble caves. Make the Marble Tear at a mythril anvil: 30 marble, 8 souls of light and 10 pixie dust."
-			Sovereign: "Underground lies a granite arena: the Hollow Deep. The chest on its altar holds the Abyssal Beacon; use it there to face the Last Champion. Beating it opens the Sigil slot."
-			Plantera: "All three mechanical bosses are down. Plantera opens the fourth slot, the Shard."
-			Marks: "Every weapon leaves an elemental mark on an enemy. Hit it with a different mark and they burst into a reaction. The same one three times in a row causes a surge. Press {0} for the codex with every pair."
-			Runes: "Runes are resonance pieces that orbit you. There are four slots: Form (show me 3 fallen stars), Lens (in Hardmode), Sigil (after the Last Champion) and Shard (after Plantera)."
-			Panel: "The rune panel is in your inventory, left of your equipment. It shows only open slots. Hover one to see what it takes; the eye button hides the orbiting runes."
-			Forms: "The Form changes your hit: echoes, pods, crystals, lightning or implosions depending on its element."
-			Lenses: "The Lens changes how one class reacts: melee, ranged, magic or summon. It also raises that class reaction damage by 10% per rank."
-			Sigils: "The Sigil empowers reactions that use its element: 12% more damage per rank, plus its own effect."
-			Shards: "The fourth slot takes Shards: biome shards are crafted at an anvil with spirit essence; boss and event shards are won from them. They empower reactions of their element."
-			Synergy: "Synergies: if Form and Sigil share an element you get Attunement and reactions deal 15% more; the panel conduits light up. With Form, Lens and Sigil at rank III you get Harmony, another 15%."
-			Ranks: "Every rune has three ranks. Upgrade the one you have at a mythril anvil; the new rank replaces the old."
-			Crescendo: "Chain different reactions: each step adds 6% damage and the fifth bursts into an Eclipse. Repeating a reaction breaks the chain."
-			Cores: "Among the resonance accessories you can wear only one at a time: it is the core of your style. Its tooltip says so."
-			Veil: "Some nights the Spirit Veil rises. Spirits appear and enemies can drop veil shards."
-			Moon: "After the Wall of Flesh the Moon Priestess comes down at night. From then on bosses drop lunar tributes: spend them to bless a weapon with one of the eight phases."
-			Tide: "A blessed weapon has its own tide: each blow fills it, and once full the next one lets its moon go. The Priestess can change the moon, but the tide starts over."
-			Challenge: "The Priestess sells the Lunar Challenge. Use it before calling a boss: it comes tougher and drops far more tributes."
-			Relics: "Four hidden shrines keep the rusted weapons of lost heroes: the blade, far from the Shimmer; the staff, under a great tree; the whip, deep in the thickest jungle; the bow, in the desert caves. Dip them in the Shimmer to wake them; souls of light and night and hallowed bars make them true."
-			Guardians: "The guardians keep watch over their place and do not attack until provoked. They drop their core and sometimes a pet."
-			Caves: "Stone fairy grottoes are scattered underground, each with a fae chest and veins of gems and ore at the bottom."
+			Call: "Psst... come here a moment."
+			Gift: {
+				"1": "The nights drop things that shine. They are not ornaments."
+				"2": "Gather three and show them to me. I have an idea."
+			}
+			Stars: {
+				"1": "What you are carrying... talk to me again and I will explain."
+			}
+			Eye: {
+				"1": "Something watches from the night. You need not look back yet."
+				"2": "The flying eyes drop something. Gather six and find an altar."
+				"3": "Before you call it, build yourself a long floor."
+			}
+			Oracle: {
+				"1": "Since the Eye fell, someone writes tales and never ends them."
+				"2": "Gel, silk, a book and something rotten. The altar knows how to bind it."
+				"3": "Do not let it finish yours."
+			}
+			Lantern: {
+				"1": "Some nights the air turns pale. What falls then is useful."
+				"2": "An unlit lantern asks for essence, shards and a torch."
+				"3": "Nobody answers that light by day."
+			}
+			Keeper: {
+				"1": "Something below shuts the way, and picks do nothing to it."
+				"2": "A dirty coin starts conversations. The altar can mint one."
+				"3": "Flowers, stars and feathers. Do not ask who wrote the recipe."
+			}
+			Wall: {
+				"1": "The barrier fell. They heard you down there."
+				"2": "A certain doll with my face should not touch lava. It should."
+				"3": "Build a long road first. You will run."
+			}
+			Sky: {
+				"1": "Look up: there is a moon that is not the moon."
+				"2": "A crystal egg sleeps in its middle chest."
+				"3": "They are two sisters. What you do to one, the other remembers."
+			}
+			Mechs: {
+				"1": "The nights bring the noise of metal."
+				"2": "When the first one falls, something wakes in the marble."
+				"3": "Switch weapons mid fight. Two marks weigh more than one."
+			}
+			Innocent: {
+				"1": "In the white caves someone waits who does not want to fight."
+				"2": "A stone tear, light and pixie dust. It takes a hard anvil."
+				"3": "Do not keep staring: some gazes turn to stone."
+			}
+			Sovereign: {
+				"1": "Underground lies a granite waste with an altar."
+				"2": "The altar chest holds a beacon. Use it right there."
+				"3": "Beat it and one more place opens in your gear."
+			}
+			Plantera: {
+				"1": "The three metals fell. The jungle beats differently."
+				"2": "Look for a pink bulb under the jungle. Break it when ready."
+				"3": "Whoever wins opens the fourth slot."
+			}
+			Tip: {
+				Marks: "Two different marks in one body do not get along."
+				Rarity: "A humble weapon whispers; a rare one shouts."
+				Runes: "What floats beside you asks for crystals. The first one takes veil and stars."
+				Veil: "If the night turns pale, pick up what falls."
+				Moon: "The Priestess is paid in tributes. Bosses carry them."
+				Relics: "Rusted weapons are waiting. The Shimmer wakes what sleeps."
+				Guardians: "Not all that watches wants to fight. Until you start."
+				Caves: "The fae grottoes hide chests. Listen before you dig."
+			}
 		}
 	}
 }

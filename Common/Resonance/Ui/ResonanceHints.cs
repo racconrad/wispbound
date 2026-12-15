@@ -8,13 +8,13 @@ namespace Wispbound.Common.Resonance.Ui
 	{
 		public static void FirstMark(Mark mark) {
 			if (Main.LocalPlayer.GetModPlayer<ResonancePlayer>().TryHint(ResonancePlayer.MarkHint))
-				Main.NewText($"{ResonanceGuide.Tag(mark)} {ResonanceGuide.Format("Hint.FirstMark", ResonanceGuide.MarkName(mark), CodexKey.Bound())}",
+				Main.NewText($"{ResonanceGuide.Tag(mark)} {ResonanceGuide.Format("Hint.FirstMark", ResonanceGuide.MarkName(mark))}",
 					Resonance.ColorFor(mark));
 		}
 
 		public static void FirstReaction(ReactionId id) {
 			if (Main.LocalPlayer.GetModPlayer<ResonancePlayer>().TryHint(ResonancePlayer.ReactionHint))
-				Main.NewText($"{ResonanceGuide.Tag(id)} {ResonanceGuide.Format("Hint.FirstReaction", ResonanceGuide.ReactionName(id), CodexKey.Bound())}",
+				Main.NewText($"{ResonanceGuide.Tag(id)} {ResonanceGuide.Format("Hint.FirstReaction", ResonanceGuide.ReactionName(id))}",
 					ReactionCatalog.ColorFor(id));
 		}
 	}
