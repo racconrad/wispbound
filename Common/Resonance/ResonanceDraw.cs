@@ -27,7 +27,8 @@ namespace Wispbound.Common.Resonance
 			ResonanceGlobalNPC state = npc.GetGlobalNPC<ResonanceGlobalNPC>();
 			for (int i = 0; i < ResonanceGlobalNPC.MaxSlots; i++)
 				if (state.slotTicks[i] > 0 && state.slotMarks[i] != Mark.None)
-					MarkParticles.Tick(npc, state.slotMarks[i], state.slotTicks[i]);
+					if (Main.rand.NextFloat() < ResonanceTier.Effects(state.tier))
+						MarkParticles.Tick(npc, state.slotMarks[i], state.slotTicks[i]);
 
 			if (npc.HasBuff(ModContent.BuffType<RotDebuff>()) && Main.rand.NextBool(4)) {
 				Color rotColor = ReactionCatalog.ColorFor(ReactionId.Rot);

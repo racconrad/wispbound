@@ -44,7 +44,6 @@ Mods: {
 				Description: Decaying rapidly from a Spore and Void reaction
 			}
 		}
-		Keybinds.ResonanceCodex.DisplayName: Resonance Codex
 		Projectiles: {
 			ReactionBolt.DisplayName: Reaction Bolt
 			FormStrike.DisplayName: Elemental Strike
@@ -90,43 +89,20 @@ Mods: {
 				}
 			}
 			Hint: {
-				FirstMark: "You applied a {0} mark. Hit the same enemy with a different mark to trigger a reaction. Press {1} for the Resonance codex."
-				FirstReaction: "First reaction: {0}. Reactions consume the marks and need a short cooldown. Press {1} to see them all."
+				FirstMark: "You applied a {0} mark. Hit the same enemy with a different mark to set off a reaction. The Guide keeps the codex."
+				FirstReaction: "First reaction: {0}. Reactions consume the marks and need a short wait. The Guide has them written down."
 			}
 			Codex: {
 				Title: Resonance Codex
-				Button: "Resonance Codex ({0})"
-				Unbound: unbound key
+				Button: Resonance Codex
 				Tab: {
 					Marks: Marks
 					Pairs: Pairs
-					Classes: Classes
 				}
 				How: {
-					Marks: Marks last 5 s. Hover an item for its name; vanilla weapons mark too (see their tooltip).
+					Marks: Only weapons of blue rarity or better resonate; the rarer the weapon, the stronger and faster the reaction (I every 3 s, III every 1.5 s).
 					Pairs: Each enemy holds one mark; hit it with another to consume it. The same mark 3 times in a row causes a surge.
-					Classes: The class of the hit that triggers a reaction adds its finisher.
 				}
-				ClassTitle: "{0}: {1}"
-				Class: {
-					Melee: Melee
-					Ranged: Ranged
-					Magic: Magic
-					Summon: Summon
-				}
-				Swap: {
-					Melee: Every 3rd hit or a close critical applies Static (Shard if the weapon is Static or Void).
-					Ranged: Every 4th hit or a critical applies Static (Shard if the weapon is Static or Void).
-					Magic: Swapping spells within 4 s applies Haunt, every 4th hit Static (they trade if already that).
-					Summon: Minions mark at most every 0.75 s. Whips have no limit and react 15% harder.
-				}
-				RulesTitle: Rules
-				Rules:
-					'''
-					After a reaction the enemy takes no mark for 1 s. At close range marks last 7.5 s.
-					Bosses take 25% less reaction damage. Vanilla debuffs and ammo also mark.
-					The Form slot holds one piece: it adds its own kind of attack to your hits.
-					'''
 			}
 			MarkName: {
 				Haunt: Haunt

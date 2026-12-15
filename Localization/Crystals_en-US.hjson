@@ -4,7 +4,7 @@ Mods: {
 			Hint: "Gather {0} fallen stars after dark and show them to me. I know a way to bind their light to you"
 			HintStars: "Fallen stars drop from the night sky and glow on the ground. Pick up {0} and come back to me"
 			Partial: "You carry {0} of {1} fallen stars. Keep looking at night, then show them to me"
-			Received: "Fallen stars... they still hold a wish. Go to an anvil: with their light you can craft a rune. I have opened its place in you: look in your inventory"
+			Received: "Fallen stars... Listen: your weapons can leave marks on what you hit, and two different marks burst. Only weapons of some rarity manage it. I am opening the place for your first rune. If you forget, my codex is right here."
 		}
 		Items: {
 			HauntForm1: {

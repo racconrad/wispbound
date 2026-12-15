@@ -11,6 +11,7 @@ namespace Wispbound.Common.Resonance
 			bits.WriteBit(marked);
 			if (marked) {
 				writer.Write((short)reactionCooldown);
+				writer.Write(tier);
 				for (int i = 0; i < MaxSlots; i++) {
 					writer.Write((byte)slotMarks[i]); writer.Write((byte)slotClasses[i]); writer.Write((ushort)slotTicks[i]);
 				}
@@ -24,6 +25,7 @@ namespace Wispbound.Common.Resonance
 		public override void ReceiveExtraAI(NPC npc, BitReader bits, BinaryReader reader) {
 			if (bits.ReadBit()) {
 				reactionCooldown = reader.ReadInt16();
+				tier = reader.ReadByte();
 				for (int i = 0; i < MaxSlots; i++) {
 					slotMarks[i] = (Mark)reader.ReadByte(); slotClasses[i] = (HitClass)reader.ReadByte(); slotTicks[i] = reader.ReadUInt16();
 				}

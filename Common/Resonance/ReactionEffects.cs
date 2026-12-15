@@ -19,6 +19,7 @@ namespace Wispbound.Common.Resonance
 			if (!player.active || player.dead) return;
 
 			Color color = ReactionCatalog.ColorFor(id);
+			int tier = Math.Max(1, (int)Resonance.MarkTarget(npc).GetGlobalNPC<ResonanceGlobalNPC>().tier);
 			int[] chainTargets = Array.Empty<int>();
 			ExecuteReaction(npc, id, owner, damage, color, radiusMult, ref chainTargets);
 			Taint(npc, id, radiusMult);
@@ -28,9 +29,9 @@ namespace Wispbound.Common.Resonance
 				id, triggerClass, concordClasses, owner, damage, isEcho);
 
 			if (Main.netMode == NetmodeID.Server)
-				ResonanceNet.BroadcastReactionVisual(npc, id, triggerClass, finisher, concordClasses, owner, color, chainTargets);
+				ResonanceNet.BroadcastReactionVisual(npc, id, triggerClass, finisher, concordClasses, owner, color, chainTargets, tier);
 			else {
-				Celebrate(npc, id, finisher, color, concordClasses, owner, chainTargets);
+				Celebrate(npc, id, finisher, color, concordClasses, owner, chainTargets, tier);
 				ApplyClientRewards(player, id, triggerClass, finisher, npc.Center);
 			}
 		}

@@ -15,7 +15,7 @@ namespace Wispbound.Common.Resonance
 	{
 		public const int MarkDurationTicks = 300;
 		public const int EchoDelayTicks = 20;
-		public const int MinCooldownTicks = 25;
+		public const int MinCooldownTicks = ResonanceTier.FastestCooldown;
 
 		public static Color ColorFor(Mark mark) => mark switch {
 			Mark.Haunt => new Color(80, 235, 255),
@@ -32,6 +32,11 @@ namespace Wispbound.Common.Resonance
 		public static void SubmitHit(NPC npc, ResonanceHit hit) {
 			if (hit.Mark == Mark.None || !CanMark(npc) || hit.Owner < 0 || hit.Owner >= Main.maxPlayers)
 				return;
+			// Locked until the Guide explains it, and only real weapons carry it.
+			Player source = Main.player[hit.Owner];
+			if (!GearGiftPlayer.Has(source)) return;
+			if (hit.ItemType <= 0) hit.ItemType = source.HeldItem.type;
+			if (TierOf(hit.ItemType) == 0) return;
 			if (Main.netMode != NetmodeID.Server && hit.Owner == Main.myPlayer) ResonanceHints.FirstMark(hit.Mark);
 			if (Main.netMode == NetmodeID.MultiplayerClient) {
 				ResonanceNet.SendApplyMark(npc, hit);
@@ -48,6 +53,8 @@ namespace Wispbound.Common.Resonance
 
 			ResonanceGlobalNPC state = stateNpc.GetGlobalNPC<ResonanceGlobalNPC>();
 			ResonancePlayer rPlayer = player.GetModPlayer<ResonancePlayer>();
+			int tier = TierOf(hit.ItemType);
+			if (tier == 0 || !GearGiftPlayer.Has(player)) return;
 
 			// The pause after a reaction is strict: the enemy takes no aura until it ends.
 			if (state.reactionCooldown > 0) return;
@@ -59,6 +66,7 @@ namespace Wispbound.Common.Resonance
 			int duration = ReactionEffects.GearMarkDuration(rPlayer, hit.HitClass,
 				hit.IsCloseMelee ? (int)(MarkDurationTicks * 1.5f) : MarkDurationTicks);
 			state.SetMark(hit.Mark, hit.HitClass, duration, hit.Owner);
+			state.tier = (byte)tier;
 			if (hit.IsMinion && !hit.IsWhip) state.minionCooldown = 45;
 			if (hit.Mark != state.lastSameMark) { state.lastSameMark = hit.Mark; state.sameHits = 1; }
 			else if (state.sameHits < 2) state.sameHits++;
@@ -73,14 +81,19 @@ namespace Wispbound.Common.Resonance
 			if (reaction == ReactionId.None) return false;
 			state.ClearSlots();
 			int concordClasses = BitOperations.PopCount(classes & ~1u);
-			int cd = Math.Max(MinCooldownTicks, ReactionEffects.GearCooldown(rPlayer, hit.HitClass, rPlayer.reactionCooldownTicks) + (reaction == ReactionId.ResonantSurge ? 15 : 0));
+			int tier = TierOf(hit.ItemType);
+			state.tier = (byte)tier;
+			// Gear shortens the wait by what it took from the old one second.
+			int saved = 60 - ReactionEffects.GearCooldown(rPlayer, hit.HitClass, rPlayer.reactionCooldownTicks);
+			int cd = Math.Max(MinCooldownTicks, ResonanceTier.Cooldown(tier) - saved + (reaction == ReactionId.ResonantSurge ? 15 : 0));
 			if (hit.HitClass == HitClass.Ranged && hit.IsCrit) cd = Math.Max(MinCooldownTicks, cd - 15);
 			if (concordClasses >= 2) cd = Math.Max(MinCooldownTicks, cd - 10);
 			state.reactionCooldown = cd;
 
 			int damage = Crescendo.Boost(rPlayer.Player, aura, hit.Mark,
 				ComputeReactionDamage(hitNpc, hit, rPlayer, reaction, concordClasses));
-			float radiusMult = (hit.HitClass == HitClass.Ranged && hit.IsCrit ? 1.25f : 1f) * ReactionEffects.GearRadius(rPlayer, hit.HitClass);
+			float radiusMult = (hit.HitClass == HitClass.Ranged && hit.IsCrit ? 1.25f : 1f) * ReactionEffects.GearRadius(rPlayer, hit.HitClass)
+				* ResonanceTier.Reach(tier);
 			ClassFinisher finisher = PickFinisher(hitNpc, state, hit);
 			ReactionEffects.TriggerAuthoritative(hitNpc, reaction, hit.HitClass, finisher, concordClasses, hit.Owner, damage, false, radiusMult);
 			ReactionEffects.GearOnReaction(hitNpc, state, rPlayer, hit, reaction, damage, radiusMult);
@@ -107,8 +120,7 @@ namespace Wispbound.Common.Resonance
 		}
 
 		public static int ComputeReactionDamage(NPC npc, ResonanceHit hit, ResonancePlayer rPlayer, ReactionId id, int concordClasses) {
-			(int tierBase, int tierCap) = GetProgressionTier();
-			float scaled = tierBase + 0.85f * Math.Min(Math.Max(1, hit.Damage), tierCap);
+			float scaled = ResonanceTier.Damage(TierOf(hit.ItemType)) * Math.Min(Math.Max(1, hit.Damage), ProgressionCap());
 			float mult = rPlayer.reactionDamageMult * ReactionEffects.GearDamageMult(rPlayer, hit, npc, id);
 			if (hit.IsCloseMelee) mult *= 1.35f;
 			if (hit.IsWhip) mult *= 1.15f;
@@ -118,14 +130,17 @@ namespace Wispbound.Common.Resonance
 			return Math.Max(1, (int)Math.Round(scaled * mult));
 		}
 
-		public static (int tierBase, int tierCap) GetProgressionTier() {
-			if (NPC.downedMoonlord) return (180, 300);
-			if (NPC.downedPlantBoss) return (110, 190);
-			if (NPC.downedMechBossAny) return (75, 135);
-			if (Main.hardMode) return (48, 90);
-			if (NPC.downedBoss2 || NPC.downedBoss3 || DownedBossSystem.downedElderWisp) return (26, 55);
-			return (14, 35);
+		// The hit counted is capped by progression, so one huge blow does not multiply itself.
+		private static int ProgressionCap() {
+			if (NPC.downedMoonlord) return 300;
+			if (NPC.downedPlantBoss) return 190;
+			if (NPC.downedMechBossAny) return 135;
+			if (Main.hardMode) return 90;
+			return NPC.downedBoss2 || NPC.downedBoss3 || DownedBossSystem.downedElderWisp ? 55 : 35;
 		}
+
+		private static int TierOf(int itemType) => ContentSamples.ItemsByType.TryGetValue(itemType, out Item item)
+			&& MarkResolver.IsEligible(item) ? MarkResolver.TierOf(item) : 0;
 
 		public static void ApplyRot(NPC npc, int owner, int reactionDamage) {
 			if (!CanMark(npc)) return;

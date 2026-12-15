@@ -4,7 +4,7 @@ Mods: {
 			Hint: "Reúne {0} estrellas caídas de noche y enséñamelas. Conozco la forma de atar su luz a ti"
 			HintStars: "Las estrellas caídas bajan del cielo de noche y brillan en el suelo. Recoge {0} y vuelve conmigo"
 			Partial: "Llevas {0} de {1} estrellas caídas. Sigue buscando de noche y luego enséñamelas"
-			Received: "Estrellas caídas... aún guardan un deseo. Ve a un yunque: con su luz podrás forjar una runa. Te he abierto su lugar: mira en tu inventario"
+			Received: "Estrellas caídas... Escucha: tus armas pueden dejar marcas en lo que golpeas, y dos marcas distintas estallan. Solo las armas con cierta rareza lo consiguen. Te abro el lugar de tu primera runa. Si olvidas algo, mi códice está aquí."
 		}
 		Items: {
 			HauntForm1: {

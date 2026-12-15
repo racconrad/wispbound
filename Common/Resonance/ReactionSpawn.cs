@@ -6,9 +6,11 @@ namespace Wispbound.Common.Resonance
 	// The dust each reaction throws when it lands: every one moves differently, so they read apart without colour.
 	internal static class ReactionSpawn
 	{
-		public static void Play(Vector2 center, ReactionId id, Color color, int dust) {
-			for (int i = 0; i < 14; i++) {
-				float f = i / 14f, a = f * MathHelper.TwoPi;
+		public static void Play(Vector2 center, ReactionId id, Color color, int dust, int tier) {
+			int count = (int)System.Math.Round(14 * ResonanceTier.Effects(tier));
+			float reach = ResonanceTier.Reach(tier);
+			for (int i = 0; i < count; i++) {
+				float f = i / (float)count, a = f * MathHelper.TwoPi;
 				Vector2 at = center, vel = Vector2.Zero;
 				bool gravity = false;
 				switch (id) {
@@ -24,7 +26,7 @@ namespace Wispbound.Common.Resonance
 					case ReactionId.Maelstrom: at += a.ToRotationVector2() * 30f; vel = a.ToRotationVector2().RotatedBy(MathHelper.PiOver2) * 6f; break;
 					default: at += a.ToRotationVector2() * 18f; vel = a.ToRotationVector2() * 3f; break;
 				}
-				Dust d = Dust.NewDustPerfect(at, dust, vel, 0, color, 1.1f);
+				Dust d = Dust.NewDustPerfect(center + (at - center) * reach, dust, vel * reach, 0, color, 1.1f * reach);
 				d.noGravity = !gravity;
 			}
 		}

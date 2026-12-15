@@ -22,6 +22,8 @@ namespace Wispbound.Common.Resonance
 		public int minionCooldown;
 		public Mark lastSameMark;
 		public byte sameHits;
+		// Strength of the last weapon that marked it; drives how much is drawn.
+		internal byte tier;
 		internal int rotLifeRegen;
 		internal int rotTickDamage;
 		internal int armorShredTicks;

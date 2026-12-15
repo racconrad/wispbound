@@ -11,7 +11,7 @@ namespace Wispbound.Common.Resonance.Ui
 		{
 			public Vector2 Center;
 			public ReactionId Id;
-			public int Age;
+			public int Age, Tier;
 		}
 
 		private const int Life = 64;
@@ -20,9 +20,9 @@ namespace Wispbound.Common.Resonance.Ui
 
 		public override bool IsLoadingEnabled(Mod mod) => !Main.dedServ;
 
-		public static void Add(Vector2 center, ReactionId id) {
+		public static void Add(Vector2 center, ReactionId id, int tier) {
 			if (Main.dedServ) return;
-			Effects[next] = new Effect { Center = center, Id = id };
+			Effects[next] = new Effect { Center = center, Id = id, Tier = tier };
 			next = (next + 1) % Effects.Length;
 		}
 
@@ -31,7 +31,7 @@ namespace Wispbound.Common.Resonance.Ui
 		public override void PostUpdateEverything() {
 			for (int i = 0; i < Effects.Length; i++) {
 				if (Effects[i].Id == ReactionId.None) continue;
-				ReactionParticles.Step(Effects[i].Center, Effects[i].Id, Effects[i].Age);
+				ReactionParticles.Step(Effects[i].Center, Effects[i].Id, Effects[i].Age, Effects[i].Tier);
 				if (++Effects[i].Age >= Life) Effects[i].Id = ReactionId.None;
 			}
 		}

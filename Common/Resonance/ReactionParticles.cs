@@ -9,13 +9,33 @@ namespace Wispbound.Common.Resonance
 	internal static class ReactionParticles
 	{
 		private static float R(float range) => Main.rand.NextFloat(-range, range);
-		private static void Glow(Vector2 at, Vector2 v, Color c, float s, int life, float drag = 0.94f, float g = 0f) => new GlowParticle(at, v, c, s, life, drag, g).Emit();
-		private static void Spark(Vector2 at, Vector2 v, Color c, float s, int life) => new SparkParticle(at, v, c, s, life).Emit();
-		private static void Shard(Vector2 at, Vector2 v, Color c, float s, int life, float drag = 0.95f) => new ShardParticle(at, v, c, s, life, drag, 0f).Emit();
-		private static void Puff(Vector2 at, Vector2 v, Color c, float from, float to, int life, float g = -0.02f, bool add = false) =>
-			new SmokeParticle(at, v, c, from, to, life, 0.95f, g, add).Emit();
+		private static Vector2 centre;
+		private static float share = 1f, reach = 1f;
 
-		public static void Step(Vector2 c, ReactionId id, int age) {
+		private static Vector2 At(Vector2 at) => centre + (at - centre) * reach;
+		// Big flashes always show; the rest thins out with the share of effects.
+		private static bool Keep(float size) => size >= 1.5f || Main.rand.NextFloat() < share;
+
+		private static void Glow(Vector2 at, Vector2 v, Color c, float s, int life, float drag = 0.94f, float g = 0f) {
+			if (Keep(s)) new GlowParticle(At(at), v * reach, c, s * reach, life, drag, g).Emit();
+		}
+
+		private static void Spark(Vector2 at, Vector2 v, Color c, float s, int life) {
+			if (Keep(s)) new SparkParticle(At(at), v * reach, c, s * reach, life).Emit();
+		}
+
+		private static void Shard(Vector2 at, Vector2 v, Color c, float s, int life, float drag = 0.95f) {
+			if (Keep(s)) new ShardParticle(At(at), v * reach, c, s * reach, life, drag, 0f).Emit();
+		}
+
+		private static void Puff(Vector2 at, Vector2 v, Color c, float from, float to, int life, float g = -0.02f, bool add = false) {
+			if (Keep(from)) new SmokeParticle(At(at), v * reach, c, from * reach, to * reach, life, 0.95f, g, add).Emit();
+		}
+
+		private static void Ring(Vector2 at, Color c, float from, float to, int life) => new RingParticle(At(at), c, from * reach, to * reach, life).Emit();
+
+		public static void Step(Vector2 c, ReactionId id, int age, int tier) {
+			(centre, share, reach) = (c, ResonanceTier.Effects(tier), ResonanceTier.Reach(tier));
 			Span<Mark> marks = stackalloc Mark[2];
 			int count = ReactionCatalog.Ingredients(id, marks);
 			Color a = count > 0 ? Resonance.ColorFor(marks[0]) : Color.White, b = count > 1 ? Resonance.ColorFor(marks[1]) : a;
@@ -111,7 +131,7 @@ namespace Wispbound.Common.Resonance
 						}
 					if (age == 40) {
 						Glow(c, Vector2.Zero, Color.White, 3f, 10);
-						new RingParticle(c, b, 6f, 150f, 18).Emit();
+						Ring(c, b, 6f, 150f, 18);
 						for (int k = 0; k < 8; k++) Shard(c, Main.rand.NextVector2CircularEdge(1f, 1f) * Main.rand.NextFloat(6f, 9f), a, 0.9f, 24);
 					}
 					break;
@@ -128,10 +148,10 @@ namespace Wispbound.Common.Resonance
 				default:
 					// Resonant Surge: two clean pulses and a crown of crystals.
 					if (age == 0) {
-						new RingParticle(c, Color.White, 8f, 110f, 20).Emit();
+						Ring(c, Color.White, 8f, 110f, 20);
 						for (int k = 0; k < 8; k++) Shard(c, (k * MathHelper.PiOver4).ToRotationVector2() * 5f, col, 0.8f, 22);
 					}
-					if (age == 8) new RingParticle(c, col, 8f, 90f, 18).Emit();
+					if (age == 8) Ring(c, col, 8f, 90f, 18);
 					if (age is >= 2 and <= 20 && age % 2 == 0) Glow(c + Main.rand.NextVector2Circular(20f, 20f), Main.rand.NextVector2CircularEdge(1f, 1f) * 3f, Color.White, 0.6f, 18);
 					break;
 			}

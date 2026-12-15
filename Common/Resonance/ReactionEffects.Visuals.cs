@@ -10,19 +10,19 @@ namespace Wispbound.Common.Resonance
 	public static partial class ReactionEffects
 	{
 		private static void Celebrate(NPC npc, ReactionId id, ClassFinisher finisher, Color color, int concordClasses, int owner,
-			int[] chainTargets) {
+			int[] chainTargets, int tier) {
 			if (Main.netMode == NetmodeID.Server) return;
-			PlayVisualsLocal(npc.Center, id, finisher, color, concordClasses, owner, chainTargets);
+			PlayVisualsLocal(npc.Center, id, finisher, color, concordClasses, owner, chainTargets, tier);
 		}
 
 		public static void PlayVisualsLocal(Vector2 center, ReactionId id, ClassFinisher finisher, Color color,
-			int concordClasses, int owner, int[] chainTargets) {
+			int concordClasses, int owner, int[] chainTargets, int tier) {
 			SoundEngine.PlaySound(SoundFor(id), center);
-			if (concordClasses >= 2) ResonanceVisualSystem.AddRing(center, color, 90f, true);
+			if (concordClasses >= 2) ResonanceVisualSystem.AddRing(center, color, 90f * ResonanceTier.Reach(tier), true);
 
-			ReactionFx.Add(center, id);
+			ReactionFx.Add(center, id, tier);
 
-			ReactionSpawn.Play(center, id, color, DustForReaction(id));
+			ReactionSpawn.Play(center, id, color, DustForReaction(id), tier);
 
 			for (int i = 1; i < chainTargets.Length; i++) {
 				NPC a = Main.npc[chainTargets[i - 1]], b = Main.npc[chainTargets[i]];

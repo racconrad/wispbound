@@ -15,16 +15,18 @@ namespace Wispbound.Common.Resonance
 			ModPacket p = Packets.Begin(PacketType.ApplyMark);
 			p.Write((short)npc.whoAmI); p.Write((byte)hit.Mark); p.Write((byte)hit.HitClass); p.Write(hit.Damage);
 			p.Write(new BitsByte(hit.IsCrit, hit.IsWhip, hit.IsMinion, hit.IsCloseMelee));
+			p.Write(hit.ItemType);
 			p.Send();
 		}
 
 		public static void BroadcastReactionVisual(NPC npc, ReactionId id, HitClass triggerClass,
-			ClassFinisher finisher, int concordClasses, int owner, Color color, int[] chainTargets) {
+			ClassFinisher finisher, int concordClasses, int owner, Color color, int[] chainTargets, int tier) {
 			if (Main.netMode != NetmodeID.Server) return;
 			ModPacket p = Packets.Begin(PacketType.ReactionVisual);
 			p.Write((short)npc.whoAmI); p.Write((byte)id); p.Write((byte)triggerClass);
 			p.Write((byte)finisher); p.Write((byte)concordClasses); p.Write((byte)owner);
 			p.Write(color.PackedValue);
+			p.Write((byte)tier);
 			byte count = (byte)(chainTargets?.Length ?? 0);
 			p.Write(count);
 			for (int i = 0; i < count; i++) p.Write((short)chainTargets[i]);
@@ -47,14 +49,14 @@ namespace Wispbound.Common.Resonance
 
 		internal static void ReadApplyMark(BinaryReader r, int whoAmI) {
 			int npcIdx = r.ReadInt16(); Mark mark = (Mark)r.ReadByte(); HitClass cls = (HitClass)r.ReadByte();
-			int dmg = r.ReadInt32(); BitsByte flags = r.ReadByte();
+			int dmg = r.ReadInt32(); BitsByte flags = r.ReadByte(); int item = r.ReadInt32();
 			if ((uint)whoAmI >= Main.maxPlayers || (uint)npcIdx >= Main.maxNPCs || dmg <= 0 ||
 				mark is < Mark.Haunt or > Mark.Void || cls > HitClass.Summon) return;
 			NPC npc = Main.npc[npcIdx];
 			if (!Resonance.CanMark(npc)) return;
 			Resonance.ResolveAuthoritative(npc, new ResonanceHit {
 				Mark = mark, HitClass = cls, Owner = whoAmI, Damage = dmg,
-				IsCrit = flags[0], IsWhip = flags[1], IsMinion = flags[2], IsCloseMelee = flags[3]
+				IsCrit = flags[0], IsWhip = flags[1], IsMinion = flags[2], IsCloseMelee = flags[3], ItemType = item
 			});
 		}
 
@@ -62,13 +64,14 @@ namespace Wispbound.Common.Resonance
 			int npcIdx = r.ReadInt16(); ReactionId id = (ReactionId)r.ReadByte(); HitClass cls = (HitClass)r.ReadByte();
 			ClassFinisher fin = (ClassFinisher)r.ReadByte(); int concord = r.ReadByte(); int owner = r.ReadByte();
 			Color color = new() { PackedValue = r.ReadUInt32() };
+			int tier = r.ReadByte();
 			int count = r.ReadByte();
 			int[] chain = count == 0 ? System.Array.Empty<int>() : new int[count];
 			for (int i = 0; i < count; i++) chain[i] = r.ReadInt16();
 			if ((uint)npcIdx >= Main.maxNPCs || id is ReactionId.None or > ReactionId.ResonantSurge) return;
 			foreach (int index in chain) if ((uint)index >= Main.maxNPCs) return;
 			NPC npc = Main.npc[npcIdx];
-			ReactionEffects.PlayVisualsLocal(npc.Center, id, fin, color, concord, owner, chain);
+			ReactionEffects.PlayVisualsLocal(npc.Center, id, fin, color, concord, owner, chain, tier);
 			if (owner == Main.myPlayer && Main.LocalPlayer.active) ReactionEffects.ApplyClientRewards(Main.LocalPlayer, id, cls, fin, npc.Center);
 		}
 

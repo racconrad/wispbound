@@ -44,7 +44,6 @@ Mods: {
 				Description: Se descompone rápidamente por una reacción de Espora y Vacío
 			}
 		}
-		Keybinds.ResonanceCodex.DisplayName: Códice de resonancia
 		Projectiles: {
 			ReactionBolt.DisplayName: Rayo de reacción
 			FormStrike.DisplayName: Golpe elemental
@@ -90,43 +89,20 @@ Mods: {
 				}
 			}
 			Hint: {
-				FirstMark: "Aplicaste una marca {0}. Golpea al mismo enemigo con otra marca para provocar una reacción. Pulsa {1} para abrir el códice de resonancia."
-				FirstReaction: "Primera reacción: {0}. Las reacciones consumen las marcas y requieren una breve espera. Pulsa {1} para verlas todas."
+				FirstMark: "Aplicaste una marca {0}. Golpea al mismo enemigo con otra marca para provocar una reacción. El Guía guarda el códice."
+				FirstReaction: "Primera reacción: {0}. Las reacciones consumen las marcas y piden una espera. El Guía las tiene anotadas."
 			}
 			Codex: {
 				Title: Códice de resonancia
-				Button: "Códice de resonancia ({0})"
-				Unbound: sin tecla
+				Button: Códice de resonancia
 				Tab: {
 					Marks: Marcas
 					Pairs: Parejas
-					Classes: Clases
 				}
 				How: {
-					Marks: Las marcas duran 5 s. Pasa el cursor sobre un objeto para ver su nombre; las armas originales también marcan.
+					Marks: Solo resuenan armas de rareza azul o superior; cuanto más rara, más fuerte y seguida la reacción (I cada 3 s, III cada 1,5 s).
 					Pairs: Cada enemigo lleva una sola marca; golpéalo con otra para consumirla. La misma 3 veces seguidas provoca una oleada.
-					Classes: La clase del golpe que provoca la reacción añade su remate.
 				}
-				ClassTitle: "{0}: {1}"
-				Class: {
-					Melee: Cuerpo a cuerpo
-					Ranged: A distancia
-					Magic: Magia
-					Summon: Invocación
-				}
-				Swap: {
-					Melee: Cada tercer golpe o un crítico cercano aplica Estática (Esquirla si el arma es Estática o Vacío).
-					Ranged: Cada cuarto golpe o un crítico aplica Estática (Esquirla si el arma es Estática o Vacío).
-					Magic: Cambiar de hechizo en 4 s aplica Espectro; cada cuarto golpe, Estática (se alternan si ya lo son).
-					Summon: Los esbirros marcan como máximo cada 0,75 s. Los látigos no tienen límite y reaccionan un 15% más.
-				}
-				RulesTitle: Reglas
-				Rules:
-					'''
-					Tras una reacción el enemigo no admite marcas durante 1 s. A corta distancia las marcas duran 7,5 s.
-					Los jefes reciben un 25% menos de daño de reacción. Las alteraciones y municiones originales también marcan.
-					La ranura de Forma admite una sola pieza: añade a tus golpes su propia forma de ataque.
-					'''
 			}
 			MarkName: {
 				Haunt: Espectro

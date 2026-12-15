@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
+using Wispbound.Common.Players;
 using Wispbound.Common.Resonance.Ui;
 using Wispbound.Content.Buffs.Tonics;
 
@@ -15,8 +16,10 @@ namespace Wispbound.Common.Resonance
 			if (mark == Mark.None)
 				return;
 
+			string line = ResonanceGuide.MarkLine(mark);
+			if (item.buffType <= 0 && item.ammo == 0) line += " (" + GearInfo.Roman(MarkResolver.TierOf(item)) + ")";
 			var lines = new List<TooltipLine> {
-				ResonanceGuide.Line(Mod, "ResonanceMark", ResonanceGuide.MarkLine(mark), Resonance.ColorFor(mark))
+				ResonanceGuide.Line(Mod, "ResonanceMark", line, Resonance.ColorFor(mark))
 			};
 			if (item.buffType > 0)
 				lines.Add(ResonanceGuide.Line(Mod, "ResonanceTonic", ResonanceGuide.Text("TonicNote"), Color.LightGray));
@@ -29,12 +32,14 @@ namespace Wispbound.Common.Resonance
 		private static readonly Dictionary<int, Mark> TonicMarks = new();
 
 		internal static Mark ShownMark(Item item) {
+			// Nothing is shown before the Guide explains it.
+			if (!Main.LocalPlayer.TryGetModPlayer(out GearGiftPlayer gift) || !gift.received) return Mark.None;
 			if (item.buffType > 0 && BuffLoader.GetBuff(item.buffType) is ElementalTonicBuff tonic) {
 				if (!TonicMarks.TryGetValue(item.buffType, out Mark cached))
 					TonicMarks[item.buffType] = cached = Enum.TryParse(tonic.Name.Replace("TonicBuff", ""), out Mark m) ? m : Mark.None;
 				return cached;
 			}
-			if (item.ammo == 0 && (item.damage <= 0 || item.accessory)) return Mark.None;
+			if (item.ammo == 0 && !MarkResolver.IsEligible(item)) return Mark.None;
 			return MarkResolver.ResolveItem(item);
 		}
 	}

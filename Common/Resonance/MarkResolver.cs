@@ -62,11 +62,14 @@ namespace Wispbound.Common.Resonance
 		// Quality floor: junk, tools and throwaway consumables never mark, so resonance rewards real weapons.
 		public static bool IsEligible(Item item) {
 			if (item == null || item.type <= 0) return false;
-			if (item.ModItem is IMarkSource || item.ammo > 0) return true;
+			if (item.ammo > 0) return true;
 			if (item.damage <= 0 || item.accessory || item.pick > 0 || item.axe > 0 || item.hammer > 0 || item.consumable) return false;
-			if (item.ModItem?.Mod is Wispbound) return true;
-			return item.rare >= ItemRarityID.Blue || item.rare <= ItemRarityID.Quest;
+			return TierOf(item) > 0;
 		}
+
+		// The base rarity: reforging must not buy a stronger resonance.
+		public static int TierOf(Item item) =>
+			ResonanceTier.Of(ContentSamples.ItemsByType.TryGetValue(item.type, out Item sample) ? sample.rare : item.rare);
 
 		public static HitClass ResolveClass(DamageClass damageType) {
 			if (damageType == null) return HitClass.None;
