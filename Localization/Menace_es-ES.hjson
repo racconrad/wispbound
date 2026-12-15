@@ -1,0 +1,28 @@
+Mods: {
+	Wispbound: {
+		Menace: {
+			Leader: "{0} (líder)"
+			Stirred40: "El mundo se inquieta a tu alrededor."
+			Stirred75: "Algo en todas partes sabe dónde estás."
+			Restless: "La noche cae turbia. Cierra bien las puertas."
+		}
+		Configs: {
+			WispboundWorldConfig: {
+				DisplayName: "Reglas del mundo"
+				HostileWorld: {
+					Label: "Mundo hostil"
+					Tooltip: "En Experto y Maestro: agitación, manadas, acechador, noches inquietas y peligros del entorno. Nunca durante un jefe ni dentro de un pueblo."
+				}
+			}
+		}
+		NPCs: {
+			Stalker.DisplayName: Acechador
+			BrutishZombie.DisplayName: Zombi embrutecido
+		}
+		Projectiles.HazardProj.DisplayName: Peligro del entorno
+		Bestiary: {
+			Stalker: "Primero se oye. Quien escucha a tiempo todavía puede marcharse."
+			BrutishZombie: "Ni la muerte le quitó el hambre. Salta sobre lo que tiene cerca."
+		}
+	}
+}

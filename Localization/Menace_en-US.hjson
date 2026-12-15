@@ -1,0 +1,28 @@
+Mods: {
+	Wispbound: {
+		Menace: {
+			Leader: "{0} (leader)"
+			Stirred40: "The world grows uneasy around you."
+			Stirred75: "Something everywhere knows where you are."
+			Restless: "The night falls murky. Mind your doors."
+		}
+		Configs: {
+			WispboundWorldConfig: {
+				DisplayName: "World rules"
+				HostileWorld: {
+					Label: "Hostile world"
+					Tooltip: "On Expert and Master: agitation, packs, the stalker, restless nights and dangers of the land. Never during a boss or inside a town."
+				}
+			}
+		}
+		NPCs: {
+			Stalker.DisplayName: Stalker
+			BrutishZombie.DisplayName: Brutish Zombie
+		}
+		Projectiles.HazardProj.DisplayName: Hazard
+		Bestiary: {
+			Stalker: "It is heard first. Whoever listens in time can still walk away."
+			BrutishZombie: "Not even death took its hunger. It leaps at whatever is close."
+		}
+	}
+}
