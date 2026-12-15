@@ -1,6 +1,7 @@
 Mods: {
 	Wispbound: {
 		Town: {
+			Left: "{0} no encontró techo y se marchó."
 			Guide: {
 				Solo: "A ver qué decía esa receta..."
 				Pair: "¿Me pintas un mapa de la zona?"

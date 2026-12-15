@@ -14,14 +14,21 @@ namespace Wispbound.Common.Town.Routines;
 internal class TownWalker
 {
 	private const float Speed = 1.3f;
+	private const int Crouch = 12, Landing = 10, RampTicks = 18;
 	private readonly List<Leg> legs;
 	private Vector2 from;
 	private Point? door;
-	private int leg, tick, ticks;
+	private int leg, tick, age;
+	private float done;
 
 	private TownWalker(List<Leg> legs) => this.legs = legs;
 
-	public static Point CellOf(NPC npc) => new((int)(npc.Center.X / 16f), (int)((npc.Bottom.Y - 2f) / 16f));
+	public static Point CellOf(NPC npc) {
+		Point cell = new((int)(npc.Center.X / 16f), (int)((npc.Bottom.Y - 2f) / 16f));
+		// On a slope the feet are inside the tile they stand on.
+		if (TownSpots.Solid(cell.X, cell.Y)) cell.Y--;
+		return cell;
+	}
 
 	public static TownWalker To(NPC npc, Spot spot) {
 		Point cell = CellOf(npc);
@@ -36,28 +43,53 @@ internal class TownWalker
 		arrived = leg >= legs.Count;
 		if (arrived) return false;
 		Leg next = legs[leg];
-		Vector2 to = new(next.X * 16f + 8f, (next.Y + 1) * 16f);
+		Vector2 to = new(next.X * 16f + 8f, (next.Y + 1) * 16f + TownSpots.Sink(next.X, next.Y));
 		if (tick == 0) {
 			if (!TownSpots.Stands(next.X, next.Y)) return false;
-			from = npc.Bottom;
-			ticks = Math.Max(1, (int)MathF.Ceiling(Vector2.Distance(from, to) / Speed));
+			(from, done) = (npc.Bottom, 0f);
 			Open(npc, next);
 		}
-		float t = ++tick / (float)ticks;
-		Vector2 spot = Vector2.Lerp(from, to, t);
-		bool hop = Math.Abs(to.X - from.X) > 24f || Math.Abs(to.Y - from.Y) > 24f;
-		if (hop) spot.Y -= (next.Hop * 16f + 8f) * 4f * t * (1f - t);
-		Vector2 delta = spot - npc.Bottom;
-		if (hop) npc.velocity = delta;
-		else {
-			// No vertical velocity on stairs, or the game shows them falling.
-			npc.position.Y += delta.Y;
-			npc.velocity = new Vector2(delta.X, 0f);
-		}
-		if (Math.Abs(delta.X) > 0.1f) npc.direction = npc.spriteDirection = Math.Sign(delta.X);
-		if (tick >= ticks) (leg, tick) = (leg + 1, 0);
+		tick++;
+		age++;
+		float dx = to.X - from.X, dy = to.Y - from.Y;
+		if (Math.Abs(dx) > 24f || Math.Abs(dy) > 24f || Math.Abs(dx) < 2f && Math.Abs(dy) > 2f) Jump(npc, to, next.Hop);
+		else Walk(npc, to);
 		return true;
 	}
+
+	private void Walk(NPC npc, Vector2 to) {
+		float length = Math.Max(1f, Vector2.Distance(from, to));
+		// Sets off slowly and slows down again at the last step.
+		float pace = Math.Min(1f, (age + 4f) / RampTicks);
+		if (leg == legs.Count - 1) pace *= Math.Clamp((length - done) / 16f, 0.45f, 1f);
+		done += Speed * pace;
+		Vector2 delta = Vector2.Lerp(from, to, Math.Min(1f, done / length)) - npc.Bottom;
+		// No vertical velocity on stairs, or the game shows them falling.
+		npc.position.Y += delta.Y;
+		Move(npc, new Vector2(delta.X, 0f));
+		if (done >= length) NextLeg();
+	}
+
+	private void Jump(NPC npc, Vector2 to, int hop) {
+		var jump = new TownJump(from.X, from.Y, to.X, to.Y, hop);
+		if (tick <= Crouch) {
+			npc.velocity = Vector2.Zero;
+			if (Math.Abs(to.X - from.X) > 1f) npc.direction = npc.spriteDirection = Math.Sign(to.X - from.X);
+		}
+		else if (tick <= Crouch + jump.Ticks) {
+			(float x, float y) = jump.At(tick - Crouch);
+			Move(npc, new Vector2(x, y) - npc.Bottom);
+		}
+		else npc.velocity = Vector2.Zero;
+		if (tick >= Crouch + jump.Ticks + Landing) NextLeg();
+	}
+
+	private static void Move(NPC npc, Vector2 velocity) {
+		npc.velocity = velocity;
+		if (Math.Abs(velocity.X) > 0.1f) npc.direction = npc.spriteDirection = Math.Sign(velocity.X);
+	}
+
+	private void NextLeg() => (leg, tick) = (leg + 1, 0);
 
 	private void Open(NPC npc, Leg next) {
 		if (door is { } open && Math.Abs(open.X - (int)(npc.Center.X / 16f)) > 1) Close();

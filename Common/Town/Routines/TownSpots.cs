@@ -17,7 +17,16 @@ internal static class TownSpots
 		if (!WorldGen.InWorld(x, y, 10)) return true;
 		Tile tile = Main.tile[x, y];
 		if (tile.LiquidAmount > 128 && tile.LiquidType == LiquidID.Lava) return true;
-		return WorldGen.SolidTile(x, y) && !IsDoor(tile);
+		return (WorldGen.SolidTile(x, y) || Uneven(tile) && !Main.tileSolidTop[tile.TileType]) && !IsDoor(tile);
+	}
+
+	// Slopes and half blocks make most built staircases; the game does not count them as solid.
+	private static bool Uneven(Tile tile) => tile.HasUnactuatedTile && Main.tileSolid[tile.TileType] && (tile.IsHalfBlock || tile.Slope != 0);
+
+	// How far below the tile top the feet rest on the floor under this cell.
+	public static float Sink(int x, int y) {
+		Tile tile = Main.tile[x, y + 1];
+		return tile.HasTile && (tile.IsHalfBlock || tile.Slope != 0) ? 8f : 0f;
 	}
 
 	public static bool Floor(int x, int y) => Solid(x, y) || Main.tile[x, y].HasTile && Main.tileSolidTop[Main.tile[x, y].TileType];
@@ -55,7 +64,7 @@ internal static class TownSpots
 		float focus = (x + width / 2f) * 16f;
 		if (activity.Where == Place.Bed) {
 			int column = x + width / 2 - 1;
-			spot = new(column, y, focus, Main.tile[x, y].TileFrameX < 72 ? 1 : -1);
+			spot = new(column, y, focus, Main.tile[x, y].TileFrameX < 72 ? -1 : 1);
 			return width >= 4 && Stands(column, y);
 		}
 		foreach (int column in new[] { x - 1, x + width, x })

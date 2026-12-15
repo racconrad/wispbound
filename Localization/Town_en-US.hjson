@@ -1,6 +1,7 @@
 Mods: {
 	Wispbound: {
 		Town: {
+			Left: "{0} found no roof and left."
 			Guide: {
 				Solo: "Now, what did that recipe say..."
 				Pair: "Could you paint me a map of the area?"

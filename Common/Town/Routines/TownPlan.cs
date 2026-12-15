@@ -54,7 +54,8 @@ internal static class TownPlan
 	private static bool Taken(NPC npc, Spot spot) {
 		Vector2 at = new(spot.X * 16f + 8f, (spot.Y + 1) * 16f);
 		foreach (NPC other in Main.ActiveNPCs)
-			if (other.whoAmI != npc.whoAmI && other.townNPC && other.Bottom.WithinRange(at, 24f))
+			if (other.whoAmI != npc.whoAmI && other.townNPC && (other.Bottom.WithinRange(at, 24f)
+				|| other.TryGetGlobalNPC(out TownRoutine routine) && routine.Holds(at)))
 				return true;
 		return false;
 	}
