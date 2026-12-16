@@ -1,0 +1,18 @@
+Mods: {
+	Wispbound: {
+		BiomeEvents: {
+			Ends: El aire se calma.
+			Gale: Un vendaval atraviesa el bosque.
+			DustDevils: Remolinos de polvo se alzan de la arena.
+			Whiteout: La ventisca lo cubre todo de blanco.
+			SporeBloom: La jungla estalla en esporas.
+			VoidBreath: La corrupción exhala.
+			BloodPulse: La tierra late como un corazón.
+			PrismFall: Empieza a caer luz de cristal.
+			GhostTide: Una marea fantasma brilla en la orilla.
+			Thunderheads: Los nubarrones se cierran a tu alrededor.
+			Tremor: Las cuevas tiemblan.
+			EmberStorm: Una tormenta de brasas sube desde lo hondo.
+		}
+	}
+}

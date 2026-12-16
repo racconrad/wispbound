@@ -9,7 +9,7 @@ using Wispbound.Common.Resonance;
 
 namespace Wispbound.Content.Projectiles.Menace;
 
-internal enum Hazard { Rock, Lightning, Geyser }
+internal enum Hazard { Rock, Lightning, Geyser, Icicle, Prism, Blood, SandSpout, Spore, Void }
 
 // A danger of the place itself. It always warns first and only hurts afterwards.
 public class HazardProj : ModProjectile
@@ -20,6 +20,27 @@ public class HazardProj : ModProjectile
 	private Hazard Kind => (Hazard)(int)Projectile.ai[0];
 	private ref float Age => ref Projectile.localAI[0];
 	private bool Live => Age > Warn;
+
+	internal static bool Falls(Hazard kind) => kind is Hazard.Rock or Hazard.Icicle or Hazard.Prism or Hazard.Blood;
+
+	private static int Matter(Hazard kind) => kind switch {
+		Hazard.Rock => DustID.Stone,
+		Hazard.Icicle => DustID.IceTorch,
+		Hazard.Prism => DustID.PinkFairy,
+		Hazard.Blood => DustID.Blood,
+		Hazard.Lightning => DustID.Electric,
+		Hazard.SandSpout => DustID.Sand,
+		Hazard.Spore => DustID.JungleSpore,
+		Hazard.Void => DustID.Shadowflame,
+		_ => DustID.Torch,
+	};
+
+	private static int Body(Hazard kind) => kind switch {
+		Hazard.Icicle => ItemID.IceBlock,
+		Hazard.Prism => ItemID.CrystalShard,
+		Hazard.Blood => ItemID.Ichor,
+		_ => ItemID.StoneBlock,
+	};
 
 	public override string Texture => "Terraria/Images/Item_" + ItemID.StoneBlock;
 
@@ -44,50 +65,59 @@ public class HazardProj : ModProjectile
 			return;
 		}
 		if (Age == Warn + 1) Start();
-		if (Kind == Hazard.Rock) {
+		if (Falls(Kind)) {
 			Projectile.tileCollide = true;
 			Projectile.velocity.Y = System.Math.Min(Projectile.velocity.Y + 0.35f, 12f);
 			Projectile.rotation += 0.2f;
 		}
 		else if (Age > Warn + (Kind == Hazard.Lightning ? StrikeTicks : GeyserTicks)) Projectile.Kill();
-		else if (Kind == Hazard.Geyser && !Main.dedServ)
+		else if (Kind != Hazard.Lightning && !Main.dedServ)
 			for (int i = 0; i < 4; i++)
-				Dust.NewDustPerfect(Projectile.Center + new Vector2(Main.rand.NextFloat(-10f, 10f), 0f), DustID.Torch,
+				Dust.NewDustPerfect(Projectile.Center + new Vector2(Main.rand.NextFloat(-10f, 10f), 0f), Matter(Kind),
 					new Vector2(Main.rand.NextFloat(-0.6f, 0.6f), -Main.rand.NextFloat(5f, 11f)), 0, default, 2f).noGravity = true;
 	}
 
 	private void Warning() {
 		if (Main.dedServ) return;
-		if (Age == 1) SoundEngine.PlaySound(Kind == Hazard.Geyser ? SoundID.Item20 : Kind == Hazard.Rock ? SoundID.Item69 : SoundID.Item93, Projectile.Center);
-		int dust = Kind switch { Hazard.Rock => DustID.Stone, Hazard.Lightning => DustID.Electric, _ => DustID.Torch };
+		if (Age == 1) SoundEngine.PlaySound(Falls(Kind) ? SoundID.Item69 : Kind == Hazard.Lightning ? SoundID.Item93 : SoundID.Item20, Projectile.Center);
+		int dust = Matter(Kind);
 		if (Main.rand.NextBool(2)) {
-			Vector2 way = Kind == Hazard.Rock ? new Vector2(0f, Main.rand.NextFloat(1f, 4f)) : new Vector2(0f, -Main.rand.NextFloat(0.5f, 2.5f));
-			Dust.NewDustPerfect(Projectile.Center + new Vector2(Main.rand.NextFloat(-14f, 14f), 0f), dust, way).noGravity = Kind != Hazard.Rock;
+			Vector2 way = Falls(Kind) ? new Vector2(0f, Main.rand.NextFloat(1f, 4f)) : new Vector2(0f, -Main.rand.NextFloat(0.5f, 2.5f));
+			Dust.NewDustPerfect(Projectile.Center + new Vector2(Main.rand.NextFloat(-14f, 14f), 0f), dust, way).noGravity = !Falls(Kind);
 		}
 	}
 
 	private void Start() {
 		if (Main.dedServ) return;
 		if (Kind == Hazard.Lightning) SoundEngine.PlaySound(SoundID.Item122, Projectile.Center);
-		else if (Kind == Hazard.Geyser) SoundEngine.PlaySound(SoundID.Item74, Projectile.Center);
+		else if (!Falls(Kind)) SoundEngine.PlaySound(SoundID.Item74, Projectile.Center);
 	}
 
 	// Lightning and geysers hurt along a column above the spot.
 	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) {
-		if (Kind == Hazard.Rock) return null;
+		if (Falls(Kind)) return null;
 		float height = Kind == Hazard.Lightning ? Sky : Column;
 		return new Rectangle((int)Projectile.Center.X - 14, (int)(Projectile.Center.Y - height), 28, (int)height).Intersects(targetHitbox);
 	}
 
 	public override void OnHitPlayer(Player target, Player.HurtInfo info) {
-		if (Kind == Hazard.Geyser) target.AddBuff(BuffID.OnFire, 180);
-		else if (Kind == Hazard.Lightning) target.AddBuff(BuffID.Electrified, 60);
+		(int buff, int time) = Kind switch {
+			Hazard.Geyser => (BuffID.OnFire, 180),
+			Hazard.Lightning => (BuffID.Electrified, 60),
+			Hazard.Icicle => (BuffID.Chilled, 90),
+			Hazard.Blood => (BuffID.Bleeding, 240),
+			Hazard.SandSpout => (BuffID.Slow, 90),
+			Hazard.Spore => (BuffID.Poisoned, 240),
+			Hazard.Void => (BuffID.Weak, 240),
+			_ => (0, 0),
+		};
+		if (buff > 0) target.AddBuff(buff, time);
 	}
 
 	public override void OnKill(int timeLeft) {
-		if (Kind != Hazard.Rock || Main.dedServ) return;
+		if (!Falls(Kind) || Main.dedServ) return;
 		SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
-		for (int i = 0; i < 14; i++) Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Stone);
+		for (int i = 0; i < 14; i++) Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, Matter(Kind));
 	}
 
 	public override bool PreDraw(ref Color lightColor) {
@@ -95,8 +125,9 @@ public class HazardProj : ModProjectile
 		if (Kind == Hazard.Lightning)
 			ResonanceVisualSystem.PixelBolt(Main.spriteBatch, Projectile.Center - new Vector2(0f, Sky), Projectile.Center,
 				(int)Age / 3, new Color(255, 240, 130), 1f);
-		else if (Kind == Hazard.Rock) {
-			Texture2D stone = TextureAssets.Projectile[Type].Value;
+		else if (Falls(Kind)) {
+			Main.instance.LoadItem(Body(Kind));
+			Texture2D stone = TextureAssets.Item[Body(Kind)].Value;
 			Vector2 at = Projectile.Center - Main.screenPosition;
 			Main.EntitySpriteDraw(stone, at, null, lightColor, Projectile.rotation, stone.Size() / 2f, 1.6f, SpriteEffects.None);
 		}

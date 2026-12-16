@@ -1,0 +1,18 @@
+Mods: {
+	Wispbound: {
+		BiomeEvents: {
+			Ends: The air settles.
+			Gale: A gale tears through the woods.
+			DustDevils: Dust devils rise from the sand.
+			Whiteout: A whiteout closes in.
+			SporeBloom: The jungle bursts into spore.
+			VoidBreath: The corruption breathes out.
+			BloodPulse: The ground beats like a heart.
+			PrismFall: Crystal light begins to fall.
+			GhostTide: A ghost tide glows along the shore.
+			Thunderheads: Thunderheads gather around you.
+			Tremor: The caves tremble.
+			EmberStorm: An ember storm rises from the depths.
+		}
+	}
+}

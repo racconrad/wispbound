@@ -47,7 +47,14 @@ public class HazardSystem : ModSystem
 		if (Roll(GeyserEvery)) Ground(player, cell.X + Main.rand.Next(-18, 19), cell.Y - 4, Hazard.Geyser, 10);
 	}
 
-	private static void Ground(Player player, int x, int from, Hazard kind, int damage) {
+	// From the first ceiling above, or out of the open sky.
+	internal static void Fall(Player player, Point cell, Hazard kind, int damage) {
+		int x = cell.X + Main.rand.Next(-8, 9), y = cell.Y - 3;
+		while (y > cell.Y - 28 && WorldGen.InWorld(x, y, 10) && !Solid(x, y)) y--;
+		if (y < cell.Y - 5) Spawn(player, new Vector2(x * 16f + 8f, (y + 1) * 16f + 10f), kind, damage);
+	}
+
+	internal static void Ground(Player player, int x, int from, Hazard kind, int damage) {
 		if (Solid(x, from)) return;
 		for (int y = from + 1; y < from + 70; y++)
 			if (Solid(x, y)) {
