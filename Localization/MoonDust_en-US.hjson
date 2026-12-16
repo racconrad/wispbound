@@ -1,0 +1,7 @@
+Mods: {
+	Wispbound: {
+		NPCs: {
+			MoonDust.DisplayName: Moon dust
+		}
+	}
+}
