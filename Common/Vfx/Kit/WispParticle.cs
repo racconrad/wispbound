@@ -17,8 +17,11 @@ public abstract class WispParticle : Particle
 
 	internal virtual void Move() => Position += Velocity;
 
+	// Whether any of it can be on screen; shapes that reach far from their position say so here.
+	internal virtual bool Seen(float margin) => VfxArt.Visible(Position, margin);
+
 	public bool Emit(float visibleMargin = 220f) {
-		if (Main.dedServ || Main.gameMenu || Emitted || Lifetime <= 0 || !VfxArt.Visible(Position, visibleMargin))
+		if (Main.dedServ || Main.gameMenu || Emitted || Lifetime <= 0 || !Seen(visibleMargin))
 			return false;
 		if (budgetTick != Main.GameUpdateCount) {
 			budgetTick = Main.GameUpdateCount;

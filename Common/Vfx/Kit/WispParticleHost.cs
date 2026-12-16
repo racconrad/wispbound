@@ -36,7 +36,7 @@ public sealed class WispParticleHost : ModSystem
 
 	internal static bool Add(WispParticle particle) {
 		// What is born off screen is never seen: it takes no slot and no time.
-		if (!loaded || Main.dedServ || count >= Capacity || !VfxArt.Visible(particle.Position, 360f) || !Config.Effects.Roll()) return false;
+		if (!loaded || Main.dedServ || count >= Capacity || !particle.Seen(360f) || !Config.Effects.Roll()) return false;
 		particle.Time = 0;
 		particle.Emitted = true;
 		Particles[count++] = particle;
@@ -47,7 +47,7 @@ public sealed class WispParticleHost : ModSystem
 		if (Main.gameMenu) { Clear(); return; }
 		for (int i = count - 1; i >= 0; i--) {
 			WispParticle particle = Particles[i];
-			if (particle.Time >= particle.Lifetime || !VfxArt.Visible(particle.Position, 360f)) {
+			if (particle.Time >= particle.Lifetime || !particle.Seen(360f)) {
 				Particles[i] = Particles[--count];
 				Particles[count] = null;
 				continue;
@@ -82,7 +82,7 @@ public sealed class WispParticleHost : ModSystem
 		batch.Begin(SpriteSortMode.Deferred, blend, sampler, DepthStencilState.None, RasterizerState.CullNone, null, transform);
 		for (int i = 0; i < count; i++) {
 			WispParticle particle = Particles[i];
-			if (particle.BlendState == blend && VfxArt.Visible(particle.Position, 300f)) particle.Draw(batch);
+			if (particle.BlendState == blend && particle.Seen(300f)) particle.Draw(batch);
 		}
 		batch.End();
 	}

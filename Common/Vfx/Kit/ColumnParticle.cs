@@ -23,20 +23,31 @@ public sealed class ColumnParticle : WispParticle
 	}
 
 	internal static void Spawn(Vector2 foot, Color color, float width, int lifetime, float lean = 0f) =>
-		new ColumnParticle(foot, color, width, lifetime, lean).Emit(6000f);
+		new ColumnParticle(foot, color, width, lifetime, lean).Emit();
 
 	// Opens fast, holds, and closes to nothing.
 	public override void Update() => Opacity = MathF.Min(1f, LifetimeRatio * 6f) * MathF.Min(1f, (1f - LifetimeRatio) * 2.5f);
+
+	// It reaches upward without end: seen from any height above its foot.
+	internal override bool Seen(float margin) {
+		if (Main.dedServ) return false;
+		Vector2 foot = Position - Main.screenPosition;
+		float reach = margin + _width + Math.Abs(_lean) * Math.Max(1800f, foot.Y);
+		return foot.Y >= -margin && foot.X >= -reach && foot.X <= Main.screenWidth + reach;
+	}
 
 	public override void Draw(SpriteBatch spriteBatch) {
 		float height = Math.Max(1800f, Position.Y - Main.screenPosition.Y + 400f);
 		Vector2 top = Position + new Vector2(_lean * height, -height);
 		float half = _width * 0.5f * Opacity;
+		// Only the stretch up from the bottom of the screen is drawn, however far below the foot is.
+		float below = Math.Max(0f, Position.Y - (Main.screenPosition.Y + Main.screenHeight + 40f));
+		Vector2 start = Position + new Vector2(_lean * below, -below);
 		for (float x = -half; x <= half; x += 2f) {
 			float edge = Math.Abs(x) / Math.Max(1f, half);
 			Color color = edge < 0.25f ? Color.White : Color.Lerp(Color.White, DrawColor, MathF.Min(1f, edge * 1.6f));
 			Vector2 side = new(x, 0f);
-			PixelShapes.Line(spriteBatch, Position + side, top + side, color * (Opacity * (1f - edge * edge * 0.85f)));
+			PixelShapes.Line(spriteBatch, start + side, top + side, color * (Opacity * (1f - edge * edge * 0.85f)));
 		}
 		for (int i = 0; i < 9; i++) {
 			float climb = (Main.GameUpdateCount * 0.012f + i / 9f) % 1f;
