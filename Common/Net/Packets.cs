@@ -14,7 +14,7 @@ namespace Wispbound.Common.Net;
 // The first byte of every packet of the mod. The values go on the wire.
 public enum PacketType : byte {
 	ApplyMark = 1, ReactionVisual = 3, ChaosRoll = 5, ReactionBolt = 6, IriySummon = 7, GearGift = 8,
-	EventRequest = 9, ManaTake = 10, MoonPurchases = 11, WorldTravel = 12, ManaGive = 13, SanctumOpen = 14, Agitation = 15, Cutscene = 16,
+	EventRequest = 9, ManaTake = 10, MoonPurchases = 11, WorldTravel = 12, ManaGive = 13, SanctumOpen = 14, Agitation = 15, Cutscene = 16, Deflect = 17, Reload = 18,
 }
 
 /// <summary>Starts the mod's packets and hands each incoming one to the system that wrote it.</summary>
@@ -42,6 +42,8 @@ public static class Packets
 			case PacketType.WorldTravel when server: Moon.WorldTravelPlayer.Read(reader, whoAmI); break;
 			case PacketType.SanctumOpen when server: TempleSeal.Read(reader, whoAmI); break;
 			case PacketType.Agitation when client: Menace.AgitationPlayer.Read(reader); break;
+			case PacketType.Deflect when server: Swords.SwordDeflect.Read(reader, whoAmI); break;
+			case PacketType.Reload: Arsenal.ReloadNet.Read(reader, whoAmI); break;
 			case PacketType.Cutscene when client: Cutscenes.CutsceneSystem.Read(reader); break;
 		}
 	}
