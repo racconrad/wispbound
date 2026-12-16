@@ -197,7 +197,7 @@ Mods: {
 				Form: "Rune unlocked: Form. Its slot has opened in your inventory. Place a Form rune there and it will orbit you."
 				Lens: "Rune unlocked: Lens. A second slot has opened in your inventory."
 				Sigil: "Rune unlocked: Sigil. A third slot has opened in your inventory."
-				Shard: "Rune unlocked: Shard. The fourth slot has opened in your inventory."
+				Shard: "Rune unlocked: Shard. A new slot has opened in your inventory."
 			}
 			Hint: {
 				Form: Changes the attack a weapon hit releases.

@@ -43,7 +43,8 @@ namespace Wispbound.Content.Items.Crystals
 			(GearRole.Form, () => true),
 			(GearRole.Lens, () => Main.hardMode),
 			(GearRole.Sigil, () => DownedBossSystem.downedHollowSovereign),
-			(GearRole.Shard, () => NPC.downedPlantBoss),
+			// The first boss shard drops from the Eye, so the slot opens with it.
+			(GearRole.Shard, () => NPC.downedBoss1),
 		};
 
 		public static bool Unlocked(Player player, GearRole role) => GearGiftPlayer.Has(player) && Array.Find(Unlocks, u => u.Role == role).Open();

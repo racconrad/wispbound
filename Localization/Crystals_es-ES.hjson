@@ -197,7 +197,7 @@ Mods: {
 				Form: "Runa desbloqueada: Forma. Su ranura se ha abierto en tu inventario. Coloca ahí una runa de Forma y orbitará a tu alrededor."
 				Lens: "Runa desbloqueada: Lente. Se ha abierto una segunda ranura en tu inventario."
 				Sigil: "Runa desbloqueada: Sigilo. Se ha abierto una tercera ranura en tu inventario."
-				Shard: "Runa desbloqueada: Fragmento. Se ha abierto la cuarta ranura en tu inventario."
+				Shard: "Runa desbloqueada: Fragmento. Se ha abierto una ranura nueva en tu inventario."
 			}
 			Hint: {
 				Form: Cambia el ataque que libera un golpe de arma.

@@ -67,7 +67,7 @@ The Guide tells you the next step: talk to them and press **Help**.
 | When | What to do |
 | --- | --- |
 | Start | Fairies live in every biome. Guardians are peaceful until you provoke them. |
-| Eye of Cthulhu down | The Oracle, the Spirit Veil and blood moons wake up. |
+| Eye of Cthulhu down | The Oracle, the Spirit Veil and blood moons wake up. The Shard slot opens. |
 | The Oracle | Cursed Page at a Demon Altar: 20 Gel, 5 Silk, 1 Book, 8 Rotten Chunks or Vertebrae. |
 | Shrouded Lanternist | An alternative to Queen Bee. Make the Extinguished Lantern and use it at night. |
 | Threshold Guardian | A barrier closes the Underworld. Use the Impure Coin next to it. |
@@ -76,7 +76,6 @@ The Guide tells you the next step: talk to them and press **Help**.
 | Other evil | A shrine with the other evil's chest appears high in the sky. |
 | First mechanical boss | The Last Innocent can be called in marble caves with the Marble Tear: 30 Marble, 8 Souls of Light, 10 Pixie Dust at a Mythril Anvil. |
 | Hollow Abyss | A granite arena underground. Its altar chest holds the Abyssal Beacon for the Last Champion. |
-| Plantera down | The fourth rune slot opens. |
 | Jungle Temple | Find the Sun Key and the Moon Key and set both on their pillars. The altar answers, with or without Plantera. |
 
 ## Resonance
@@ -110,7 +109,7 @@ and shows only the slots you have opened. Put a different piece in a slot to cha
 | Form | Show the Guide 3 Fallen Stars | Adds its own attack to your hits |
 | Lens | Hardmode | How one class reacts |
 | Sigil | Defeat the Last Champion | Strengthens reactions of its element |
-| Shard | Defeat Plantera | Biome, boss and event shards |
+| Shard | Defeat the Eye of Cthulhu | Biome, boss and event shards |
 
 Each rune has three ranks, upgraded at a Mythril Anvil. A Form and a Sigil of the same element give
 Attunement: reactions deal 15% more damage.
