@@ -8,6 +8,7 @@ using Wispbound.Common.Players;
 using Wispbound.Common.Resonance.Ui;
 using Wispbound.Common.Systems;
 using Wispbound.Content.Buffs;
+using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Resonance
 {
@@ -30,7 +31,7 @@ namespace Wispbound.Common.Resonance
 			SubmitHit(npc, new ResonanceHit { Mark = mark, HitClass = HitClass.None, Owner = owner, Damage = hitDamage });
 
 		public static void SubmitHit(NPC npc, ResonanceHit hit) {
-			if (hit.Mark == Mark.None || !CanMark(npc) || hit.Owner < 0 || hit.Owner >= Main.maxPlayers)
+			if (!WispboundWorldConfig.Now.Resonance || hit.Mark == Mark.None || !CanMark(npc) || hit.Owner < 0 || hit.Owner >= Main.maxPlayers)
 				return;
 			// Locked until the Guide explains it, and only real weapons carry it.
 			Player source = Main.player[hit.Owner];
@@ -90,7 +91,7 @@ namespace Wispbound.Common.Resonance
 			if (concordClasses >= 2) cd = Math.Max(MinCooldownTicks, cd - 10);
 			state.reactionCooldown = cd;
 
-			int damage = Crescendo.Boost(rPlayer.Player, aura, hit.Mark,
+			int damage = Crescendo.Boost(rPlayer.Player,
 				ComputeReactionDamage(hitNpc, hit, rPlayer, reaction, concordClasses));
 			float radiusMult = (hit.HitClass == HitClass.Ranged && hit.IsCrit ? 1.25f : 1f) * ReactionEffects.GearRadius(rPlayer, hit.HitClass)
 				* ResonanceTier.Reach(tier);

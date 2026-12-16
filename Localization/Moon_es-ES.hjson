@@ -183,9 +183,7 @@ Mods: {
 			NotOwned: No lo tienes
 			Arrived: "{0} ha descendido con la luna."
 			Currency: Tributo lunar
-			Favor: "La luna favorece {0} esta noche: +25% a sus reacciones."
 			Eclipse: ¡Eclipse!
-			BloodTide: ¡La marea de sangre sube!
 			BlessingButton: Bendición lunar
 			PanelTitle: Bendición lunar
 			PanelHint: "Deja un arma en el centro y toca una luna."

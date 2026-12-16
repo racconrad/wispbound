@@ -9,7 +9,7 @@ namespace Wispbound.Common.Resonance
 	public class Crescendo : ModPlayer
 	{
 		public const int Steps = 5, Window = 480;
-		private const float PerStep = 0.06f, MoonBonus = 1.25f, EclipseRadius = 320f;
+		private const float PerStep = 0.06f, EclipseRadius = 320f;
 
 		private int steps;
 		private uint lastTick;
@@ -17,11 +17,7 @@ namespace Wispbound.Common.Resonance
 
 		private int Current => Main.GameUpdateCount - lastTick <= Window ? steps : 0;
 
-		public static int Boost(Player player, Mark aura, Mark trigger, int damage) {
-			float mult = 1f + PerStep * player.GetModPlayer<Crescendo>().Current;
-			if (MoonFavor.Favors(aura) || MoonFavor.Favors(trigger)) mult *= MoonBonus;
-			return (int)(damage * mult);
-		}
+		public static int Boost(Player player, int damage) => (int)(damage * (1f + PerStep * player.GetModPlayer<Crescendo>().Current));
 
 		public static void Advance(NPC target, Player player, ReactionId reaction, int damage) {
 			Crescendo crescendo = player.GetModPlayer<Crescendo>();

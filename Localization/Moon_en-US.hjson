@@ -183,9 +183,7 @@ Mods: {
 			NotOwned: Not owned
 			Arrived: "{0} has come down with the moon."
 			Currency: Lunar Tribute
-			Favor: "The moon favors {0} tonight: +25% to its reactions."
 			Eclipse: Eclipse!
-			BloodTide: The blood tide rises!
 			BlessingButton: Lunar blessing
 			PanelTitle: Lunar blessing
 			PanelHint: "Lay a weapon at the center and touch a moon."
