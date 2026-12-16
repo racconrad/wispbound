@@ -48,6 +48,9 @@ public class WispboundWorldConfig : ModConfig
 	[DefaultValue(true)]
 	public bool WallDeath;
 
+	[DefaultValue(true)]
+	public bool PlanteraDeath;
+
 	// No harm to players while a boss is still making its entrance.
 	[DefaultValue(true)]
 	public bool BossGrace;

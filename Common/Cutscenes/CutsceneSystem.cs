@@ -11,7 +11,7 @@ using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Cutscenes;
 
-internal enum Scene : byte { Flesh, Rite, Arrive, Fall, WallDeath, LordDeath }
+internal enum Scene : byte { Flesh, Rite, Arrive, Fall, WallDeath, LordDeath, PlanteraDeath }
 
 /// <summary>Plays the summoning scenes on every screen.</summary>
 public class CutsceneSystem : ModSystem
@@ -35,6 +35,7 @@ public class CutsceneSystem : ModSystem
 			Scene.Arrive => new ArriveShow(pillar),
 			Scene.WallDeath => new WallDeathShow(pillar),
 			Scene.LordDeath => new LordDeathShow(pillar),
+			Scene.PlanteraDeath => new PlanteraDeathShow(pillar),
 			_ => new FallShow(pillar),
 		};
 		show.At = at;
@@ -51,6 +52,10 @@ public class CutsceneSystem : ModSystem
 		if (WallDying.Current(out NPC wall, out _) && !shows.Exists(s => s is WallDeathShow)) Play(Scene.WallDeath, wall.Center, wall.whoAmI);
 	}
 
+	private static void PlanteraFalling() {
+		if (PlanteraDying.Current(out NPC plant, out _) && !shows.Exists(s => s is PlanteraDeathShow)) Play(Scene.PlanteraDeath, plant.Center, plant.whoAmI);
+	}
+
 	internal static void Read(BinaryReader reader) => Play((Scene)reader.ReadByte(), reader.ReadVector2(), reader.ReadByte());
 
 	public override void OnWorldUnload() => shows.Clear();
@@ -60,6 +65,7 @@ public class CutsceneSystem : ModSystem
 		// The countdown is the game's own and every client has it, so the omen needs no message.
 		LordDying();
 		WallFalling();
+		PlanteraFalling();
 		if (Effects.Scenes && OmenShow.Due && !shows.Exists(s => s is OmenShow)) shows.Add(new OmenShow());
 		for (int i = shows.Count - 1; i >= 0; i--) {
 			shows[i].Update();

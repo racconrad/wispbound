@@ -52,6 +52,10 @@ Mods: {
 					Label: "Muerte de la Muralla de Carne"
 					Tooltip: "La Muralla explota por secciones antes de morir."
 				}
+				PlanteraDeath: {
+					Label: "Muerte de Plantera"
+					Tooltip: "Plantera se convulsiona y se deshace antes de morir."
+				}
 				HostileWorld: {
 					Label: "Mundo hostil"
 					Tooltip: "En Experto y Maestro: agitación, manadas, acechador, noches inquietas y peligros del entorno. Nunca durante un jefe ni dentro de un pueblo."

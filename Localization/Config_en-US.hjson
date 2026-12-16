@@ -52,6 +52,10 @@ Mods: {
 					Label: "Wall of Flesh death"
 					Tooltip: "The Wall bursts section by section before it dies."
 				}
+				PlanteraDeath: {
+					Label: "Plantera death"
+					Tooltip: "Plantera convulses and sheds before it dies."
+				}
 				HostileWorld: {
 					Label: "Hostile world"
 					Tooltip: "On Expert and Master: agitation, packs, the stalker, restless nights and dangers of the land. Never during a boss or inside a town."
