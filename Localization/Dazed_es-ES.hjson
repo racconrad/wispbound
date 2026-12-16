@@ -1,0 +1,8 @@
+Mods: {
+	Wispbound: {
+		Buffs: {
+			DazedBuff.DisplayName: Aturdido
+			DazedBuff.Description: Detenido en seco
+		}
+	}
+}

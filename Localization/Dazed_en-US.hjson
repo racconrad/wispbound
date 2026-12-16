@@ -1,0 +1,8 @@
+Mods: {
+	Wispbound: {
+		Buffs: {
+			DazedBuff.DisplayName: Dazed
+			DazedBuff.Description: Stopped in its tracks
+		}
+	}
+}
