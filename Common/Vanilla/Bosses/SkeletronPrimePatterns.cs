@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -5,11 +6,10 @@ using Wispbound.Content.Projectiles.VanillaBoss;
 
 namespace Wispbound.Common.Vanilla.Bosses
 {
-	// The head's spinning ram, a bombardment from the cannon arm and a fan of lasers from the laser arm.
-	// A lost arm hands its weapon to the head.
+	// The head's spinning ram, a ring of bombs that closes on the player, and its blades flung in turns.
 	public class SkeletronPrimePatterns : BossPatternNPC
 	{
-		private const int Damage = 24;
+		private const int Damage = 24, Aim = 40, Run = 20, Rest = 20;
 		private static readonly Dash Ram = new(3, 20f, Aim: 40, Run: 28, Brake: 32, Spin: true);
 
 		protected override int BossType => NPCID.SkeletronPrime;
@@ -24,28 +24,38 @@ namespace Wispbound.Common.Vanilla.Bosses
 		protected override void Attack(NPC npc, Player target, int step) {
 			switch (step % 3) {
 				case 0: Perform(npc, StageAct.Spin, Ram.Ticks, (_, _) => Charge(Ram)); break;
-				case 1: Perform(npc, StageAct.Recoil, 140, (_, _) => Bombs()); break;
-				default: Perform(npc, StageAct.Mark, 120, (_, _) => Lasers()); break;
+				case 2 when Blades(npc).Count > 0: Perform(npc, StageAct.Recoil, 200, (_, _) => Fling()); break;
+				default: Perform(npc, StageAct.Mark, 140, (_, _) => BombRings(Health(npc) < 0.5f ? 3 : 2)); break;
 			}
 		}
 
-		private static Vector2 Weapon(NPC head, int arm) {
-			foreach (NPC npc in Main.ActiveNPCs)
-				if (npc.type == arm && (int)npc.ai[1] == head.whoAmI) return npc.Center;
-			return head.Center;
+		protected override void DuringDash(NPC npc, Player target, int tick) {
+			if (tick == 0) Trail(npc, MechTrail.Look.Prime, Ram.Run);
 		}
 
-		private void Bombs() => Volley(Main.expertMode ? 7 : 5, 5, 16, (head, aim, i) => {
-			Vector2 from = Weapon(head, NPCID.PrimeCannon);
-			Vector2 to = aim.Center + new Vector2((i % 3 - 1) * 130f, 0f);
-			Shot(head, ProjectileID.BombSkeletronPrime, from, Lob(from, to, 60f, 0.2f), Damage);
+		private static List<NPC> Blades(NPC head) {
+			List<NPC> blades = new();
+			foreach (NPC part in Main.ActiveNPCs)
+				if (part.type is NPCID.PrimeSaw or NPCID.PrimeVice && (int)part.ai[1] == head.whoAmI) blades.Add(part);
+			return blades;
+		}
+
+		// Each ring leaves a gap to slip through, turned from the last one.
+		private void BombRings(int rings) => Volley(rings, 1, 45, (npc, target, wave) => {
+			const int Count = 16;
+			int gap = (wave * 6 + 2) % Count;
+			for (int i = 0; i < Count; i++) {
+				if ((i - gap + Count) % Count < 3) continue;
+				Vector2 out_ = (i * MathHelper.TwoPi / Count).ToRotationVector2();
+				Dart(npc, BossStyles.PrimeRing, target.Center + out_ * 380f, -out_ * 5f, 40, Damage);
+			}
 		});
 
-		private void Lasers() => Volley(3, 10, 36, (head, aim, wave) => {
-			Vector2 from = Weapon(head, NPCID.PrimeLaser), dir = Toward(from, aim.Center);
-			int half = 2 + wave % 2;
-			for (int i = -half; i <= half; i++)
-				Shot(head, ProjectileID.DeathLaser, from, dir.RotatedBy(i * 0.2f) * 7f, Damage);
+		private void Fling() => Volley(4, 1, 40, (npc, target, turn) => {
+			List<NPC> blades = Blades(npc);
+			if (blades.Count == 0) return;
+			NPC blade = blades[turn % blades.Count];
+			Carry(npc, blade, Toward(blade.Center, target.Center) * 34f, Aim, Run, Aim + Run + Rest, Damage);
 		});
 	}
 }
