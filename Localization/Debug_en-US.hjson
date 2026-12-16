@@ -1,0 +1,10 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			OneKill: {
+				DisplayName: OneKill
+				Tooltip: "Debug: kills anything in one hit"
+			}
+		}
+	}
+}

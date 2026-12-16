@@ -1,0 +1,10 @@
+Mods: {
+	Wispbound: {
+		Items: {
+			OneKill: {
+				DisplayName: OneKill
+				Tooltip: "Depuración: mata cualquier cosa de un golpe"
+			}
+		}
+	}
+}
