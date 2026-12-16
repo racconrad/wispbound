@@ -34,20 +34,20 @@ public class WallBody : ModSystem
 		for (float x = back < 0 ? edge - Flesh : edge; Visible(x, back); x += back * (Flesh - Overlap), column++)
 			// Each column starts at a different height, so the lumps do not line up into stripes.
 			if (x <= Main.screenPosition.X + Main.screenWidth && x + Flesh >= Main.screenPosition.X)
-				Column(texture, x, Margin, Flesh, column * 52, 0.3f, opacity, flip);
+				Column(texture, x, Margin, Flesh, column * 52, 0.3f, opacity, flip, column + 1);
 		// While it dies the front strip is drawn here too, so its burst sections can be left out.
 		if (WallDying.Current(out _, out _)) Column(texture, front, 0, texture.Width, 0, 0f, 1f, flip);
 		else strip();
 	}
 
 	// Like the game's own strip: from above the screen down past its bottom.
-	private static void Column(Texture2D texture, float x, int margin, int width, int shift, float dim, float opacity, SpriteEffects flip) {
+	private static void Column(Texture2D texture, float x, int margin, int width, int shift, float dim, float opacity, SpriteEffects flip, int grain = 0) {
 		int frame = texture.Height / 3, shown = Main.wofDrawFrameIndex / 6 % 3;
 		float top = Main.wofDrawAreaTop + (float)Math.Floor((Main.screenPosition.Y - frame - Main.wofDrawAreaTop) / frame) * frame - shift % frame;
 		float bottom = Main.screenPosition.Y + Main.screenHeight + frame;
 		for (float y = top; y < bottom; y += frame)
 			for (int inside = 0; inside < frame; inside += Slice) {
-				if (WallDying.Gone(y + inside + Slice / 2f)) continue;
+				if (WallDying.Gone(y + inside + Slice / 2f, grain)) continue;
 				Rectangle source = new(margin, shown * frame + inside, width, Math.Min(Slice, frame - inside));
 				Color light = Lighting.GetColor((int)(x + width / 2f) / 16, (int)(y + inside) / 16);
 				Main.spriteBatch.Draw(texture, new Vector2(x, y + inside) - Main.screenPosition, source,

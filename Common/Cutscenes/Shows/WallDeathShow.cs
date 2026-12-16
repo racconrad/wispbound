@@ -10,7 +10,7 @@ namespace Wispbound.Common.Cutscenes.Shows;
 // the souls of light and of dark.
 internal sealed class WallDeathShow(int wall) : CutsceneShow
 {
-	private const int Release = WallDying.Mouth + 20, End = Release + 220;
+	private const int Release = WallDying.Death, End = Release + 220;
 	private static readonly Color Fire = new(255, 120, 40), Meat = new(200, 40, 60);
 	private static readonly Color[] Light = { new(255, 235, 170), new(180, 235, 255) };
 	private static readonly Color[] Dark = { new(170, 70, 230), new(100, 40, 160) };
@@ -30,7 +30,7 @@ internal sealed class WallDeathShow(int wall) : CutsceneShow
 		for (int section = WallDying.Sections; section >= 0; section--) {
 			int when = WallDying.Time(section);
 			if (time == when) Burst(section);
-			else if (time > when - 30 && time < when && time % 4 == 0) Swell(section);
+			else if (time >= when - WallDying.Beat && time < when && time % 6 == 0) Crumble(section);
 		}
 		if (time == Release) Open();
 		if (time > Release && time < End - 60) Souls();
@@ -40,9 +40,14 @@ internal sealed class WallDeathShow(int wall) : CutsceneShow
 	private Vector2 Spot(int section, int side) =>
 		At + new Vector2(Main.rand.NextFloat(-70f, 70f), side * section * WallDying.Section + Main.rand.NextFloat(-50f, 50f));
 
-	private void Swell(int section) {
-		for (int side = -1; side <= 1; side += 2)
-			Dust.NewDustPerfect(Spot(section, side), DustID.Blood, Main.rand.NextVector2Circular(3f, 3f), 0, default, 2f).noGravity = true;
+	private void Crumble(int section) {
+		for (int side = -1; side <= 1; side += 2) {
+			Vector2 at = Spot(section, side);
+			Explode(at, 0.45f);
+			for (int i = 0; i < 6; i++)
+				Dust.NewDust(at - new Vector2(20f), 40, 40, DustID.Blood, Main.rand.NextFloat(-5f, 5f), Main.rand.NextFloat(-6f, 2f), 0, default, 2f);
+		}
+		if (time % 12 == 0) SoundEngine.PlaySound(SoundID.NPCHit8 with { Pitch = -0.4f, Volume = 0.7f }, Main.LocalPlayer.Center);
 	}
 
 	// The outermost section stands for all the wall beyond it.
@@ -51,7 +56,9 @@ internal sealed class WallDeathShow(int wall) : CutsceneShow
 		for (int step = section; step <= far; step++)
 			for (int side = -1; side <= 1; side += 2) {
 				if (step == 0 && side > 0) continue;
-				Explode(Spot(step, side), step == 0 ? 2.2f : 1f);
+				Vector2 at = Spot(step, side);
+				Explode(at, step == 0 ? 2.2f : 1f);
+				Chunks(NPCID.WallofFlesh, at);
 			}
 		VfxShake.At(At, section == 0 ? 18f : 7f, 0.2f, 3000f);
 		SoundEngine.PlaySound(SoundID.Item14 with { Pitch = -0.7f + section * 0.08f }, Main.LocalPlayer.Center);
@@ -70,6 +77,12 @@ internal sealed class WallDeathShow(int wall) : CutsceneShow
 	}
 
 	private void Open() {
+		for (int i = 0; i < 8; i++) {
+			Vector2 at = At + Main.rand.NextVector2Circular(90f, 200f);
+			Explode(at, 1.6f);
+			Chunks(NPCID.WallofFlesh, at);
+		}
+		SoundEngine.PlaySound(SoundID.Item14 with { Pitch = -0.8f }, At);
 		SoundEngine.PlaySound(SoundID.Item122 with { Pitch = -0.6f }, At);
 		VfxShake.At(At, 20f, 0.1f, 3200f);
 		new GlowParticle(At, Vector2.Zero, Color.White, 8f, 36).Emit();

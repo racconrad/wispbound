@@ -24,6 +24,20 @@ internal abstract class CutsceneShow
 
 	protected static float Ramp(int age, int from, int to) => MathHelper.Clamp((age - from) / (float)(to - from), 0f, 1f);
 
+	// Set while a stand-in bursts, so it does not also set off the effects of a real death.
+	internal static bool Staging { get; private set; }
+
+	// The game's own death gore for that creature, thrown wherever asked, from a stand-in that never enters the world.
+	protected static void Chunks(int type, Vector2 at) {
+		NPC stand = new();
+		stand.SetDefaults(type);
+		stand.Center = at;
+		stand.life = 0;
+		Staging = true;
+		stand.HitEffect();
+		Staging = false;
+	}
+
 	// A game item at its own size.
 	protected static void Item(SpriteBatch batch, int type, Vector2 world, float rotation = 0f) {
 		Main.instance.LoadItem(type);

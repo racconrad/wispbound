@@ -16,7 +16,8 @@ namespace Wispbound.Common.Cutscenes;
 public class WallDying : GlobalNPC
 {
 	internal const int Section = 130, Sections = 6;
-	private const int First = 40, Beat = 34;
+	internal const int Beat = 34;
+	private const int First = 40;
 	internal const int Mouth = First + Sections * Beat, Death = Mouth + 90;
 
 	// Ticks since it fell; 0 while it lives. Kept on the mouth alone.
@@ -42,8 +43,13 @@ public class WallDying : GlobalNPC
 	// The tick at which the section this many steps from the mouth bursts.
 	internal static int Time(int section) => First + (Sections - section) * Beat;
 
-	internal static bool Gone(float y) =>
-		Current(out NPC wall, out int age) && age > Time(Math.Min(Sections, (int)(Math.Abs(y - wall.Center.Y) / Section)));
+	// Flesh is eaten away piece by piece through the beat before its section bursts; the mouth's own holds until the end.
+	internal static bool Gone(float y, int column = 0) {
+		if (!Current(out NPC wall, out int age)) return false;
+		int section = Math.Min(Sections, (int)(Math.Abs(y - wall.Center.Y) / Section));
+		if (section == 0) return false;
+		return age > Time(section) - Math.Abs((int)(y / 28f) * 13 + column * 7) % Beat;
+	}
 
 	public override bool CheckDead(NPC npc) {
 		if (npc.type != NPCID.WallofFlesh || age >= Death || !WispboundWorldConfig.Now.WallDeath) return true;

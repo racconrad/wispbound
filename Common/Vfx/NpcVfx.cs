@@ -96,7 +96,7 @@ public sealed class NpcVfx : GlobalNPC
 	}
 
 	public override void HitEffect(NPC npc, NPC.HitInfo hit) {
-		if (Main.dedServ || IsElderMasquerading(npc) || !VfxArt.Visible(npc.Center, 260f)) return;
+		if (Main.dedServ || Cutscenes.CutsceneShow.Staging || IsElderMasquerading(npc) || !VfxArt.Visible(npc.Center, 260f)) return;
 		float radius = Radius(npc);
 		bool boss = MainBoss(npc);
 		VfxStyle style = Style(npc);
