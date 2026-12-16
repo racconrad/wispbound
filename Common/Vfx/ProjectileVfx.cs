@@ -68,7 +68,7 @@ public sealed partial class ProjectileVfx : GlobalProjectile
 		}
 		if (Look(projectile) != null) {
 			DrawWeapon(projectile);
-			DrawSmear(projectile);
+			if (!Ghosted(projectile)) DrawSmear(projectile);
 			return true;
 		}
 		if (VfxProfile.ShouldSuppress(projectile)) return true;
