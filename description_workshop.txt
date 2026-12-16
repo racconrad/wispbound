@@ -1,31 +1,46 @@
 [h1]Wispbound[/h1]
-Spirits wake in your world. An expansion of vanilla Terraria: more things in the world and more ways to grow.
-[b]Beta.[/b]
+An expansion of vanilla Terraria. [b]Beta.[/b] English and Spanish.
 
-[h2]Explore[/h2]
+[h2]Content[/h2]
 [list]
-[*]Sky islands and a sky temple
-[*]Fairy grottoes, hidden sanctuaries and reworked caves
-[*]New nights and weather: Spirit Veil, Blue Moon, Starry Night, Kupala Night, Sky Storm
+[*]6 new boss fights
+[*]More than 370 items: over 140 weapons, 46 accessories and 62 Resonance pieces
+[*]Sky islands, a sky temple, fairy grottoes, hidden sanctuaries and reworked caves
+[*]New nights and weather, biome events and a Moon Priestess who blesses weapons
+[*][b]Resonance[/b]: two different weapon marks on one enemy trigger a reaction
 [/list]
 
-[h2]Fight[/h2]
+[h2]Changes to vanilla Terraria[/h2]
 [list]
-[*]6 new boss fights and 7 elemental Guardians
-[*]New attacks for vanilla bosses
+[*]Vanilla bosses get new attacks. Moon Lord and the mechanical bosses are reworked the most
+[*]Tougher Lunatic Cultist (+75% life, +20% damage) and Moon Lord (+25% life, +45% damage)
+[*]The first mechanical boss you fight has 20% less life
+[*]New death scenes for the Wall of Flesh and Plantera
+[*]Celestial pillars fight back; enemies deal 15% more damage; shield kills only count within 150 tiles
+[*]Reworked weak weapons and blood moon weapons, with extras for swords, spears, maces, whips, ranged and magic
+[*]Mod materials are added to some recipes, including boss summons
+[*]New recipes for 40 accessories that could only be found
+[*]Hostile world on Expert and Master; stronger town NPCs in hardmode
+[*]Most of these can be turned off in the mod configuration
 [/list]
 
-[h2]Grow[/h2]
+[h2]Compatibility[/h2]
 [list]
-[*]More than 300 items: 95 weapons and over 100 accessories
-[*][b]Resonance[/b]: hit an enemy with two different weapon marks to trigger a reaction. The Guide explains it and keeps the codex.
-[*][b]Lunar blessings[/b]: after the Wall of Flesh, the Moon Priestess blesses your weapons
+[*]Requires [b]Luminance[/b]
+[*]Supports Boss Checklist, Census and Munchies
+[*]With Calamity, Fargo's Souls or Infernum, Wispbound turns off its changes to vanilla boss fights. Not tested together
 [/list]
 
-Talk to the Guide and press Help to see your next step.
-Use a new world for the sky islands and the cave changes.
+[h2]Recommendations[/h2]
+[list]
+[*]Start a new world: sky islands and cave changes need it
+[*]Talk to the Guide and press Help to see your next step
+[*]Carry two weapons with different marks and swap between them
+[/list]
 
-Requires [b]Luminance[/b]. English and Spanish.
-Suggestions and bug reports: https://github.com/racconrad/wispbound/issues
+[h2]More information and contact[/h2]
+Read the GitHub page: [url=https://github.com/racconrad/wispbound]github.com/racconrad/wispbound[/url]
+Discord: [b]racconrad[/b]
+Suggestions and bug reports: [url=https://github.com/racconrad/wispbound/issues]GitHub Issues[/url]
 
 Terraria, its art, its sounds and its names belong to Re-Logic. Wispbound is an unofficial fan mod.

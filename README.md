@@ -169,7 +169,7 @@ For the sky islands and the cave changes, yes.
 
 ## License
 
-Copyright (C) 2026 randly. Wispbound is free software under the
+Copyright (C) 2026 racconrad. Wispbound is free software under the
 [GNU General Public License, version 2.0](LICENSE).
 
 ## Notice
