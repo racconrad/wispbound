@@ -2,7 +2,7 @@
 
 ![Wispbound](.github/readme/banner.png)
 
-*Spirits wake in your world.* Beta, version 0.100.
+*Spirits wake in your world.* Beta, version 0.123.
 
 Wispbound is an expansion of vanilla Terraria. It widens parts of the game and fills gaps in the normal
 progression: more things in the world and more ways to grow, on top of the ones you already know.
