@@ -15,6 +15,8 @@ internal sealed class RiteShow : CutsceneShow
 
 	protected override int Life => LunarRite.Wait + 30;
 
+	public override float Gloom => Ramp(Age, 0, Meet) * (1f - Ramp(Age, LunarRite.Wait, Life));
+
 	private Vector2 Apex => At - new Vector2(0f, 150f);
 
 	private Vector2 Where(int i) {
@@ -34,7 +36,7 @@ internal sealed class RiteShow : CutsceneShow
 		if (Age < Meet) Trail();
 		else if (Age == Meet) Fire();
 		else if (Age % 4 == 0) {
-			BeamParticle.Spawn(Apex, Apex - new Vector2(Main.rand.NextFloat(-30f, 30f), 1600f), Pillars.All[Age / 4 % 4].Color, 14);
+			ColumnParticle.Spawn(Apex, Pillars.All[Age / 4 % 4].Color, 18f, 16, Main.rand.NextFloat(-0.02f, 0.02f));
 			VfxShake.At(At, 4f);
 		}
 	}
@@ -57,7 +59,7 @@ internal sealed class RiteShow : CutsceneShow
 		VfxShake.At(At, 12f, 0.2f, 2400f);
 		new GlowParticle(Apex, Vector2.Zero, Color.White, 4f, 18).Emit();
 		for (int i = 0; i < 4; i++) {
-			BeamParticle.Spawn(Apex + new Vector2(i * 8f - 12f, 0f), Apex + new Vector2(i * 40f - 60f, -1600f), Pillars.All[i].Color, 50);
+			ColumnParticle.Spawn(Apex + new Vector2(i * 8f - 12f, 0f), Pillars.All[i].Color, 34f, 60, i * 0.03f - 0.045f);
 			new RingParticle(Apex, Pillars.All[i].Color, 10f, 120f + i * 60f, 30 + i * 4).Emit();
 		}
 	}

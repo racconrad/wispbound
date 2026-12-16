@@ -44,5 +44,7 @@ internal sealed partial class FallShow(int pillar) : CutsceneShow
 		VfxShake.At(At, 10f, 0.2f, 2200f);
 		new GlowParticle(At, Vector2.Zero, Color.White, 3f, 14).Emit();
 		new RingParticle(At, Tone, 10f, 300f, 34).Emit();
+		// The pillar's light, standing over the place until its fragment leaves.
+		ColumnParticle.Spawn(At, Tone, 70f, Climb + 30);
 	}
 }

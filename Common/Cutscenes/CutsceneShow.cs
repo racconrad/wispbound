@@ -14,6 +14,9 @@ internal abstract class CutsceneShow
 	public virtual bool Done => Age >= Life;
 	protected virtual int Life => 1;
 
+	// How far this moment darkens the sky, 0 to 1.
+	public virtual float Gloom => 0f;
+
 	public virtual void Update() { }
 
 	// The batch is already placed in the world.

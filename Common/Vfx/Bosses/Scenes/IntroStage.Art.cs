@@ -28,6 +28,15 @@ internal sealed partial class IntroStage
 			Art(name, from + along * d, along.ToRotation() + MathHelper.PiOver2, alpha);
 	}
 
+	// Blocks of the Wall itself, laid along one edge of the screen.
+	public void Flesh(Vector2 middle, float rotation, Vector2 along, float length) {
+		Texture2D texture = Vanilla("WallOfFlesh");
+		// without the sheet's clear margin, so the blocks touch
+		Rectangle frame = new(40, 0, texture.Width - 40, texture.Height / 3);
+		for (float d = -length - frame.Height; d < length + frame.Height; d += frame.Height)
+			batch.Draw(texture, middle + along * d, frame, Color.White * Fade, rotation, frame.Size() * 0.5f, 1f, SpriteEffects.None, 0f);
+	}
+
 	// A soft band of light, only ever as an accent behind real art.
 	public void Beam(Vector2 from, Vector2 to, float width, Color tint, float alpha = 1f) =>
 		VfxArt.Line(batch, from, to, tint, width, alpha * Fade);

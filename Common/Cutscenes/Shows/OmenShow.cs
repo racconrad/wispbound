@@ -70,6 +70,10 @@ internal sealed class OmenShow : CutsceneShow
 	private void Tremble() {
 		float rage = Ramp(Age, Meet, Hush);
 		if (Age % 10 == 0) VfxShake.At(Main.LocalPlayer.Center, 2f + 7f * rage);
+		if (Age % 20 == 0) {
+			Vector2 foot = At + new Vector2(Main.rand.NextFloat(-700f, 700f), 600f);
+			ColumnParticle.Spawn(foot, Pillars.All[Main.rand.Next(4)].Color, 8f + 18f * rage, 36);
+		}
 		if (Age % 45 == 0) {
 			new RingParticle(At, Lid, 40f, 520f, 45, 0f, new Vector2(1f, 0.5f)).Emit();
 			SoundEngine.PlaySound(SoundID.Zombie92 with { Pitch = -0.9f, Volume = 0.3f + 0.5f * rage }, At);
@@ -108,5 +112,9 @@ internal sealed class OmenShow : CutsceneShow
 		new GlowParticle(centre, Vector2.Zero, Color.White, 6f, 24).Emit();
 		new RingParticle(centre, Color.White, 10f, 900f, 40).Emit();
 		new RingParticle(centre, Lid, 10f, 640f, 50).Emit();
+		new RingParticle(centre, Lid, 20f, 1300f, 70).Emit();
+		ColumnParticle.Spawn(centre + new Vector2(0f, 900f), Lid, 140f, 100);
+		for (int i = 0; i < 80; i++)
+			new SparkParticle(centre, Main.rand.NextVector2Circular(18f, 18f), i % 2 == 0 ? Lid : Color.White, 1.3f, 70, 0.96f).Emit();
 	}
 }

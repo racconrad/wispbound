@@ -111,21 +111,4 @@ internal static partial class IntroScenes
 			s.Proj(ProjectileID.SnowBallFriendly, new Vector2((IntroStage.Seed(i) * Main.screenWidth + s.T * 5f) % Main.screenWidth,
 				(IntroStage.Seed(i + 99) * Main.screenHeight + s.T * 3f) % Main.screenHeight), s.T * 0.1f + i, 0.75f);
 	}
-
-	// Out of one side its eyes open and take aim, with the hungry straining beside them.
-	public static void WallOfFlesh(IntroStage s) {
-		float edge = MathHelper.Lerp(-120f, s.Boss.X - 190f, s.P(5, 65));
-		for (int i = 0; i < 14; i++)
-			s.Npc(NPCID.TheHungryII, new Vector2(edge - 90f + MathF.Sin(s.T * 0.12f + i) * 30f, (i + 0.5f) * Main.screenHeight / 14f), 0f, 1f, s.T / 6 + i, true);
-		for (int side = -1; side <= 1; side += 2) {
-			Vector2 eye = new(edge, s.Boss.Y + side * 190f);
-			s.Glow(eye, 150f, new Color(255, 60, 90), s.P(20, 60));
-			s.Npc(NPCID.WallofFleshEye, eye, 0f, 1f, 0, true);
-			if (s.T <= 72) continue;
-			Vector2 aim = (s.Player - eye).SafeNormalize(Vector2.UnitX);
-			s.Beam(eye, eye + aim * 900f, 40f, new Color(255, 60, 90), 1f - s.P(95, 110));
-			for (int k = 0; k < 7; k++)
-				s.Proj(ProjectileID.EyeLaser, eye + aim * ((s.T - 72) * 22f - k * 90f), aim.ToRotation() + MathHelper.PiOver2, (s.T - 72) * 22f > k * 90f ? 1f : 0f);
-		}
-	}
 }

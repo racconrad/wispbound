@@ -7,10 +7,11 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Common.Cutscenes.Shows;
 using Wispbound.Common.Net;
+using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Cutscenes;
 
-internal enum Scene : byte { Flesh, Rite, Arrive, Fall }
+internal enum Scene : byte { Flesh, Rite, Arrive, Fall, WallDeath, LordDeath }
 
 /// <summary>Plays the summoning scenes on every screen.</summary>
 public class CutsceneSystem : ModSystem
@@ -27,14 +28,27 @@ public class CutsceneSystem : ModSystem
 			packet.Send();
 			return;
 		}
+		if (!Effects.Scenes) return;
 		CutsceneShow show = scene switch {
 			Scene.Flesh => new FleshShow(),
 			Scene.Rite => new RiteShow(),
 			Scene.Arrive => new ArriveShow(pillar),
+			Scene.WallDeath => new WallDeathShow(pillar),
+			Scene.LordDeath => new LordDeathShow(pillar),
 			_ => new FallShow(pillar),
 		};
 		show.At = at;
 		shows.Add(show);
+	}
+
+	// The Moon Lord's death is the game's own and every client watches it, so it needs no message.
+	private static void LordDying() {
+		int core = NPC.FindFirstNPC(NPCID.MoonLordCore);
+		if (core >= 0 && Main.npc[core].ai[0] == 2f && !shows.Exists(s => s is LordDeathShow)) Play(Scene.LordDeath, Main.npc[core].Center, core);
+	}
+
+	private static void WallFalling() {
+		if (WallDying.Current(out NPC wall, out _) && !shows.Exists(s => s is WallDeathShow)) Play(Scene.WallDeath, wall.Center, wall.whoAmI);
 	}
 
 	internal static void Read(BinaryReader reader) => Play((Scene)reader.ReadByte(), reader.ReadVector2(), reader.ReadByte());
@@ -44,7 +58,9 @@ public class CutsceneSystem : ModSystem
 	public override void PostUpdateEverything() {
 		if (Main.dedServ) return;
 		// The countdown is the game's own and every client has it, so the omen needs no message.
-		if (OmenShow.Due && !shows.Exists(s => s is OmenShow)) shows.Add(new OmenShow());
+		LordDying();
+		WallFalling();
+		if (Effects.Scenes && OmenShow.Due && !shows.Exists(s => s is OmenShow)) shows.Add(new OmenShow());
 		for (int i = shows.Count - 1; i >= 0; i--) {
 			shows[i].Update();
 			shows[i].Age++;
@@ -63,6 +79,9 @@ public class CutsceneSystem : ModSystem
 
 	public override void ModifySunLightColor(ref Color tileColor, ref Color backgroundColor) {
 		float depth = OmenShow.Depth;
+		// Only the sky of those who are there to see it darkens.
+		foreach (CutsceneShow show in shows)
+			if (Main.LocalPlayer.DistanceSQ(show.At) < 4000f * 4000f) depth = MathHelper.Max(depth, show.Gloom);
 		if (depth <= 0f) return;
 		tileColor = Color.Lerp(tileColor, tileColor.MultiplyRGB(Dread), depth);
 		backgroundColor = Color.Lerp(backgroundColor, backgroundColor.MultiplyRGB(Dread), depth);
