@@ -8,6 +8,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Wispbound.Common.Town.Routines;
+using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Town;
 
@@ -33,7 +34,7 @@ public class TownInteractions : GlobalNPC
 	public override void SetDefaults(NPC npc) => wait = Main.rand.Next(300, 1500);
 
 	public override void PostAI(NPC npc) {
-		if (!Neighbours.TryGet(npc.type, out Neighbour who)) return;
+		if (!WispboundWorldConfig.Now.TownBehaviour || !Neighbours.TryGet(npc.type, out Neighbour who)) return;
 		if (lineTime > 0) lineTime--;
 		// Anything that gets them moving ends the moment.
 		if (!Idle(npc)) act = 0;

@@ -3,6 +3,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Common.Vfx.Bosses;
 using Wispbound.Content.NPCs.Boss;
+using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Vanilla.Bosses;
 
@@ -30,6 +31,7 @@ public sealed class BossIntroGrace : GlobalNPC
 	}
 
 	public static bool Covers(Player player) {
+		if (!WispboundWorldConfig.Now.BossGrace) return false;
 		foreach (NPC npc in Main.ActiveNPCs)
 			if (npc.TryGetGlobalNPC(out BossIntroGrace grace) && grace.left > 0 && player.Distance(npc.Center) < Range)
 				return true;

@@ -1,6 +1,110 @@
 Mods: {
 	Wispbound: {
 		Configs: {
+			WispboundWorldConfig: {
+				DisplayName: "World rules"
+				Headers: {
+					Weapons: "Weapons"
+					Bosses: "Bosses"
+					World: "World"
+				}
+				Swords: {
+					Label: "Sword combo"
+					Tooltip: "Third cut is a finisher and swings knock down small shots."
+				}
+				Spears: {
+					Label: "Spear point and lunge"
+					Tooltip: "Point hits, armour piercing and the right button lunge."
+				}
+				Maces: {
+					Label: "Mace spin levels"
+					Tooltip: "Spin builds reach and damage, with a bonus effect on a full throw."
+				}
+				Ranged: {
+					Label: "Ranged extras"
+					Tooltip: "Automatic reload, drawn bows and heat."
+				}
+				Magic: {
+					Label: "Magic extras"
+					Tooltip: "Charged staves, heavier tomes and casting heat."
+				}
+				Whips: {
+					Label: "Focused lash"
+					Tooltip: "Right button lash on a single target, and whip elements."
+				}
+				Resonance: {
+					Label: "Resonance"
+					Tooltip: "Weapon marks and their reactions."
+				}
+				WeaponReworks: {
+					Label: "Weak weapon reworks"
+					Tooltip: "New behaviour and more damage for weapons hardly anyone uses."
+				}
+				BossAttacks: {
+					Label: "New boss attacks"
+					Tooltip: "Extra attacks of the game's bosses, including the Golem phases."
+				}
+				BossToughness: {
+					Label: "Tougher bosses"
+					Tooltip: "Stronger Lunatic Cultist, Moon Lord and Golem in its sanctum. Applies to bosses summoned afterwards."
+				}
+				WallDeath: {
+					Label: "Wall of Flesh death"
+					Tooltip: "The Wall bursts section by section before it dies."
+				}
+				HostileWorld: {
+					Label: "Hostile world"
+					Tooltip: "On Expert and Master: agitation, packs, the stalker, restless nights and dangers of the land. Never during a boss or inside a town."
+				}
+				PillarSiege: {
+					Label: "Harder pillars"
+					Tooltip: "Pillar attacks, extra damage and spawns, and shields that only count with a player nearby."
+				}
+				LunarSkip: {
+					Label: "Lunar skip"
+					Tooltip: "The relic at spawn that skips the wait for the Moon Lord."
+				}
+				UnderworldBridges: {
+					Label: "Underworld bridges"
+					Tooltip: "Bridge fragments in newly created worlds."
+				}
+				BossGrace: {
+					Label: "Boss entrance grace"
+					Tooltip: "Nothing can hurt you while a boss is arriving."
+				}
+				BiomeEvents: {
+					Label: "Biome events"
+					Tooltip: "Rare random events in each biome, with more enemies and hazards."
+				}
+				LunarNights: {
+					Label: "Lunar nights"
+					Tooltip: "Blue Moon, Starry Night and the creatures of the night."
+				}
+				TownBehaviour: {
+					Label: "Town behaviour"
+					Tooltip: "Daily routines, spacing and behaviour of town NPCs."
+				}
+				TownStrength: {
+					Label: "Stronger townsfolk"
+					Tooltip: "In hardmode town NPCs attack harder and faster and are tougher."
+				}
+				RareSlimes: {
+					Label: "Rare slimes"
+					Tooltip: "The mod's rare spiked slimes."
+				}
+				AccessoryRecipes: {
+					Label: "Accessory recipes"
+					Tooltip: "Recipes for accessories that could only be found."
+				}
+				BloodWeapons: {
+					Label: "Blood moon weapons and foes"
+					Tooltip: "Stronger blood moon weapons with new attacks, and tougher enemies that drop them."
+				}
+				RecipeGates: {
+					Label: "Recipe materials"
+					Tooltip: "Mod materials added to some of the game's recipes."
+				}
+			}
 			WispboundClientConfig: {
 				DisplayName: "Visual options"
 				Headers: {
@@ -27,6 +131,22 @@ Mods: {
 				BossAttackCamera: {
 					Label: "Boss attack camera"
 					Tooltip: "The camera leans toward a nearby boss while it prepares an attack."
+				}
+				SceneEffects: {
+					Label: "Summoning and death scenes"
+					Tooltip: "Scenes of summonings, boss deaths and the lunar omen."
+				}
+				WeaponEffects: {
+					Label: "Weapon effects"
+					Tooltip: "Sword crescents, mace trails and their sparks."
+				}
+				UseAnimations: {
+					Label: "Weapon use animations"
+					Tooltip: "Recoil, muzzle flashes and the flourish of each weapon family."
+				}
+				MoonLighting: {
+					Label: "Moonlit nights"
+					Tooltip: "Night brightness follows the moon phase. Light only."
 				}
 				PriestessPortrait: {
 					Label: "Priestess portrait"

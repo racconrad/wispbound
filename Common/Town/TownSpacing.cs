@@ -3,6 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Common.Town.Routines;
+using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Town;
 
@@ -14,7 +15,7 @@ public class TownSpacing : GlobalNPC
 	public override bool AppliesToEntity(NPC npc, bool lateInstantiation) => lateInstantiation && npc.townNPC && npc.type != NPCID.OldMan;
 
 	public override void PostAI(NPC npc) {
-		if (Main.netMode == NetmodeID.MultiplayerClient || npc.ai[0] != 0f || npc.velocity.Y != 0f || !Free(npc)) return;
+		if (!WispboundWorldConfig.Now.TownBehaviour || Main.netMode == NetmodeID.MultiplayerClient || npc.ai[0] != 0f || npc.velocity.Y != 0f || !Free(npc)) return;
 		foreach (NPC other in Main.ActiveNPCs) {
 			// The one with the higher index moves, so they never chase each other.
 			if (other.whoAmI >= npc.whoAmI || !other.townNPC || Math.Abs(other.Bottom.Y - npc.Bottom.Y) > 16f

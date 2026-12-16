@@ -6,6 +6,7 @@ using Terraria.GameContent.UI;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
+using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Town.Routines;
 
@@ -40,6 +41,12 @@ public class TownRoutine : GlobalNPC
 	public override bool PreAI(NPC npc) {
 		if (!Neighbours.TryGet(npc.type, out _)) return true;
 		bool host = Main.netMode != NetmodeID.MultiplayerClient;
+		if (!WispboundWorldConfig.Now.TownBehaviour) {
+			if (host && current >= 0) Stop(npc);
+			Release(npc);
+			Lean(npc, false);
+			return true;
+		}
 		if (host) {
 			if (current < 0 && --wait <= 0) Start(npc);
 			else if (current >= 0 && Interrupted(npc)) Stop(npc);

@@ -24,6 +24,10 @@ public class WispboundClientConfig : ModConfig
 	[DefaultValue(true)]
 	public bool BossAttackCamera;
 
+	// Summonings, boss deaths and the omen.
+	[DefaultValue(true)]
+	public bool SceneEffects;
+
 	[Header("Town")]
 	[DefaultValue(true)]
 	public bool PriestessPortrait;
@@ -47,6 +51,18 @@ public class WispboundClientConfig : ModConfig
 	[DefaultValue(true)]
 	public bool ScreenFilters;
 
+	// Sword crescents, mace trails and their sparks.
+	[DefaultValue(true)]
+	public bool WeaponEffects;
+
+	// The motion and flourish of using a weapon.
+	[DefaultValue(true)]
+	public bool UseAnimations;
+
+	// The night's brightness follows the moon.
+	[DefaultValue(true)]
+	public bool MoonLighting;
+
 	public override void OnChanged() => Effects.Refresh(this);
 }
 
@@ -57,12 +73,20 @@ public static class Effects
 	public static bool ScreenShake { get; private set; } = true;
 	public static bool Ambient { get; private set; } = true;
 	public static bool Filters { get; private set; } = true;
+	public static bool Scenes { get; private set; } = true;
+	public static bool Weapons { get; private set; } = true;
+	public static bool UseAnimations { get; private set; } = true;
+	public static bool MoonLight { get; private set; } = true;
 
 	internal static void Refresh(WispboundClientConfig config) {
 		ParticleAmount = config.ParticleAmount;
 		ScreenShake = config.ScreenShake;
 		Ambient = config.AmbientEffects;
 		Filters = config.ScreenFilters;
+		Scenes = config.SceneEffects;
+		Weapons = config.WeaponEffects;
+		UseAnimations = config.UseAnimations;
+		MoonLight = config.MoonLighting;
 	}
 
 	// True when a new particle may be made at the chosen amount.

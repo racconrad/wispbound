@@ -13,6 +13,7 @@ using Wispbound.Common.Vfx;
 using Wispbound.Common.Vfx.Kit;
 using Wispbound.Content.Projectiles.VanillaBoss;
 using Wispbound.Common.Vanilla.Bosses;
+using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Moon;
 
@@ -31,7 +32,7 @@ public class NightFoes : GlobalNPC
 		&& !npc.SpawnedFromStatue && npc.aiStyle != NPCAIStyleID.Worm && npc.position.Y < Main.worldSurface * 16.0;
 
 	public override void OnSpawn(NPC npc, IEntitySource source) {
-		if (Main.dayTime || source is EntitySource_Parent || !Common(npc)) return;
+		if (!WispboundWorldConfig.Now.LunarNights || Main.dayTime || source is EntitySource_Parent || !Common(npc)) return;
 		moonlit = BlueMoon.Active;
 		blessed = Main.hardMode && NPC.downedMechBossAny && Main.rand.NextBool(moonlit ? BlueBlessedOdds : BlessedOdds);
 		if (!moonlit && !blessed) return;

@@ -8,6 +8,7 @@ using Terraria.ModLoader.IO;
 using Wispbound.Common.Systems.Temple;
 using Wispbound.Common.Vfx.Kit;
 using Wispbound.Content.Projectiles.VanillaBoss;
+using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Vanilla.Bosses.Golem;
 
@@ -30,7 +31,7 @@ public sealed class GolemUnion : GlobalNPC
 
 	public override bool PreAI(NPC npc) {
 		NPC body = GolemPhases.Body;
-		if (body == null || !GolemPhases.HeadFree)
+		if (body == null || !GolemPhases.HeadFree || !WispboundWorldConfig.Now.BossAttacks)
 			return true;
 		if (npc.type == NPCID.GolemHeadFree) {
 			if (!Joining(body))

@@ -1,6 +1,110 @@
 Mods: {
 	Wispbound: {
 		Configs: {
+			WispboundWorldConfig: {
+				DisplayName: "Reglas del mundo"
+				Headers: {
+					Weapons: "Armas"
+					Bosses: "Jefes"
+					World: "Mundo"
+				}
+				Swords: {
+					Label: "Combo de espadas"
+					Tooltip: "El tercer corte es un remate y los tajos derriban proyectiles pequeños."
+				}
+				Spears: {
+					Label: "Punta y embestida de lanzas"
+					Tooltip: "Golpe de punta, perforación y embestida con clic derecho."
+				}
+				Maces: {
+					Label: "Niveles de giro de mazas"
+					Tooltip: "El giro aumenta alcance y daño, con un efecto extra al lanzar cargada."
+				}
+				Ranged: {
+					Label: "Extras a distancia"
+					Tooltip: "Recarga automática, arcos tensados y calor."
+				}
+				Magic: {
+					Label: "Extras de magia"
+					Tooltip: "Báculos cargados, tomos más pesados y calor al lanzar."
+				}
+				Whips: {
+					Label: "Latigazo concentrado"
+					Tooltip: "Clic derecho contra un solo objetivo y elementos de los látigos."
+				}
+				Resonance: {
+					Label: "Resonancia"
+					Tooltip: "Marcas de las armas y sus reacciones."
+				}
+				WeaponReworks: {
+					Label: "Rework de armas débiles"
+					Tooltip: "Comportamiento nuevo y más daño para armas que casi nadie usa."
+				}
+				BossAttacks: {
+					Label: "Ataques nuevos de jefes"
+					Tooltip: "Ataques añadidos a los jefes del juego, incluidas las fases del Gólem."
+				}
+				BossToughness: {
+					Label: "Jefes más resistentes"
+					Tooltip: "Cultista, Moon Lord y Gólem en su santuario más fuertes. Vale para los jefes invocados después."
+				}
+				WallDeath: {
+					Label: "Muerte de la Muralla de Carne"
+					Tooltip: "La Muralla explota por secciones antes de morir."
+				}
+				HostileWorld: {
+					Label: "Mundo hostil"
+					Tooltip: "En Experto y Maestro: agitación, manadas, acechador, noches inquietas y peligros del entorno. Nunca durante un jefe ni dentro de un pueblo."
+				}
+				PillarSiege: {
+					Label: "Pilares más difíciles"
+					Tooltip: "Ataques de los pilares, más daño y enemigos, y escudos que solo cuentan con un jugador cerca."
+				}
+				LunarSkip: {
+					Label: "Salto lunar"
+					Tooltip: "La reliquia del punto de aparición que salta la espera de Moon Lord."
+				}
+				UnderworldBridges: {
+					Label: "Puentes del inframundo"
+					Tooltip: "Fragmentos de puente en los mundos nuevos."
+				}
+				BossGrace: {
+					Label: "Gracia al entrar un jefe"
+					Tooltip: "Nada puede dañarte mientras un jefe está llegando."
+				}
+				BiomeEvents: {
+					Label: "Eventos de bioma"
+					Tooltip: "Sucesos raros y aleatorios en cada bioma, con más enemigos y peligros."
+				}
+				LunarNights: {
+					Label: "Noches lunares"
+					Tooltip: "Luna Azul, Noche de Estrellas y las criaturas de la noche."
+				}
+				TownBehaviour: {
+					Label: "Conducta del pueblo"
+					Tooltip: "Rutinas, separación y comportamiento de los NPC del pueblo."
+				}
+				TownStrength: {
+					Label: "Pueblo más fuerte"
+					Tooltip: "En modo difícil los NPC del pueblo atacan más fuerte y rápido y aguantan más."
+				}
+				RareSlimes: {
+					Label: "Slimes raros"
+					Tooltip: "Los slimes raros con púas del mod."
+				}
+				AccessoryRecipes: {
+					Label: "Recetas de accesorios"
+					Tooltip: "Recetas para accesorios que solo se podían encontrar."
+				}
+				BloodWeapons: {
+					Label: "Armas y enemigos de luna de sangre"
+					Tooltip: "Armas de luna de sangre más fuertes y con ataques nuevos, y los enemigos que las sueltan más duros."
+				}
+				RecipeGates: {
+					Label: "Materiales en recetas"
+					Tooltip: "Materiales del mod añadidos a algunas recetas del juego."
+				}
+			}
 			WispboundClientConfig: {
 				DisplayName: "Opciones visuales"
 				Headers: {
@@ -27,6 +131,22 @@ Mods: {
 				BossAttackCamera: {
 					Label: "Cámara hacia el jefe"
 					Tooltip: "La cámara se inclina hacia un jefe cercano mientras prepara un ataque."
+				}
+				SceneEffects: {
+					Label: "Escenas de invocación y muerte"
+					Tooltip: "Escenas de invocaciones, muertes de jefes y el presagio lunar."
+				}
+				WeaponEffects: {
+					Label: "Efectos de armas"
+					Tooltip: "Estelas de espadas y mazas y sus chispas."
+				}
+				UseAnimations: {
+					Label: "Animaciones al usar armas"
+					Tooltip: "Retroceso, fogonazos y el gesto propio de cada familia de armas."
+				}
+				MoonLighting: {
+					Label: "Noches según la luna"
+					Tooltip: "El brillo de la noche sigue la fase lunar. Solo cambia la luz."
 				}
 				PriestessPortrait: {
 					Label: "Retrato de la Sacerdotisa"

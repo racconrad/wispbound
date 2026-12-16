@@ -42,7 +42,7 @@ public class BlueMoon : ModSystem
 		wasDay = Main.dayTime;
 		// It yields to any other night that takes the sky.
 		if (Main.dayTime || Main.bloodMoon || Main.pumpkinMoon || Main.snowMoon) Set(false);
-		else if (dusk && !SpiritVeilSystem.VeilActive && !EventSystem.Busy) {
+		else if (dusk && WispboundWorldConfig.Now.LunarNights && !SpiritVeilSystem.VeilActive && !EventSystem.Busy) {
 			if (Main.moonPhase != 4 && Ready() && Main.rand.NextBool(Odds)) Set(true);
 			else if (Main.rand.NextBool(StarOdds)) StarNight.Set(true);
 		}

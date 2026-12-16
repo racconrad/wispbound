@@ -2,6 +2,7 @@ using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Vanilla.Bosses;
 
@@ -15,6 +16,7 @@ public class EndgameToughness : GlobalNPC
 		entity.type is NPCID.MoonLordCore or NPCID.MoonLordHand or NPCID.MoonLordHead or NPCID.CultistBoss;
 
 	public override void SetDefaults(NPC entity) {
+		if (!WispboundWorldConfig.Now.BossToughness) return;
 		bool cultist = entity.type == NPCID.CultistBoss;
 		entity.lifeMax = (int)(entity.lifeMax * (cultist ? 1.75f : 1.25f));
 		entity.defense += cultist ? 8 : 16;

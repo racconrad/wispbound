@@ -6,6 +6,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Wispbound.Content.NPCs.Town;
+using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Town;
 
@@ -28,7 +29,7 @@ public class TownHomeless : GlobalNPC
 		&& npc.type != ModContent.NPCType<MoonPriestess>();
 
 	public override void PostAI(NPC npc) {
-		if (Main.netMode == NetmodeID.MultiplayerClient) return;
+		if (!WispboundWorldConfig.Now.TownBehaviour || Main.netMode == NetmodeID.MultiplayerClient) return;
 		if (Main.dayTime || !npc.homeless) {
 			decided = false;
 			return;

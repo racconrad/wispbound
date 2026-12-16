@@ -6,6 +6,7 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.Graphics.CameraModifiers;
 using Terraria.ID;
+using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Vanilla.Bosses
 {
@@ -19,7 +20,7 @@ namespace Wispbound.Common.Vanilla.Bosses
 
 		public override void PostAI(NPC npc) {
 			base.PostAI(npc);
-			if (Main.dedServ) return;
+			if (Main.dedServ || !WispboundWorldConfig.Now.BossAttacks) return;
 			for (int i = Trail - 1; i > 0; i--) trail[i] = trail[i - 1];
 			trail[0] = Math.Abs(npc.velocity.Y) > 9f ? npc.Center : Vector2.Zero;
 			if (Math.Abs(npc.velocity.Y) > 9f && Main.rand.NextBool(2)) {

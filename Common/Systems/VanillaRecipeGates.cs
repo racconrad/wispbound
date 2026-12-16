@@ -5,6 +5,7 @@ using Wispbound.Content.Items;
 using Wispbound.Content.Items.Materials.Guardians;
 using Wispbound.Content.Items.Sky;
 using Wispbound.Content.Items.Fae.Unseelie;
+using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Systems;
 
@@ -12,6 +13,7 @@ namespace Wispbound.Common.Systems;
 public class VanillaRecipeGates : ModSystem
 {
 	public override void PostAddRecipes() {
+		if (!WispboundWorldConfig.Now.RecipeGates) return;
 		for (int i = 0; i < Recipe.numRecipes; i++) {
 			Recipe recipe = Main.recipe[i];
 			if (recipe.Mod != null)

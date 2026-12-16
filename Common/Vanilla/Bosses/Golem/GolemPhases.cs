@@ -2,6 +2,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Vanilla.Bosses.Golem;
 
@@ -31,6 +32,7 @@ public sealed class GolemPhases : GlobalNPC
 		&& body.life >= body.lifeMax;
 
 	public override void PostAI(NPC npc) {
+		if (!WispboundWorldConfig.Now.BossAttacks) return;
 		NPC body = npc.type == NPCID.Golem ? npc : Body;
 		if (npc.type == NPCID.Golem)
 			age++;

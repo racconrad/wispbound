@@ -6,15 +6,6 @@ Mods: {
 			Stirred75: "Algo en todas partes sabe dónde estás."
 			Restless: "La noche cae turbia. Cierra bien las puertas."
 		}
-		Configs: {
-			WispboundWorldConfig: {
-				DisplayName: "Reglas del mundo"
-				HostileWorld: {
-					Label: "Mundo hostil"
-					Tooltip: "En Experto y Maestro: agitación, manadas, acechador, noches inquietas y peligros del entorno. Nunca durante un jefe ni dentro de un pueblo."
-				}
-			}
-		}
 		NPCs: {
 			Stalker.DisplayName: Acechador
 			BrutishZombie.DisplayName: Zombi embrutecido

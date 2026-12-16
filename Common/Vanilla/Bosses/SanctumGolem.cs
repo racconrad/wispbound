@@ -2,6 +2,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Common.Systems.Structures;
+using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Vanilla.Bosses;
 
@@ -11,7 +12,7 @@ public class SanctumGolem : GlobalNPC
 	public override bool AppliesToEntity(NPC npc, bool lateInstantiation) => npc.type is NPCID.Golem or NPCID.GolemHead
 		or NPCID.GolemHeadFree or NPCID.GolemFistLeft or NPCID.GolemFistRight;
 
-	private static bool Home(NPC npc) => StructureRooms.At(npc.Center) == RoomKind.Sanctum;
+	private static bool Home(NPC npc) => WispboundWorldConfig.Now.BossToughness && StructureRooms.At(npc.Center) == RoomKind.Sanctum;
 
 	public override void ModifyIncomingHit(NPC npc, ref NPC.HitModifiers modifiers) {
 		if (Home(npc))

@@ -4,6 +4,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Content.Projectiles.VanillaBoss;
+using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Vanilla.Bosses
 {
@@ -37,7 +38,7 @@ namespace Wispbound.Common.Vanilla.Bosses
 		public override void PostAI(NPC npc) {
 			bool vanilla = vanillaRan;
 			vanillaRan = false;
-			if (!vanilla) return;
+			if (!vanilla || !WispboundWorldConfig.Now.BossAttacks) return;
 			if (Main.netMode == NetmodeID.MultiplayerClient) return;
 			Player target = Pick(npc);
 			if (target == null || target.dead || Vector2.DistanceSquared(npc.Center, target.Center) > 2400f * 2400f || !CanAttack(npc)) return;
