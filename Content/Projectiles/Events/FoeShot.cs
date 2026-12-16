@@ -9,7 +9,7 @@ namespace Wispbound.Content.Projectiles.Events;
 // How a soldier's shot behaves once its warning ends.
 public enum Flight : byte
 {
-	Straight, Arc, Homing, Boomerang, Bouncer, Ricochet, Mine, Plant, Gift, Pop, Cluster, Roller, Drift, Track, Wave, Chill, Warp, Big
+	Straight, Arc, Homing, Boomerang, Bouncer, Ricochet, Mine, Plant, Gift, Pop, Cluster, Roller, Drift, Track, Wave, Chill, Warp, Big, Ember
 }
 
 // A shot of an event's soldiers: it waits where it appears, then moves its own way. No guide lines.
@@ -51,9 +51,9 @@ public partial class FoeShot : ModProjectile
 			if (Kind == Flight.Track) Projectile.Center = Vector2.Lerp(Projectile.Center, Prey.Center - new Vector2(0f, 260f), 0.08f);
 			return;
 		}
-		Projectile.tileCollide = Kind is Flight.Bouncer or Flight.Ricochet or Flight.Plant or Flight.Gift or Flight.Cluster or Flight.Roller;
+		Projectile.tileCollide = Kind is Flight.Bouncer or Flight.Ricochet or Flight.Plant or Flight.Gift or Flight.Cluster or Flight.Roller or Flight.Ember;
 		switch (Kind) {
-			case Flight.Arc or Flight.Bouncer or Flight.Plant or Flight.Gift or Flight.Cluster or Flight.Roller:
+			case Flight.Arc or Flight.Bouncer or Flight.Plant or Flight.Gift or Flight.Cluster or Flight.Roller or Flight.Ember:
 				Projectile.velocity.Y = Math.Min(14f, Projectile.velocity.Y + 0.2f);
 				if (Kind == Flight.Roller && Projectile.scale < 2.6f) Grow(Projectile.scale + 0.012f);
 				break;
@@ -129,6 +129,7 @@ public partial class FoeShot : ModProjectile
 		// The anchor breaks into splinters; a present bursts when its time is up.
 		if (Kind == Flight.Cluster) Scatter(ProjectileID.CannonballHostile, 4);
 		if (Kind == Flight.Gift) Scatter(ProjectileID.BulletSnowman, 6);
+		if (Kind == Flight.Ember) Scatter(ProjectileID.Fireball, 4);
 	}
 
 	private void Scatter(int sprite, int count) {
