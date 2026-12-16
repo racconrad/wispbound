@@ -10,6 +10,8 @@ public class BloodFoes : FoeMoves
 {
 	private const int Whirl = 180;
 
+	internal bool Busy => State > 0;
+
 	protected override bool Fighting => Main.bloodMoon;
 
 	protected override bool Knows(int type) => type is NPCID.BloodZombie or NPCID.Drippler or NPCID.BloodNautilus;

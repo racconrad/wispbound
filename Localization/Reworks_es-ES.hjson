@@ -1,0 +1,34 @@
+Mods: {
+	Wispbound: {
+		Reworks: {
+			Harpoon: "Ensarta, arrastra al enemigo y lo deja expuesto a otros golpes"
+			ChainKnife: "Desangra y una cuchilla salta a otro enemigo"
+			Anchor: "Cada golpe lanza una onda por el suelo"
+			KOCannon: "Cada tercer puñetazo lanza una onda por el suelo"
+			AquaScepter: "La presión sube mientras sigues lanzando"
+			Sandgun: "Ciega y no deja arena atrás"
+			RedRyder: "Rebota; cada rebote pica más"
+			SnowballCannon: "Las bolas crecen al volar"
+			PaperAirplaneA: "Vuelan de tres en tres y vuelven a pasar"
+			PaperAirplaneB: "Vuelan de tres en tres y vuelven a pasar"
+			ZombieArm: "Cada tercer golpe saca manos que sujetan"
+			BreathingReed: "Atrapa en burbujas a los enemigos pequeños"
+			ProximityMineLauncher: "Las minas se detonan entre sí"
+			NorthPole: "Deja copos en órbita"
+			Shortsword: "Si te golpean justo tras una estocada, recibes la mitad y respondes el doble"
+			BloodRainBow: "Cada quinto impacto estalla"
+			VampireFrogStaff: "Cada sexto mordisco estalla y te cura"
+			DripplerFlail: "Cada tercer golpe lanza sangre que persigue"
+			SharpTears: "Desangra; cada sexto lanzamiento alza un anillo de sangre en el cursor"
+			SanguineStaff: "Cada octavo mordisco estalla"
+			Bananarang: "Cada cuarto golpe deja una cáscara resbaladiza"
+		}
+		Buffs: {
+			HarpoonedBuff.DisplayName: Arponeado
+			LaceratedBuff.DisplayName: Desangrado
+			BubbledBuff.DisplayName: En burbuja
+			HeldBuff.DisplayName: Sujeto
+		}
+		Projectiles.ReworkEffect.DisplayName: Eco de arma
+	}
+}

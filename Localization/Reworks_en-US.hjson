@@ -1,0 +1,34 @@
+Mods: {
+	Wispbound: {
+		Reworks: {
+			Harpoon: "Spears an enemy, drags it in and leaves it open to other blows"
+			ChainKnife: "Lacerates, and a blade leaps to another enemy"
+			Anchor: "Each blow sends a wave along the ground"
+			KOCannon: "Every third punch sends a wave along the ground"
+			AquaScepter: "Pressure builds while you keep casting"
+			Sandgun: "Blinds and leaves no sand behind"
+			RedRyder: "Ricochets; each bounce stings more"
+			SnowballCannon: "Snowballs grow as they fly"
+			PaperAirplaneA: "Flies in threes and comes back for a second pass"
+			PaperAirplaneB: "Flies in threes and comes back for a second pass"
+			ZombieArm: "Every third blow raises grasping hands"
+			BreathingReed: "Traps small enemies in a bubble"
+			ProximityMineLauncher: "Mines set each other off"
+			NorthPole: "Leaves circling snowflakes"
+			Shortsword: "Being struck just after a stab halves the blow and doubles your answer"
+			BloodRainBow: "Every fifth hit bursts"
+			VampireFrogStaff: "Every sixth bite bursts and heals you"
+			DripplerFlail: "Every third hit throws homing blood"
+			SharpTears: "Lacerates; every sixth cast raises a ring of blood at the cursor"
+			SanguineStaff: "Every eighth bite bursts"
+			Bananarang: "Every fourth hit drops a slippery peel"
+		}
+		Buffs: {
+			HarpoonedBuff.DisplayName: Harpooned
+			LaceratedBuff.DisplayName: Lacerated
+			BubbledBuff.DisplayName: Bubbled
+			HeldBuff.DisplayName: Held
+		}
+		Projectiles.ReworkEffect.DisplayName: Weapon echo
+	}
+}
