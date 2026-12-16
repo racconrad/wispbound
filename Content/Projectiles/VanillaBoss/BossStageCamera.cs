@@ -24,7 +24,7 @@ public class BossStageCamera : ModSystem
 	private static Vector2 Wanted() {
 		if (!ModContent.GetInstance<WispboundClientConfig>().BossAttackCamera) return Vector2.Zero;
 		foreach (Projectile projectile in Main.ActiveProjectiles) {
-			if (projectile.ModProjectile is not BossStage stage || stage.Age >= BossStage.Windup) continue;
+			if (projectile.ModProjectile is not BossStage stage || stage.Cue != Cue.Full || stage.Age >= BossStage.Windup) continue;
 			Vector2 lean = (projectile.Center - Main.LocalPlayer.Center) * Lean * Presence(projectile.Center);
 			return lean.Length() > MaxLean ? Vector2.Normalize(lean) * MaxLean : lean;
 		}

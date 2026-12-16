@@ -25,9 +25,9 @@ namespace Wispbound.Common.Vanilla.Bosses
 
 		protected override void Attack(NPC npc, Player target, int step) {
 			switch (step % 3) {
-				case 0: Perform(npc, StageAct.Shake, 180, (_, _) => Globs(Health(npc) < 0.5f ? 9 : 6)); break;
-				case 1: Perform(npc, StageAct.Recoil, 170, (_, _) => Geysers(Health(npc) < 0.5f ? 5 : 3)); break;
-				default: Perform(npc, StageAct.Spin, Lunges.Ticks, (_, _) => Charge(Lunges)); break;
+				case 0: Plain(npc, StageAct.Shake, 180, (_, _) => Globs(Health(npc) < 0.5f ? 9 : 6)); break;
+				case 1: Gesture(npc, StageAct.Recoil, 170, (_, _) => Geysers(Health(npc) < 0.5f ? 5 : 3)); break;
+				default: Gesture(npc, StageAct.Spin, Lunges.Ticks, (_, _) => Charge(Lunges)); break;
 			}
 		}
 

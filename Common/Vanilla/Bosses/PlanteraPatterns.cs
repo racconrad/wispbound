@@ -24,11 +24,11 @@ namespace Wispbound.Common.Vanilla.Bosses
 
 		protected override void Attack(NPC npc, Player target, int step) {
 			if (step % 2 == 0) {
-				if (Open(npc)) Perform(npc, StageAct.Recoil, Lunges.Ticks, (_, _) => Charge(Lunges));
-				else Perform(npc, StageAct.Shake, 130, (_, _) => Seeds());
+				if (Open(npc)) Gesture(npc, StageAct.Recoil, Lunges.Ticks, (_, _) => Charge(Lunges));
+				else Plain(npc, StageAct.Shake, 130, (_, _) => Seeds());
 			}
-			else if (Open(npc)) Perform(npc, StageAct.Spin, 110, (_, _) => Spores());
-			else Perform(npc, StageAct.Rise, 120, (_, _) => ThornBalls());
+			else if (Open(npc)) Summon(npc, StageAct.Spin, 110, (_, _) => Spores());
+			else Plain(npc, StageAct.Rise, 120, (_, _) => ThornBalls());
 		}
 
 		// Three bursts of seeds, the poison ones in the middle.
@@ -42,7 +42,7 @@ namespace Wispbound.Common.Vanilla.Bosses
 
 		private void Spores() => Volley(10, 5, 9, (boss, _, i) => {
 			Vector2 dir = (i * MathHelper.TwoPi / 10f).ToRotationVector2();
-			Minion(boss, NPCID.Spore, boss.Center + dir * 60f, dir * 5f, 12);
+			Hatch(boss, NPCID.Spore, boss.Center + dir * 60f, dir * 5f, 12);
 		});
 	}
 }

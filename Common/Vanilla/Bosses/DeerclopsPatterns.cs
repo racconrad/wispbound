@@ -17,8 +17,8 @@ namespace Wispbound.Common.Vanilla.Bosses
 
 		protected override void Attack(NPC npc, Player target, int step) {
 			switch (step % 3) {
-				case 0: Perform(npc, StageAct.Shake, 100, Spikes); break;
-				case 1: Perform(npc, StageAct.Recoil, 110, (_, _) => Rubble()); break;
+				case 0: Gesture(npc, StageAct.Shake, 100, Spikes); break;
+				case 1: Gesture(npc, StageAct.Recoil, 110, (_, _) => Rubble()); break;
 				default: Perform(npc, StageAct.Rise, 130, (_, _) => ShadowHands()); break;
 			}
 		}

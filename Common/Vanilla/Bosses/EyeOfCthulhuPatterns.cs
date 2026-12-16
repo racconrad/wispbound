@@ -25,15 +25,15 @@ namespace Wispbound.Common.Vanilla.Bosses
 			switch (step % 3) {
 				case 0: {
 					Dash chain = second ? new Dash(4, 36f, Aim: 28, Run: 16, Brake: 34, Face: true) : new Dash(3, 25f, Run: 20, Face: true);
-					Perform(npc, StageAct.Recoil, chain.Ticks, (_, _) => Charge(chain));
+					Gesture(npc, StageAct.Recoil, chain.Ticks, (_, _) => Charge(chain));
 					break;
 				}
 				case 1: {
 					Dash pass = new(2, second ? 24f : 18f, Aim: 45, Run: 48, Level: true, Face: true);
-					Perform(npc, StageAct.Shake, pass.Ticks, (_, _) => Charge(pass));
+					Gesture(npc, StageAct.Shake, pass.Ticks, (_, _) => Charge(pass));
 					break;
 				}
-				default: Perform(npc, StageAct.Spin, 40, (boss, _) => Ring(boss)); break;
+				default: Plain(npc, StageAct.Spin, 40, (boss, _) => Ring(boss)); break;
 			}
 		}
 

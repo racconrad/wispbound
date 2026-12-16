@@ -21,9 +21,9 @@ namespace Wispbound.Common.Vanilla.Bosses
 
 		protected override void Attack(NPC npc, Player target, int step) {
 			switch (step % 3) {
-				case 0: Perform(npc, StageAct.Shake, LeapTicks, (boss, _) => Leap(boss)); break;
-				case 1: Perform(npc, StageAct.Recoil, 220, (_, _) => { hops = 3; hopWait = 1; airTicks = 0; }); break;
-				default: Perform(npc, StageAct.Rise, 80, (boss, _) => Court(boss)); break;
+				case 0: Gesture(npc, StageAct.Shake, LeapTicks, (boss, _) => Leap(boss)); break;
+				case 1: Gesture(npc, StageAct.Recoil, 220, (_, _) => { hops = 3; hopWait = 1; airTicks = 0; }); break;
+				default: Summon(npc, StageAct.Rise, 80, (boss, _) => Court(boss)); break;
 			}
 		}
 
@@ -61,7 +61,7 @@ namespace Wispbound.Common.Vanilla.Bosses
 		}
 
 		private void Court(NPC npc) => Volley(Main.expertMode ? 5 : 4, 1, 10, (boss, _, i) =>
-			Minion(boss, Main.expertMode && i % 2 == 0 ? NPCID.SlimeSpiked : NPCID.BlueSlime, boss.Top,
+			Hatch(boss, Main.expertMode && i % 2 == 0 ? NPCID.SlimeSpiked : NPCID.BlueSlime, boss.Top,
 				new Vector2(Main.rand.NextFloat(-6f, 6f), Main.rand.NextFloat(-9f, -6f)), 8));
 	}
 }

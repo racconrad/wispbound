@@ -26,18 +26,18 @@ namespace Wispbound.Common.Vanilla.Bosses
 		protected override void Attack(NPC npc, Player target, int step) {
 			switch (HandCount(npc)) {
 				case 2:
-					if (step % 3 == 0) Perform(npc, StageAct.Recoil, 100, Slam);
-					else if (step % 3 == 1) Perform(npc, StageAct.Shake, 100, Sweep);
-					else Perform(npc, StageAct.Rise, 130, Clap);
+					if (step % 3 == 0) Gesture(npc, StageAct.Recoil, 100, Slam);
+					else if (step % 3 == 1) Gesture(npc, StageAct.Shake, 100, Sweep);
+					else Gesture(npc, StageAct.Rise, 130, Clap);
 					break;
 				case 1:
-					if (step % 3 == 0) Perform(npc, StageAct.Recoil, 100, Slam);
-					else if (step % 3 == 1) Perform(npc, StageAct.Shake, 100, Sweep);
-					else Perform(npc, StageAct.Mark, 110, (_, _) => SpitSkulls());
+					if (step % 3 == 0) Gesture(npc, StageAct.Recoil, 100, Slam);
+					else if (step % 3 == 1) Gesture(npc, StageAct.Shake, 100, Sweep);
+					else Gesture(npc, StageAct.Mark, 110, (_, _) => SpitSkulls());
 					break;
 				default:
-					if (step % 2 == 0) Perform(npc, StageAct.Spin, Ram.Ticks, (_, _) => Charge(Ram));
-					else Perform(npc, StageAct.Mark, 110, (_, _) => SpitSkulls());
+					if (step % 2 == 0) Gesture(npc, StageAct.Spin, Ram.Ticks, (boss, _) => { Charge(Ram); Tell(boss, Ram.Ticks, BossTell.Kind.Glint); });
+					else Gesture(npc, StageAct.Mark, 110, (_, _) => SpitSkulls());
 					break;
 			}
 		}

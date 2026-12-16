@@ -54,7 +54,13 @@ namespace Wispbound.Common.Vanilla.Bosses
 			move = Move.Sweep;
 			slamHand = hand.whoAmI;
 			sweepSide = hand.Center.X >= target.Center.X ? 1 : -1;
-			Begin(target.Center);
+			Begin(SweepLine(target));
+		}
+
+		// Along the floor when the player is near it, so the hand rakes the ground.
+		private static Vector2 SweepLine(Player target) {
+			float floor = Ground(target.Center).Y - 24f;
+			return new Vector2(target.Center.X, floor - target.Center.Y < 150f ? floor : target.Center.Y);
 		}
 
 		private void Begin(Vector2 at) {
@@ -67,7 +73,10 @@ namespace Wispbound.Common.Vanilla.Bosses
 			lastTick = Main.GameUpdateCount;
 			if (move == Move.None) return;
 			moveClock++;
-			if (move == Move.Slam && moveClock < RaiseTicks - 12 || move == Move.Sweep && moveClock < SweepWait - 12) anchor = target.Center;
+			if (move == Move.Slam && moveClock < RaiseTicks - 12) anchor = target.Center;
+			if (move == Move.Sweep && moveClock < SweepWait - 12) anchor = SweepLine(target);
+			if (move == Move.Sweep && moveClock == SweepWait && Main.npc[slamHand] is { active: true } raking)
+				Tell(raking, 30, BossTell.Kind.Drag);
 			if (moveClock >= MoveTicks || HandCount(npc) == 0) {
 				move = Move.None;
 				return;
@@ -76,10 +85,12 @@ namespace Wispbound.Common.Vanilla.Bosses
 			if (move == Move.Slam && moveClock >= RaiseTicks && Main.npc[slamHand] is { active: true } hand
 				&& (hand.Bottom.Y >= Ground(anchor).Y - 14f || moveClock >= RaiseTicks + 14)) {
 				landed = true;
+				TellAt(npc, hand.Bottom, 20, BossTell.Kind.Impact);
 				Ripple(npc, hand);
 			}
 			else if (move == Move.Clap && moveClock >= ClapTicks + 6) {
 				landed = true;
+				TellAt(npc, anchor, 20, BossTell.Kind.Clap);
 				Skulls(npc, target);
 			}
 		}
@@ -115,7 +126,9 @@ namespace Wispbound.Common.Vanilla.Bosses
 			if (move == Move.Slam) {
 				if (hand.whoAmI != slamHand) return false;
 				bool rising = moveClock < RaiseTicks;
-				goal = rising ? anchor + new Vector2(0f, -280f) : Ground(anchor) - new Vector2(0f, 20f);
+				goal = rising ? anchor + new Vector2(0f, -320f) : Ground(anchor) - new Vector2(0f, 20f);
+				// Trembling at the top before it falls.
+				if (rising && moveClock > RaiseTicks - 14) goal.X += moveClock % 4 < 2 ? 14f : -14f;
 				speed = rising ? 20f : 34f;
 				return true;
 			}

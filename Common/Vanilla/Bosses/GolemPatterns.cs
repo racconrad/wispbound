@@ -28,12 +28,12 @@ namespace Wispbound.Common.Vanilla.Bosses
 			// Without its head the body fights with its fists, its weight and the roof.
 			bool headless = GolemPhases.HeadFree;
 			switch (step % 6) {
-				case 0: Perform(npc, StageAct.Shake, LeapTicks, (boss, _) => Leap(boss)); break;
-				case 1: Perform(npc, StageAct.Mark, 120, (_, _) => Fists()); break;
-				case 2: Perform(npc, StageAct.Recoil, 110, (_, _) => { if (headless) Rubble(); else Fireballs(); }); break;
-				case 3: Perform(npc, StageAct.Shake, 130, (_, _) => Rubble()); break;
-				case 4: Perform(npc, StageAct.Mark, 110, (_, _) => { if (headless) Fists(); else Eyes(); }); break;
-				default: Perform(npc, StageAct.Recoil, 100, (_, _) => Pulse()); break;
+				case 0: Gesture(npc, StageAct.Shake, LeapTicks, (boss, _) => Leap(boss)); break;
+				case 1: Gesture(npc, StageAct.Mark, 120, (_, _) => Fists()); break;
+				case 2: Plain(npc, StageAct.Recoil, 110, (_, _) => { if (headless) Rubble(); else Fireballs(); }); break;
+				case 3: Gesture(npc, StageAct.Shake, 130, (_, _) => Rubble()); break;
+				case 4: Gesture(npc, StageAct.Mark, 110, (_, _) => { if (headless) Fists(); else Eyes(); }); break;
+				default: Plain(npc, StageAct.Recoil, 100, (_, _) => Pulse()); break;
 			}
 		}
 

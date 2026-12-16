@@ -24,11 +24,11 @@ namespace Wispbound.Common.Vanilla.Bosses
 			switch (step % 3) {
 				case 0: {
 					Dash run = new(Enraged(npc) ? 4 : 3, 28f, Aim: 28, Run: 34, Brake: 26, Level: true);
-					Perform(npc, StageAct.Recoil, run.Ticks, (_, _) => Charge(run));
+					Gesture(npc, StageAct.Recoil, run.Ticks, (_, _) => Charge(run));
 					break;
 				}
-				case 1: Perform(npc, StageAct.Shake, 110, (_, _) => Jet()); break;
-				default: Perform(npc, StageAct.Spin, 100, Ring); break;
+				case 1: Plain(npc, StageAct.Shake, 110, (_, _) => Jet()); break;
+				default: Plain(npc, StageAct.Spin, 100, Ring); break;
 			}
 		}
 

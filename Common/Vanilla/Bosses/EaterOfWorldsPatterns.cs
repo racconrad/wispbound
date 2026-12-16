@@ -26,9 +26,9 @@ namespace Wispbound.Common.Vanilla.Bosses
 
 		protected override void Attack(NPC npc, Player target, int step) {
 			switch (step % 3) {
-				case 0: Perform(npc, StageAct.Recoil, 90, (_, _) => Spit()); break;
-				case 1: Perform(npc, StageAct.Rise, Dive + Surface, (_, aim) => { ambush = 1; spot = aim.Center; }); break;
-				default: Perform(npc, StageAct.Shake, 130, (_, _) => Shed()); break;
+				case 0: Plain(npc, StageAct.Recoil, 90, (_, _) => Spit()); break;
+				case 1: Gesture(npc, StageAct.Rise, Dive + Surface, (_, aim) => { ambush = 1; spot = aim.Center; }); break;
+				default: Gesture(npc, StageAct.Shake, 130, (_, _) => Shed()); break;
 			}
 		}
 

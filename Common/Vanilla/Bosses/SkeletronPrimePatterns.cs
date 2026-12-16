@@ -23,9 +23,9 @@ namespace Wispbound.Common.Vanilla.Bosses
 
 		protected override void Attack(NPC npc, Player target, int step) {
 			switch (step % 3) {
-				case 0: Perform(npc, StageAct.Spin, Ram.Ticks, (_, _) => Charge(Ram)); break;
-				case 2 when Blades(npc).Count > 0: Perform(npc, StageAct.Recoil, 200, (_, _) => Fling()); break;
-				default: Perform(npc, StageAct.Mark, 140, (_, _) => BombRings(Health(npc) < 0.5f ? 3 : 2)); break;
+				case 0: Gesture(npc, StageAct.Spin, Ram.Ticks, (_, _) => Charge(Ram)); break;
+				case 2 when Blades(npc).Count > 0: Gesture(npc, StageAct.Recoil, 200, (_, _) => Fling()); break;
+				default: Plain(npc, StageAct.Mark, 140, (_, _) => BombRings(Health(npc) < 0.5f ? 3 : 2)); break;
 			}
 		}
 

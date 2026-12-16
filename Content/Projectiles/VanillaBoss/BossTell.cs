@@ -16,7 +16,7 @@ namespace Wispbound.Content.Projectiles.VanillaBoss
 	{
 		public static class Kind
 		{
-			public const int Eye = 0, Slime = 1, Dash = 2, Splat = 3, Aim = 4, Weep = 5, Call = 6;
+			public const int Eye = 0, Slime = 1, Dash = 2, Splat = 3, Aim = 4, Weep = 5, Call = 6, Sprout = 7, Impact = 8, Clap = 9, Drag = 10, Glint = 11;
 		}
 
 		private static readonly Color Blood = new(235, 60, 70), Gel = new(90, 150, 255);
@@ -66,7 +66,7 @@ namespace Wispbound.Content.Projectiles.VanillaBoss
 				Projectile.Kill();
 				return;
 			}
-			if (Mode != Kind.Splat) Projectile.Center = boss.Center;
+			if (Mode is not (Kind.Splat or Kind.Sprout or Kind.Impact or Kind.Clap)) Projectile.Center = boss.Center;
 			if (Main.dedServ || !VfxArt.Visible(Projectile.Center, 300f)) return;
 			switch (Mode) {
 				case Kind.Eye:
@@ -76,12 +76,17 @@ namespace Wispbound.Content.Projectiles.VanillaBoss
 				case Kind.Aim: LockOn(boss, age); break;
 				case Kind.Weep: Weep(boss, age); break;
 				case Kind.Call: Summon(boss, age); break;
+				case Kind.Sprout: Sprouting(boss, age); break;
+				case Kind.Impact: Impact(age); break;
+				case Kind.Clap: Clapping(age); break;
+				case Kind.Drag: Dragging(age); break;
+				case Kind.Glint: Glinting(boss); break;
 			}
 		}
 
 		public override bool PreDraw(ref Color lightColor) {
 			// Aim, Weep and Call are told by particles and motion only: no drawn glow.
-			if (Mode is Kind.Aim or Kind.Weep or Kind.Call) return false;
+			if (Mode is not (Kind.Dash or Kind.Eye or Kind.Slime)) return false;
 			if (Mode == Kind.Dash) DrawGhosts();
 			else if (Mode is Kind.Eye or Kind.Slime) {
 				float t = Age / (float)Ticks;

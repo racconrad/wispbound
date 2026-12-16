@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
+using Wispbound.Content.Projectiles.VanillaBoss;
 
 namespace Wispbound.Common.Vanilla.Bosses
 {
@@ -20,6 +21,13 @@ namespace Wispbound.Common.Vanilla.Bosses
 			if (index >= Main.maxNPCs) return;
 			Main.npc[index].velocity = velocity;
 			if (Main.netMode == NetmodeID.Server) NetMessage.SendData(MessageID.SyncNPC, number: index);
+		}
+
+		// A summon that shows where it will come out a moment before it does.
+		protected void Hatch(NPC npc, int type, Vector2 at, Vector2 velocity, int cap) {
+			if (NPC.CountNPCS(type) >= cap) return;
+			TellAt(npc, at, 26, BossTell.Kind.Sprout);
+			Later(22, (boss, _) => Minion(boss, type, at, velocity, cap));
 		}
 
 		internal static Vector2 Toward(Vector2 from, Vector2 to) => (to - from).SafeNormalize(Vector2.UnitY);

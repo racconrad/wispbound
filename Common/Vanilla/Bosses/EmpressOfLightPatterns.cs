@@ -22,7 +22,7 @@ namespace Wispbound.Common.Vanilla.Bosses
 
 		protected override void Attack(NPC npc, Player target, int step) {
 			switch (step % 3) {
-				case 0: Perform(npc, StageAct.Spin, 140, (_, _) => Bolts()); break;
+				case 0: Plain(npc, StageAct.Spin, 140, (_, _) => Bolts()); break;
 				case 1: Perform(npc, StageAct.Mark, 150, (_, _) => Lances()); break;
 				default: Perform(npc, StageAct.Rise, 200, (boss, _) => SunDance(boss)); break;
 			}

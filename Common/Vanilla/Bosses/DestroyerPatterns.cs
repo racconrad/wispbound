@@ -21,9 +21,9 @@ namespace Wispbound.Common.Vanilla.Bosses
 
 		protected override void Attack(NPC npc, Player target, int step) {
 			switch (step % 3) {
-				case 0: Perform(npc, StageAct.Shake, 220, (boss, aim) => Mines(boss, aim)); break;
-				case 1: Perform(npc, StageAct.Recoil, Ram.Ticks, (_, _) => Charge(Ram)); break;
-				default: Perform(npc, StageAct.Mark, 120, Ring); break;
+				case 0: Gesture(npc, StageAct.Shake, 220, (boss, aim) => Mines(boss, aim)); break;
+				case 1: Gesture(npc, StageAct.Recoil, Ram.Ticks, (_, _) => Charge(Ram)); break;
+				default: Plain(npc, StageAct.Mark, 120, Ring); break;
 			}
 		}
 

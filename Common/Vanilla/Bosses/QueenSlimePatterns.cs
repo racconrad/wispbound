@@ -19,9 +19,9 @@ namespace Wispbound.Common.Vanilla.Bosses
 
 		protected override void Attack(NPC npc, Player target, int step) {
 			switch (step % 3) {
-				case 0: Perform(npc, StageAct.Shake, LeapTicks, (boss, _) => Leap(boss)); break;
-				case 1: Perform(npc, StageAct.Spin, 110, (_, _) => Rings()); break;
-				default: Perform(npc, StageAct.Rise, 80, (_, _) => Court()); break;
+				case 0: Gesture(npc, StageAct.Shake, LeapTicks, (boss, _) => Leap(boss)); break;
+				case 1: Plain(npc, StageAct.Spin, 110, (_, _) => Rings()); break;
+				default: Summon(npc, StageAct.Rise, 80, (_, _) => Court()); break;
 			}
 		}
 
@@ -37,7 +37,7 @@ namespace Wispbound.Common.Vanilla.Bosses
 				Shot(npc, ProjectileID.QueenSlimeGelAttack, npc.Center, (turn + i * MathHelper.TwoPi / count).ToRotationVector2() * 8f, Damage);
 		}
 
-		private void Court() => Volley(3, 5, 18, (queen, _, i) => Minion(queen,
+		private void Court() => Volley(3, 5, 18, (queen, _, i) => Hatch(queen,
 			i switch { 0 => NPCID.QueenSlimeMinionBlue, 1 => NPCID.QueenSlimeMinionPink, _ => NPCID.QueenSlimeMinionPurple },
 			queen.Center, new Vector2(Main.rand.NextFloat(-6f, 6f), -6f), 3));
 	}

@@ -20,12 +20,12 @@ namespace Wispbound.Common.Vanilla.Bosses
 		protected override void Attack(NPC npc, Player target, int step) {
 			if (!boarded && NPC.CountNPCS(NPCID.PirateShipCannon) <= 2) {
 				boarded = true;
-				Perform(npc, StageAct.Shake, 60, Board);
+				Summon(npc, StageAct.Shake, 60, Board);
 				return;
 			}
-			if (step % 3 == 0) Perform(npc, StageAct.Shake, 100, (_, _) => Volley(6, 0, 14, Fire));
-			else if (step % 3 == 1) Perform(npc, StageAct.Rise, 130, (_, _) => Volley(8, 0, 12, Bombard));
-			else Perform(npc, StageAct.Rise, 120, Anchor);
+			if (step % 3 == 0) Plain(npc, StageAct.Shake, 100, (_, _) => Volley(6, 0, 14, Fire));
+			else if (step % 3 == 1) Plain(npc, StageAct.Rise, 130, (_, _) => Volley(8, 0, 12, Bombard));
+			else Gesture(npc, StageAct.Rise, 120, Anchor);
 		}
 
 		private static void Ball(NPC ship, int sprite, Vector2 at, Vector2 velocity, int delay, Flight flight) =>
@@ -44,11 +44,11 @@ namespace Wispbound.Common.Vanilla.Bosses
 		private static void Anchor(NPC ship, Player aim) =>
 			Ball(ship, ProjectileID.Anchor, aim.Center - new Vector2(0f, 420f), new Vector2(0f, 4f), 40, Flight.Cluster);
 
-		private static void Board(NPC ship, Player aim) {
+		private void Board(NPC ship, Player aim) {
 			for (int side = -1; side <= 1; side += 2) {
 				Vector2 deck = aim.Center + new Vector2(side * 260f, -240f);
-				Minion(ship, NPCID.PirateCorsair, deck, Vector2.Zero, Boarders);
-				Minion(ship, NPCID.PirateDeckhand, deck + new Vector2(side * 40f, 0f), Vector2.Zero, Boarders);
+				Hatch(ship, NPCID.PirateCorsair, deck, Vector2.Zero, Boarders);
+				Hatch(ship, NPCID.PirateDeckhand, deck + new Vector2(side * 40f, 0f), Vector2.Zero, Boarders);
 			}
 		}
 	}

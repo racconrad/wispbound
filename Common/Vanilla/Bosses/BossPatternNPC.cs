@@ -54,12 +54,24 @@ namespace Wispbound.Common.Vanilla.Bosses
 			Attack(npc, target, step++);
 		}
 
-		// strike runs at the key moment; strikeTicks is how long it takes to play out.
-		protected void Perform(NPC npc, StageAct act, int strikeTicks, Action<NPC, Player> strike) {
+		// strike runs at the key moment; strikeTicks is how long it takes to play out. Perform is the set piece,
+		// for attacks that fill the screen; the rest say less, so those keep meaning something.
+		protected void Perform(NPC npc, StageAct act, int strikeTicks, Action<NPC, Player> strike) => Stage(npc, act, Cue.Full, strikeTicks, strike);
+
+		// Ordinary shots come out as the game's own do.
+		protected void Plain(NPC npc, StageAct act, int strikeTicks, Action<NPC, Player> strike) => Stage(npc, act, Cue.Shot, strikeTicks, strike);
+
+		// Charges and blows are told by the body.
+		protected void Gesture(NPC npc, StageAct act, int strikeTicks, Action<NPC, Player> strike) => Stage(npc, act, Cue.Gesture, strikeTicks, strike);
+
+		// Summons are told where the servants are about to appear.
+		protected void Summon(NPC npc, StageAct act, int strikeTicks, Action<NPC, Player> strike) => Stage(npc, act, Cue.Summon, strikeTicks, strike);
+
+		private void Stage(NPC npc, StageAct act, Cue cue, int strikeTicks, Action<NPC, Player> strike) {
 			// A share of the boss's own pace, so its normal fight shows between moves, plus what this move needs to settle.
-			wait = Interval(npc) / 4 + BossStage.Breather(act, strikeTicks);
-			BossStage.Start(npc, act, Theme(npc.type), strikeTicks);
-			Later(BossStage.Windup, strike);
+			wait = Interval(npc) / 4 + (cue == Cue.Full ? BossStage.Breather(act, strikeTicks) : strikeTicks / 5 + 20);
+			BossStage.Start(npc, act, Theme(npc.type), strikeTicks, cue);
+			Later(BossStage.LeadOf(cue), strike);
 		}
 
 		private static Color Theme(int type) => type switch {
@@ -125,6 +137,11 @@ namespace Wispbound.Common.Vanilla.Bosses
 		// The boss visibly gathers itself before an attack (BossTell), so every strike has a lead-in.
 		internal static void Tell(NPC npc, int ticks, int kind) =>
 			Projectile.NewProjectile(npc.GetSource_FromAI(), npc.Center, Vector2.Zero, ModContent.ProjectileType<BossTell>(),
+				0, 0f, Main.myPlayer, npc.whoAmI, ticks, kind);
+
+		// The same, at a fixed spot and not on the boss.
+		internal static void TellAt(NPC npc, Vector2 at, int ticks, int kind) =>
+			Projectile.NewProjectile(npc.GetSource_FromAI(), at, Vector2.Zero, ModContent.ProjectileType<BossTell>(),
 				0, 0f, Main.myPlayer, npc.whoAmI, ticks, kind);
 
 		// The game multiplies hostile projectile damage by 2, 4 and 6 per difficulty; this softens Expert and Master.

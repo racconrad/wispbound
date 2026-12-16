@@ -18,13 +18,13 @@ namespace Wispbound.Common.Vanilla.Bosses
 		protected override int Interval(NPC npc) => Health(npc) < 0.5f ? 260 : 340;
 
 		protected override void Attack(NPC npc, Player target, int step) {
-			if (step % 3 == 2) Perform(npc, StageAct.Spin, 90, (boss, aim) => {
+			if (step % 3 == 2) Plain(npc, StageAct.Spin, 90, (boss, aim) => {
 				for (int i = 0; i < 14; i++) {
 					Vector2 around = (i * MathHelper.TwoPi / 14f).ToRotationVector2();
 					FoeShot.Spawn(boss, ProjectileID.DD2BetsyFireball, boss.Center + around * 110f, around * 7f, 45, Flight.Straight, Damage);
 				}
 			});
-			else if (step % 3 == 0) Perform(npc, StageAct.Shake, 60, (boss, aim) => {
+			else if (step % 3 == 0) Gesture(npc, StageAct.Shake, 60, (boss, aim) => {
 				int side = Health(boss) < 0.5f ? 4 : 3;
 				Vector2 mouth = boss.Center + new Vector2(boss.direction * 60f, 0f), dir = Toward(mouth, aim.Center);
 				for (int i = -side; i <= side; i++)

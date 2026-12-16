@@ -28,10 +28,10 @@ namespace Wispbound.Common.Vanilla.Bosses
 		protected override int Interval(NPC npc) => Health(npc) < 0.4f ? 260 : 320;
 
 		protected override void Attack(NPC npc, Player target, int step) {
-			if (NPC.AnyNPCs(NPCID.Creeper)) Perform(npc, StageAct.Shake, 130, (_, _) => Swoop());
+			if (NPC.AnyNPCs(NPCID.Creeper)) Gesture(npc, StageAct.Shake, 130, (_, _) => Swoop());
 			else if (step % 2 == 0) {
 				int blinks = Health(npc) < 0.4f ? 3 : 2, each = Mark + Lunge.Ticks;
-				Perform(npc, StageAct.Spin, blinks * each, (_, _) => Volley(blinks, 1, each, (boss, aim, _) => Blink(boss, aim)));
+				Gesture(npc, StageAct.Spin, blinks * each, (_, _) => Volley(blinks, 1, each, (boss, aim, _) => Blink(boss, aim)));
 			}
 			else Perform(npc, StageAct.Mark, 130, Mirage);
 		}

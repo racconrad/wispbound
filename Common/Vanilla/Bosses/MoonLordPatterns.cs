@@ -23,7 +23,7 @@ namespace Wispbound.Common.Vanilla.Bosses
 		protected override bool Calm(NPC npc) {
 			Player target = Victim(npc);
 			foreach (Projectile projectile in Main.ActiveProjectiles) {
-				if (projectile.type is ProjectileID.PhantasmalDeathray or ProjectileID.PhantasmalSphere) return false;
+				if (projectile.type == ProjectileID.PhantasmalDeathray) return false;
 				if (projectile.ModProjectile is BossLine or PartMove) return false;
 				if (projectile.ModProjectile is BossDart dart && (dart.Pending || target != null && projectile.Distance(target.Center) < 700f)) return false;
 			}
@@ -40,20 +40,20 @@ namespace Wispbound.Common.Vanilla.Bosses
 
 		private void HandsAndHead(NPC npc, int step) {
 			switch (step % 5) {
-				case 0: Perform(npc, StageAct.Recoil, 160, (_, _) => Barrage()); break;
+				case 0: Plain(npc, StageAct.Recoil, 160, (_, _) => Barrage()); break;
 				case 1: Perform(npc, StageAct.Recoil, 150, (_, _) => Converges()); break;
 				case 2: Perform(npc, StageAct.Mark, 190, Eyes); break;
-				case 3 when Hands(npc).Count > 0: Perform(npc, StageAct.Rise, 210, (_, _) => HandBeams()); break;
-				default: Perform(npc, StageAct.Shake, 150, (_, _) => BoltRings()); break;
+				case 3 when Hands(npc).Count > 0: Gesture(npc, StageAct.Rise, 210, (_, _) => HandBeams()); break;
+				default: Plain(npc, StageAct.Shake, 150, (_, _) => BoltRings()); break;
 			}
 		}
 
 		private void BaredCore(NPC npc, int step) {
 			bool eyes = NPC.AnyNPCs(NPCID.MoonLordFreeEye);
 			switch (step % 5) {
-				case 0 when eyes: Perform(npc, StageAct.Shake, 180, (_, _) => EyeDashes()); break;
+				case 0 when eyes: Gesture(npc, StageAct.Shake, 180, (_, _) => EyeDashes()); break;
 				case 1: Perform(npc, StageAct.Spin, 170, (boss, _) => Spiral(boss)); break;
-				case 2 when eyes: Perform(npc, StageAct.Mark, 170, EyeTriangle); break;
+				case 2 when eyes: Gesture(npc, StageAct.Mark, 170, EyeTriangle); break;
 				case 4: Perform(npc, StageAct.Rise, 150, Grid); break;
 				default: Perform(npc, StageAct.Mark, 190, Eyes); break;
 			}

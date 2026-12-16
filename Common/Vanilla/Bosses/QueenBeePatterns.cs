@@ -24,18 +24,18 @@ namespace Wispbound.Common.Vanilla.Bosses
 			switch (step % 3) {
 				case 0: {
 					Dash run = new(Health(npc) < 0.5f ? 4 : 3, 20f, Aim: 36, Run: 48, Level: true);
-					Perform(npc, StageAct.Shake, run.Ticks, (_, _) => Charge(run));
+					Gesture(npc, StageAct.Shake, run.Ticks, (_, _) => Charge(run));
 					break;
 				}
-				case 1: Perform(npc, StageAct.Spin, 100, (_, _) => Swarm()); break;
-				default: Perform(npc, StageAct.Rise, 190, (_, _) => Barrage()); break;
+				case 1: Summon(npc, StageAct.Spin, 100, (_, _) => Swarm()); break;
+				default: Plain(npc, StageAct.Rise, 190, (_, _) => Barrage()); break;
 			}
 		}
 
 		private static Vector2 Abdomen(NPC npc) => npc.Center + new Vector2(-npc.direction * npc.width * 0.3f, npc.height * 0.25f);
 
 		private void Swarm() => Volley(Main.expertMode ? 12 : 9, 5, 7, (queen, aim, i) =>
-			Minion(queen, i % 2 == 0 ? NPCID.Bee : NPCID.BeeSmall, Abdomen(queen), Toward(Abdomen(queen), aim.Center) * 5f, 14));
+			Hatch(queen, i % 2 == 0 ? NPCID.Bee : NPCID.BeeSmall, Abdomen(queen), Toward(Abdomen(queen), aim.Center) * 5f, 14));
 
 		// She settles high above and fires bursts of three, each aimed where you are by then.
 		private void Barrage() {
