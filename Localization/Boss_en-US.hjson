@@ -1,5 +1,6 @@
 Mods: {
 	Wispbound: {
+		Projectiles.WallGore.DisplayName: Wall Flesh
 		NPCs: {
 			ElderWisp.DisplayName: Shrouded Lanternist
 		}

@@ -1,5 +1,6 @@
 Mods: {
 	Wispbound: {
+		Projectiles.WallGore.DisplayName: Carne del Muro
 		NPCs: {
 			ElderWisp.DisplayName: Farolero amortajado
 		}
