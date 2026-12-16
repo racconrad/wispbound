@@ -1,0 +1,40 @@
+Mods: {
+	Wispbound: {
+		Larp: {
+			Name.Warrior: Guerrero
+			Name.Ranger: Tirador
+			Name.Mage: Mago
+			Name.Summoner: Invocador
+			Confirm: ¿{0} para siempre? Clic derecho otra vez
+			Chosen: Ahora eres un {0} de verdad. Has olvidado todo lo demás.
+			Undecided: Todavía no sé quién soy
+			Clueless: No sé usar esta cosa
+			SelfHit: Me pegué solo|¿Por dónde se agarra esto?|Eso no era el enemigo|Practicando conmigo mismo
+			Jam: ¡El cañón explotó!|Creo que iba la otra punta|Humo. Eso es normal, ¿no?
+			Backwards: Apunté al revés|El arma tiene opinión propia|¿Disparaba hacia allá?
+			Fizzle: Abracadabra... nada|Olvidé la palabra mágica|El hechizo se fue a comer
+			Refuses: El esbirro no te respeta|El esbirro pidió vacaciones|Nadie acude a tu llamada
+			Idle.Warrior: Soy el guerrero más serio de este mundo|Mi espada es totalmente real|Honor. Gloria. Merienda.|Una vez derroté a un dragón. De cartón.
+			Idle.Ranger: Nunca fallo, solo aviso|Cuento las flechas por si acaso|Soy uno con el viento. Creo.|Pium pium
+			Idle.Mage: Estudié esto en un pergamino ilegible|Mi sombrero da poder, lo juro|El maná es una actitud|Percibo magia. O es hambre.
+			Idle.Summoner: Mis amigos imaginarios pelean por mí|Yo dirijo, ellos sangran|Tengo un ejército. Pequeñito.|¿Quién es un buen esbirro?
+			Trick.Warrior: ¡POR EL REINO DE CARTÓN!
+			Trick.Ranger: ¡Ráfaga legendaria!
+			Trick.Mage: Convertí algo en rana. Creo.
+			Trick.Summoner: ¡Acude, bestia ancestral!
+			Kill.Warrior: Muere con honor|Tal y como ensayé|Que lo canten los bardos
+			Kill.Ranger: Disparo calculado|Ni estaba mirando|Apunté al de al lado
+			Kill.Mage: ¡Magia! De la buena|Eso fue a propósito|Que conste que leí el hechizo
+			Kill.Summoner: Buen chico|Yo lo ayudé mirando|El mérito es del equipo, o sea mío
+			Excuse: Eso fue lag|Mi armadura es de utilería|Me distraje siendo increíble|No duele si estás en personaje
+			LevelUp: ¡Subiste de nivel! (mentira)|Logro desbloqueado: nada|+1 de carisma imaginario
+			Trip: Me tropecé épicamente|El suelo me atacó|Voltereta de combate
+			Relic: ¡Una reliquia sagrada!|El destino me entrega esto|Botín legendario, sin duda
+			Death.Self: {0} se venció a sí mismo.
+			Death.Warrior: {0} descubrió que la espada de cartón no bloquea.
+			Death.Ranger: {0} se quedó sin excusas y sin vida.
+			Death.Mage: {0} olvidó el hechizo de no morirse.
+			Death.Summoner: {0} fue abandonado por sus amigos imaginarios.
+		}
+	}
+}

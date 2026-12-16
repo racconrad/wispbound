@@ -1,0 +1,40 @@
+Mods: {
+	Wispbound: {
+		Larp: {
+			Name.Warrior: Warrior
+			Name.Ranger: Ranger
+			Name.Mage: Mage
+			Name.Summoner: Summoner
+			Confirm: {0} forever? Right click again
+			Chosen: You are a real {0} now. You forgot everything else.
+			Undecided: I don't know who I am yet
+			Clueless: I don't know how to use this thing
+			SelfHit: I hit myself|Which end do I hold?|That was not the enemy|Sparring with myself
+			Jam: The barrel blew up!|I think it was the other end|Smoke. That is normal, right?
+			Backwards: Aimed the wrong way|The gun has opinions|Was it shooting over there?
+			Fizzle: Abracadabra... nothing|Forgot the magic word|The spell went out for lunch
+			Refuses: The minion does not respect you|The minion took the day off|Nobody answers your call
+			Idle.Warrior: I am the most serious warrior in this world|My sword is totally real|Honor. Glory. Snacks.|I once slew a dragon. A cardboard one.
+			Idle.Ranger: I never miss, I warn|Counting arrows just in case|I am one with the wind. I think.|Pew pew
+			Idle.Mage: Learned this from an unreadable scroll|The hat gives power, I swear|Mana is an attitude|I sense magic. Or hunger.
+			Idle.Summoner: My imaginary friends fight for me|I direct, they bleed|I have an army. A small one.|Who is a good minion?
+			Trick.Warrior: FOR THE CARDBOARD KINGDOM!
+			Trick.Ranger: Legendary volley!
+			Trick.Mage: Turned something into a frog. I think.
+			Trick.Summoner: Come forth, ancient beast!
+			Kill.Warrior: Die with honor|Just as rehearsed|Let the bards sing
+			Kill.Ranger: Calculated shot|Was not even looking|I aimed at the other one
+			Kill.Mage: Magic! The good kind|That was on purpose|For the record, I read the spell
+			Kill.Summoner: Good boy|I helped by watching|Team effort, meaning mine
+			Excuse: That was lag|My armor is a prop|Distracted by being amazing|It does not hurt in character
+			LevelUp: Level up! (not really)|Achievement unlocked: nothing|+1 imaginary charisma
+			Trip: I tripped epically|The floor attacked me|Combat roll
+			Relic: A sacred relic!|Destiny hands me this|Legendary loot, no doubt
+			Death.Self: {0} defeated themselves.
+			Death.Warrior: {0} learned that cardboard does not block.
+			Death.Ranger: {0} ran out of excuses and of life.
+			Death.Mage: {0} forgot the spell for not dying.
+			Death.Summoner: {0} was abandoned by their imaginary friends.
+		}
+	}
+}
