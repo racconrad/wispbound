@@ -128,7 +128,7 @@ namespace Wispbound.Common.Vanilla.Bosses
 				0, 0f, Main.myPlayer, npc.whoAmI, ticks, kind);
 
 		// The game multiplies hostile projectile damage by 2, 4 and 6 per difficulty; this softens Expert and Master.
-		private static int Scaled(NPC npc, int damage) =>
+		protected static int Scaled(NPC npc, int damage) =>
 			npc.GetAttackDamage_ForProjectiles_MultiLerp(damage, damage * 0.8f, damage * 0.65f);
 
 		// First floor below the point, or the point itself in open sky.
