@@ -1,15 +1,20 @@
+using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
+using Wispbound.Common.Vfx;
 using Wispbound.Common.Vfx.Kit;
 
 namespace Wispbound.Content.Projectiles.Reworks;
 
+// Built from the game's own sprites, so each blow looks like Terraria's, with a glow of its colour.
 public partial class ReworkEffect
 {
+	private VfxTrail trail;
+
 	private (Color Color, int Dust) Look => Tone switch {
 		EffectTone.Blood => (new Color(220, 30, 50), DustID.Blood),
 		EffectTone.Steel => (new Color(200, 215, 230), DustID.Silver),
@@ -22,35 +27,27 @@ public partial class ReworkEffect
 		(Color color, int dust) = Look;
 		if (Kind == EffectKind.Nova) {
 			SoundEngine.PlaySound(SoundID.NPCDeath13 with { Volume = 0.5f, Pitch = 0.3f }, Projectile.Center);
-			new RingParticle(Projectile.Center, color, 6f, 60f, 16).Emit();
-			new GlowParticle(Projectile.Center, Vector2.Zero, color, 1.1f, 12).Emit();
-			for (int i = 0; i < 14; i++) {
-				Vector2 way = Main.rand.NextVector2CircularEdge(1f, 1f);
-				new ShardParticle(Projectile.Center, way * Main.rand.NextFloat(3f, 8f), color, 0.8f, 26, 0.92f, 0.2f).Emit();
-				Dust.NewDustPerfect(Projectile.Center, dust, way * Main.rand.NextFloat(1f, 5f), 0, default, 1.5f).noGravity = true;
-			}
+			for (int i = 0; i < 18; i++)
+				Dust.NewDustPerfect(Projectile.Center, dust, Main.rand.NextVector2Circular(6f, 6f), 0, default, 1.5f);
 		}
 		else if (Kind == EffectKind.Zone) new RingParticle(Projectile.Center, color, 8f, 48f, 24).Emit();
 	}
 
 	private void Shed() {
 		(Color color, int dust) = Look;
+		Lighting.AddLight(Projectile.Center, color.ToVector3() * 0.5f);
 		switch (Kind) {
 			case EffectKind.Seeker:
-				Dust.NewDustPerfect(Projectile.Center, dust, -Projectile.velocity * 0.15f, 0, default, 1.3f).noGravity = true;
-				if (Age % 3f == 0f) new GlowParticle(Projectile.Center, Vector2.Zero, color, 0.4f, 14).Emit();
+				trail.Record(Projectile.Center);
+				if (Main.rand.NextBool(3)) Dust.NewDustPerfect(Projectile.Center, dust, -Projectile.velocity * 0.15f, 0, default, 1.2f).noGravity = true;
 				break;
 			case EffectKind.Wave:
-				for (int i = 0; i < 4; i++)
-					Dust.NewDustPerfect(Projectile.Bottom + new Vector2(Main.rand.NextFloat(-14f, 14f), 0f), DustID.Stone,
-						new Vector2(Main.rand.NextFloat(-1f, 1f), -Main.rand.NextFloat(2f, 7f)), 0, default, 1.5f);
-				new SparkParticle(Projectile.Bottom, new Vector2(0f, -Main.rand.NextFloat(3f, 9f)), color, 1f, 14, 0.9f).Emit();
+				Upheave();
 				break;
 			case EffectKind.Zone:
-				// Stalks reaching up out of the patch.
-				for (int i = 0; i < 2; i++)
+				if (Main.rand.NextBool(2))
 					Dust.NewDustPerfect(Projectile.Bottom + new Vector2(Main.rand.NextFloat(-45f, 45f), 0f), dust,
-						new Vector2(0f, -Main.rand.NextFloat(1f, 4f)), 40, default, 1.4f).noGravity = true;
+						new Vector2(0f, -Main.rand.NextFloat(1f, 3f)), 40, default, 1.2f).noGravity = true;
 				break;
 			case EffectKind.Orbit:
 				for (int i = 0; i < 4; i++)
@@ -59,13 +56,86 @@ public partial class ReworkEffect
 		}
 	}
 
+	// The floor itself breaks up along the wave, in its own material.
+	private void Upheave() {
+		int x = (int)(Projectile.Center.X / 16f), y = (int)((Projectile.Bottom.Y + 4f) / 16f);
+		if (!WorldGen.InWorld(x, y, 2) || !WorldGen.SolidTile(x, y)) return;
+		for (int i = 0; i < 4; i++) {
+			int index = WorldGen.KillTile_MakeTileDust(x, y, Main.tile[x, y]);
+			if (index >= Main.maxDust) continue;
+			Dust chip = Main.dust[index];
+			chip.velocity = new Vector2(Main.rand.NextFloat(-1.5f, 1.5f), -Main.rand.NextFloat(3f, 8f));
+			chip.scale = 1.6f;
+		}
+	}
+
 	public override bool PreDraw(ref Color lightColor) {
-		if (Kind != EffectKind.Orbit) return false;
-		Main.instance.LoadProjectile(ProjectileID.NorthPoleSnowflake);
-		Texture2D texture = TextureAssets.Projectile[ProjectileID.NorthPoleSnowflake].Value;
-		Rectangle frame = texture.Frame(1, Main.projFrames[ProjectileID.NorthPoleSnowflake]);
-		for (int i = 0; i < 4; i++)
-			Main.EntitySpriteDraw(texture, Flake(i) - Main.screenPosition, frame, Color.White, Age * 0.2f, frame.Size() / 2f, 1f, SpriteEffects.None);
+		Color color = Look.Color;
+		switch (Kind) {
+			case EffectKind.Nova:
+				Drops(lightColor, color);
+				break;
+			case EffectKind.Seeker:
+				Flying(lightColor, color);
+				break;
+			case EffectKind.Orbit:
+				for (int i = 0; i < 4; i++) Sprite(ProjectileID.NorthPoleSnowflake, Flake(i), Color.White, Age * 0.2f, color);
+				break;
+			case EffectKind.Zone:
+				Patch(lightColor, color);
+				break;
+		}
 		return false;
+	}
+
+	// Drops of blood rain thrown out in a ring.
+	private void Drops(Color light, Color glow) {
+		float spread = Math.Min(1f, Age / 16f);
+		VfxTextures.Bloom(Main.spriteBatch, Projectile.Center - Main.screenPosition, glow, 40f + 50f * spread, 0.6f * (1f - spread));
+		Main.instance.LoadProjectile(ProjectileID.BloodRain);
+		Texture2D drop = TextureAssets.Projectile[ProjectileID.BloodRain].Value;
+		for (int i = 0; i < 12; i++) {
+			float angle = i * MathHelper.TwoPi / 12f;
+			Main.EntitySpriteDraw(drop, Projectile.Center + angle.ToRotationVector2() * (10f + 42f * spread) - Main.screenPosition, null,
+				Color.Lerp(light, Color.White, 0.5f) * (1f - spread * spread), angle - MathHelper.PiOver2, drop.Size() / 2f, 1f, SpriteEffects.None);
+		}
+	}
+
+	private void Flying(Color light, Color glow) {
+		if (Tone != EffectTone.Steel) {
+			Sprite(ProjectileID.BloodRain, Projectile.Center, Color.White, Projectile.velocity.ToRotation() - MathHelper.PiOver2, glow);
+			return;
+		}
+		Main.instance.LoadProjectile(ProjectileID.ChainKnife);
+		Texture2D knife = TextureAssets.Projectile[ProjectileID.ChainKnife].Value;
+		for (int i = Math.Min(trail.Count, 6) - 1; i >= 1; i--)
+			Main.EntitySpriteDraw(knife, trail.Sample(i) - Main.screenPosition, null, glow with { A = 30 } * (0.5f * (1f - i / 6f)),
+				(Age - i) * 0.5f, knife.Size() / 2f, 1f, SpriteEffects.None);
+		Sprite(ProjectileID.ChainKnife, Projectile.Center, light, Age * 0.5f, glow);
+	}
+
+	// Arms clawing up out of the grave, or peels left spinning on the floor.
+	private void Patch(Color light, Color glow) {
+		float rise = Math.Min(1f, Math.Min(Age, Projectile.timeLeft) / 14f);
+		for (int i = -1; i <= 1; i++) {
+			Vector2 foot = Projectile.Bottom + new Vector2(i * 30f, 0f);
+			if (Tone == EffectTone.Grave) {
+				Main.instance.LoadItem(ItemID.ZombieArm);
+				Texture2D arm = TextureAssets.Item[ItemID.ZombieArm].Value;
+				float sway = MathF.Sin(Age * 0.18f + i * 2f);
+				// The sprite lies diagonally, grip at the lower left.
+				Main.EntitySpriteDraw(arm, foot - new Vector2(0f, rise * 16f + sway * 3f) - Main.screenPosition, null, light,
+					-MathHelper.PiOver4 + sway * 0.2f, arm.Size() / 2f, 1f, SpriteEffects.None);
+			}
+			else Sprite(ProjectileID.Bananarang, foot - new Vector2(0f, rise * 10f), light, Age * 0.25f + i, glow);
+		}
+	}
+
+	private static void Sprite(int type, Vector2 at, Color color, float rotation, Color glow) {
+		Main.instance.LoadProjectile(type);
+		Texture2D texture = TextureAssets.Projectile[type].Value;
+		Rectangle frame = texture.Frame(1, Math.Max(1, Main.projFrames[type]));
+		VfxTextures.Bloom(Main.spriteBatch, at - Main.screenPosition, glow, Math.Max(frame.Width, frame.Height) + 12f, 0.45f);
+		Main.EntitySpriteDraw(texture, at - Main.screenPosition, frame, color, rotation, frame.Size() / 2f, 1f, SpriteEffects.None);
 	}
 }
