@@ -22,11 +22,11 @@ Mods: {
 				}
 				Ranged: {
 					Label: "Ranged extras"
-					Tooltip: "Automatic reload, drawn bows and heat."
+					Tooltip: "Automatic reload, charged shots and heat."
 				}
 				Magic: {
 					Label: "Magic extras"
-					Tooltip: "Charged staves, heavier tomes and casting heat."
+					Tooltip: "Charged casts, heavier tomes and casting heat."
 				}
 				Whips: {
 					Label: "Focused lash"
@@ -142,7 +142,7 @@ Mods: {
 				}
 				WeaponEffects: {
 					Label: "Weapon effects"
-					Tooltip: "Sword crescents, mace trails and their sparks."
+					Tooltip: "Sword smears, mace trails and their sparks."
 				}
 				UseAnimations: {
 					Label: "Weapon use animations"

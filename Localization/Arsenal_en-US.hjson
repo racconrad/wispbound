@@ -1,16 +1,18 @@
 Mods: {
 	Wispbound: {
 		Arsenal: {
-			Bow: "Optional: hold right button to draw, release for a stronger shot"
+			Bow: "Reloads by itself. Hold right button to draw, release for a stronger shot"
 			Staff: "Optional: hold right button to charge, release for a stronger cast"
 			Gun: Reloads by itself; right button reloads early or finishes on the mark
 			Repeater: Reloads by itself; the last bolt hits harder
 			Shotgun: Reloads by itself; hits harder up close
 			Launcher: Reloads by itself; the first rocket hits harder
 			Auto: Hits harder while firing; reloads by itself
-			Flamer: Sustained fire hits harder
-			Caster: Sustained casting hits harder
-			Tome: Every fourth cast is stronger
+			Flamer: Sustained fire hits harder; reloads by itself
+			Caster: "Sustained casting hits harder. Hold right button to charge, release for a stronger cast"
+			Tome: "Every fourth cast is stronger. Hold right button to charge, release for a stronger cast"
+			Blade: "Hold right button to raise the blade, release for a heavy cut"
+			Charger: "Reloads by itself. Hold right button to charge, release for a stronger shot"
 			Spear: "The point hits harder; every third one pierces armour. Optional: hold right button to lunge"
 			Whip: "Right button: a single, harder lash that marks its target"
 		}

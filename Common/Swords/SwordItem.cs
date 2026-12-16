@@ -2,11 +2,10 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
-using Terraria.GameContent.UI;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Wispbound.Common.Vfx.Kit;
+using Wispbound.Common.Arsenal;
 using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Swords;
@@ -18,26 +17,21 @@ public class SwordItem : GlobalItem
 
 	private static bool On => WispboundWorldConfig.Now.Swords;
 
+	// The game calls this before it times the swing, so the speed below already knows which cut this is.
 	public override void UseAnimation(Item item, Player player) {
 		if (!On) return;
 		SwordPlayer combo = player.GetModPlayer<SwordPlayer>();
 		combo.Swing(item);
-		if (Main.dedServ || !Effects.Weapons) return;
-		Color color = ItemRarity.GetColor(item.rare);
-		float reach = item.Size.Length() * player.GetAdjustedItemScale(item) + 6f;
-		if (!combo.Finishing) {
-			SlashParticle.Spawn(player, color, reach, 10, 1);
-			return;
-		}
-		SlashParticle.Spawn(player, color, reach + 16f, 18, 3);
-		SoundEngine.PlaySound(SoundID.Item71 with { Pitch = 0.1f, Volume = 0.7f }, player.Center);
-		for (int i = 0; i < 14; i++)
-			new SparkParticle(player.MountedCenter + new Vector2(player.direction * reach, Main.rand.NextFloat(-30f, 30f)),
-				new Vector2(player.direction * Main.rand.NextFloat(2f, 8f), Main.rand.NextFloat(-3f, 3f)), color, 1f, 22, 0.93f).Emit();
+		if (!Main.dedServ && combo.Finishing) SoundEngine.PlaySound(SoundID.Item71 with { Pitch = 0.1f, Volume = 0.7f }, player.Center);
 	}
 
+	public override float UseSpeedMultiplier(Item item, Player player) =>
+		!On ? 1f : 1f / (player.GetModPlayer<SwordPlayer>().Finishing ? SwordRules.FinisherTime : SwordRules.CutTime);
+
 	public override void UseItemHitbox(Item item, Player player, ref Rectangle hitbox, ref bool noHitbox) {
-		if (On && player.GetModPlayer<SwordPlayer>().Finishing) hitbox.Inflate(16, 16);
+		if (!On) return;
+		if (player.GetModPlayer<ArsenalPlayer>().Charged > 0f) hitbox.Inflate(32, 32);
+		else if (player.GetModPlayer<SwordPlayer>().Finishing) hitbox.Inflate(16, 16);
 	}
 
 	public override void ModifyHitNPC(Item item, Player player, NPC target, ref NPC.HitModifiers modifiers) {

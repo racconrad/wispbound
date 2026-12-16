@@ -1,16 +1,18 @@
 Mods: {
 	Wispbound: {
 		Arsenal: {
-			Bow: "Opcional: mantén el clic derecho para tensar y suelta para un disparo más fuerte"
+			Bow: "Recarga solo. Mantén el clic derecho para tensar y suelta para un disparo más fuerte"
 			Staff: "Opcional: mantén el clic derecho para cargar y suelta para un hechizo más fuerte"
 			Gun: Recarga sola; el clic derecho recarga antes o la termina en la marca
 			Repeater: Recarga sola; el último virote pega más
 			Shotgun: Recarga sola; a quemarropa pega más
 			Launcher: Recarga sola; el primer cohete pega más
 			Auto: Gana fuerza al disparar; recarga sola
-			Flamer: El fuego sostenido pega más
-			Caster: El lanzamiento sostenido pega más
-			Tome: Cada cuarto lanzamiento es más fuerte
+			Flamer: El fuego sostenido pega más; recarga solo
+			Caster: "El lanzamiento sostenido pega más. Mantén el clic derecho para cargar y suelta para un hechizo más fuerte"
+			Tome: "Cada cuarto lanzamiento es más fuerte. Mantén el clic derecho para cargar y suelta para un hechizo más fuerte"
+			Blade: "Mantén el clic derecho para alzar la hoja y suelta para un tajo cargado"
+			Charger: "Recarga solo. Mantén el clic derecho para cargar y suelta para un disparo más fuerte"
 			Spear: "La punta pega más; cada tercera atraviesa la armadura. Opcional: mantén el clic derecho para embestir"
 			Whip: "Clic derecho: un latigazo único y más fuerte que marca al objetivo"
 		}

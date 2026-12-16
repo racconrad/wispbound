@@ -14,7 +14,7 @@ public class ArsenalItem : GlobalItem
 	// Holding fire through a reload simply resumes when it ends.
 	public override bool CanUseItem(Item item, Player player) {
 		if (player.whoAmI != Main.myPlayer) return true;
-		int rounds = ArsenalRules.Magazine(ArsenalRules.Live(item)).Rounds;
+		int rounds = ArsenalRules.Magazine(ArsenalRules.Live(item), item).Rounds;
 		ArsenalPlayer arms = player.GetModPlayer<ArsenalPlayer>();
 		return rounds == 0 || (arms.Reloading == 0 && arms.Spent < rounds);
 	}
@@ -22,13 +22,19 @@ public class ArsenalItem : GlobalItem
 	// Bows, staves and tomes are a touch slower; autofire is untouched.
 	public override float UseSpeedMultiplier(Item item, Player player) => 1f / ArsenalRules.Slow(ArsenalRules.Live(item));
 
+	public override void ModifyWeaponDamage(Item item, Player player, ref StatModifier damage) {
+		ArsenalPlayer arms = player.GetModPlayer<ArsenalPlayer>();
+		if (arms.Charged > 0f && item == player.HeldItem) damage *= arms.Charged;
+	}
+
 	public override void ModifyShootStats(Item item, Player player, ref Vector2 position, ref Vector2 velocity, ref int type,
 		ref int damage, ref float knockback) {
 		ArsenalPlayer arms = player.GetModPlayer<ArsenalPlayer>();
 		ArmKind kind = ArsenalRules.Live(item);
 		if (kind == ArmKind.None) return;
 		// What the slower use costs comes back here, so the ammunition's share is paid too.
-		float slow = ArsenalRules.Slow(kind), power = slow > 1f ? slow * ArsenalRules.Edge : 1f;
+		(int rounds, int reload) = ArsenalRules.Magazine(kind, item);
+		float slow = ArsenalRules.Slow(kind), power = slow > 1f ? slow * (rounds > 0 ? 1f : ArsenalRules.Edge) : 1f;
 		if (arms.Release > 0f) {
 			power *= arms.Release;
 			velocity *= 1.25f;
@@ -36,9 +42,8 @@ public class ArsenalItem : GlobalItem
 			Flash(player, velocity, new Color(255, 230, 150));
 			arms.Release = 0f;
 		}
-		(int rounds, int reload) = ArsenalRules.Magazine(kind);
 		if (rounds > 0) {
-			power *= ArsenalRules.Repay(rounds, item.useTime, reload);
+			power *= ArsenalRules.Repay(rounds, (int)(item.useTime * slow), reload);
 			bool first = kind == ArmKind.Launcher && arms.Spent == 0, last = kind == ArmKind.Repeater && arms.Spent == rounds - 1;
 			if (first) power *= 1f + ArsenalRules.FirstRocket;
 			if (last) power *= 1f + ArsenalRules.LastBolt;

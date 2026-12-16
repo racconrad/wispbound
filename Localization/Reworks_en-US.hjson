@@ -15,6 +15,7 @@ Mods: {
 			BreathingReed: "Traps small enemies in a bubble"
 			ProximityMineLauncher: "Mines set each other off"
 			NorthPole: "Leaves circling snowflakes"
+			AnchorFlail: Every third hit sends a wave along the ground
 			Shortsword: "Being struck just after a stab halves the blow and doubles your answer"
 			BloodRainBow: "Every fifth hit bursts"
 			VampireFrogStaff: "Every sixth bite bursts and heals you"

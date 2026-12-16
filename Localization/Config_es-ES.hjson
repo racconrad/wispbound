@@ -22,11 +22,11 @@ Mods: {
 				}
 				Ranged: {
 					Label: "Extras a distancia"
-					Tooltip: "Recarga automática, arcos tensados y calor."
+					Tooltip: "Recarga automática, disparos cargados y calor."
 				}
 				Magic: {
 					Label: "Extras de magia"
-					Tooltip: "Báculos cargados, tomos más pesados y calor al lanzar."
+					Tooltip: "Hechizos cargados, tomos más pesados y calor al lanzar."
 				}
 				Whips: {
 					Label: "Latigazo concentrado"

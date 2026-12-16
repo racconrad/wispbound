@@ -16,7 +16,7 @@ public class SwordPlayer : ModPlayer
 
 	internal void Swing(Item item) {
 		// A pause or another blade starts the combo over.
-		bool chained = item.type == sword && Main.GameUpdateCount - last <= (uint)Math.Max(60, item.useAnimation + 30);
+		bool chained = item.type == sword && Main.GameUpdateCount - last <= (uint)Math.Max(60, (int)(item.useAnimation * SwordRules.FinisherTime) + 30);
 		if (chained && Finishing) streak = Math.Min(SwordRules.MaxStreak, streak + 1);
 		beat = chained ? (beat + 1) % 3 : 0;
 		sword = item.type;

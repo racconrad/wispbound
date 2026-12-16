@@ -22,7 +22,7 @@ public partial class ReworkShot : GlobalProjectile
 
 	public override void OnSpawn(Projectile projectile, IEntitySource source) {
 		if (source is not EntitySource_ItemUse use || !ReworkRules.Reworked(use.Item) || !ReworkRules.On(use.Item.type)) return;
-		Weapon = ReworkRules.IsShortsword(use.Item) ? use.Item.type | Short : use.Item.type;
+		Weapon = ReworkRules.IsShortsword(use.Item) ? use.Item.type | Short : ReworkRules.Twin(use.Item);
 		Launch(projectile, use.Player);
 	}
 

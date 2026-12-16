@@ -9,15 +9,16 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Wispbound.Common.Vfx.Kit;
 using Wispbound.Common.Config;
+using Wispbound.Common.Arsenal;
 
 namespace Wispbound.Common.Whips;
 
-/// <summary>The game's whips gain a second strike on the right button: one enemy, harder, marked for the minions.
+/// <summary>Whips gain a second strike on the right button: one enemy, harder, marked for the minions.
 /// The ordinary lash keeps sweeping through many and leaves its element on each.</summary>
 public class FocusWhipItem : GlobalItem
 {
 	public override bool AppliesToEntity(Item entity, bool lateInstantiation) =>
-		lateInstantiation && entity.ModItem == null && entity.shoot > ProjectileID.None && ProjectileID.Sets.IsAWhip[entity.shoot];
+		lateInstantiation && ArsenalRules.Covered(entity) && entity.shoot > ProjectileID.None && ProjectileID.Sets.IsAWhip[entity.shoot];
 
 	public override bool AltFunctionUse(Item item, Player player) => WispboundWorldConfig.Now.Whips;
 
@@ -42,7 +43,7 @@ public class FocusWhipProjectile : GlobalProjectile
 		lateInstantiation && ProjectileID.Sets.IsAWhip[entity.type];
 
 	public override void OnSpawn(Projectile projectile, IEntitySource source) {
-		if (source is not EntitySource_ItemUse use || use.Item.ModItem != null || use.Player.altFunctionUse != 2) return;
+		if (source is not EntitySource_ItemUse use || !ArsenalRules.Covered(use.Item) || use.Player.altFunctionUse != 2) return;
 		focused = true;
 		projectile.damage = (int)(projectile.damage * Power);
 	}

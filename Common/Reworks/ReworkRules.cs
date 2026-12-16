@@ -1,6 +1,8 @@
 using Terraria;
 using Terraria.ID;
+using Wispbound.Common.Arsenal;
 using Wispbound.Common.Config;
+using Wispbound.Content.Items.Weapons.Ocean;
 
 namespace Wispbound.Common.Reworks;
 
@@ -14,9 +16,16 @@ internal static class ReworkRules
 	private static bool Blood(int type) => type is ItemID.BloodRainBow or ItemID.VampireFrogStaff or ItemID.DripplerFlail
 		or ItemID.SharpTears or ItemID.SanguineStaff or ItemID.Bananarang;
 
-	public static bool IsShortsword(Item item) => item.ModItem == null && item.useStyle == ItemUseStyleID.Rapier && item.damage > 0;
+	public static bool IsShortsword(Item item) => ArsenalRules.Covered(item) && item.useStyle == ItemUseStyleID.Rapier && item.damage > 0;
 
-	public static bool Reworked(Item item) => Weak(item.type) || Blood(item.type) || IsShortsword(item);
+	// The vanilla weapon whose rework an item follows: itself, or for this mod's, the one it is built like.
+	public static int Twin(Item item) => item.ModItem switch {
+		TetheredHarpoon => ItemID.Harpoon,
+		AnchorFlail => ItemID.KOCannon,
+		_ => item.type,
+	};
+
+	public static bool Reworked(Item item) => Weak(Twin(item)) || Blood(item.type) || IsShortsword(item);
 
 	// The host's switch for that half.
 	public static bool On(int type) => Blood(type) ? WispboundWorldConfig.Now.BloodWeapons : WispboundWorldConfig.Now.WeaponReworks;
@@ -29,6 +38,7 @@ internal static class ReworkRules
 		ItemID.ZombieArm or ItemID.AquaScepter => 1.35f,
 		ItemID.Sandgun or ItemID.SnowballCannon => 1.25f,
 		ItemID.Anchor or ItemID.KOCannon or ItemID.ProximityMineLauncher or ItemID.NorthPole => 1.15f,
-		_ => IsShortsword(item) ? 1.3f : 1f,
+		// The mod's own needle is already tuned to its tier.
+		_ => item.ModItem == null && IsShortsword(item) ? 1.3f : 1f,
 	};
 }

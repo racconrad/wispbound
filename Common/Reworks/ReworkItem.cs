@@ -36,7 +36,9 @@ public class ReworkItem : GlobalItem
 
 	public override void ModifyTooltips(Item item, List<TooltipLine> tooltips) {
 		if (!ReworkRules.On(item.type)) return;
-		string key = ReworkRules.IsShortsword(item) ? "Shortsword" : ItemID.Search.GetName(item.type);
+		string key = ReworkRules.IsShortsword(item) ? "Shortsword"
+			// The mod's anchor shares the punching cannon's wave but not its words.
+			: item.ModItem?.Name == "AnchorFlail" ? "AnchorFlail" : ItemID.Search.GetName(ReworkRules.Twin(item));
 		tooltips.Add(new TooltipLine(Mod, "Rework", Language.GetTextValue("Mods.Wispbound.Reworks." + key)));
 	}
 }
