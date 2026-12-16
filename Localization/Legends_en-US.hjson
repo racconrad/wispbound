@@ -1,0 +1,19 @@
+Mods: {
+	Wispbound: {
+		Legends: {
+			EnchantedSword: The finisher leaves spectral swords circling that fly at whatever you strike
+			Starfury: Marks what you hit; a charged cut rains stars on it
+			BladeofGrass: The third blow on the same enemy blooms into spores
+			FieryGreatsword: The finisher and the charged cut raise a pillar of fire
+			NightsEdge: Every third cut throws a shadow slash; each kill lengthens the next
+			Boomstick: The last shell throws you back and sets what is ahead on fire
+			Minishark: At full heat the rounds burn and pierce
+			BeesKnees: The charged shot releases a swarm
+			PhoenixBlaster: The last round of the magazine releases a phoenix
+			WaterBolt: Each bounce hits harder; charged, it splits in three
+			DemonScythe: A scythe that lands stays circling the enemy
+			SpaceGun: The third shot in a row leaps to another enemy
+		}
+		Projectiles.LegendEffect.DisplayName: Legendary echo
+	}
+}

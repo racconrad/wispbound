@@ -1,0 +1,19 @@
+Mods: {
+	Wispbound: {
+		Legends: {
+			EnchantedSword: El remate deja espadas espectrales girando que salen hacia lo que golpeas
+			Starfury: Marca a quien golpeas; un tajo cargado hace caer estrellas sobre él
+			BladeofGrass: El tercer golpe al mismo enemigo florece en esporas
+			FieryGreatsword: El remate y el tajo cargado levantan una columna de fuego
+			NightsEdge: Cada tercer tajo lanza un corte de sombra; cada muerte alarga el siguiente
+			Boomstick: El último cartucho te empuja hacia atrás y prende lo que tienes delante
+			Minishark: Al máximo calor las balas arden y perforan
+			BeesKnees: El disparo cargado suelta un enjambre
+			PhoenixBlaster: La última bala del cargador suelta un fénix
+			WaterBolt: Cada rebote pega más; cargado, se divide en tres
+			DemonScythe: La hoz que acierta se queda girando alrededor del enemigo
+			SpaceGun: El tercer disparo seguido salta a otro enemigo
+		}
+		Projectiles.LegendEffect.DisplayName: Eco legendario
+	}
+}
