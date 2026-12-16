@@ -61,7 +61,8 @@ namespace Wispbound.Common.Vanilla.Bosses
 		// Its own phantasmal bolts, from every hand and the head at once.
 		private void Barrage() => Volley(10, 10, 13, (npc, target, _) => {
 			foreach (NPC part in Main.ActiveNPCs) {
-				if (part.type is not (NPCID.MoonLordHand or NPCID.MoonLordHead) || (int)part.ai[3] != npc.whoAmI) continue;
+				// A destroyed hand or head stays as a socket, in a negative state, and stays silent.
+				if (part.type is not (NPCID.MoonLordHand or NPCID.MoonLordHead) || (int)part.ai[3] != npc.whoAmI || part.ai[0] < 0f) continue;
 				Shot(npc, ProjectileID.PhantasmalBolt, part.Center, Toward(part.Center, target.Center) * 7f, BoltDamage);
 			}
 			Shot(npc, ProjectileID.PhantasmalBolt, npc.Center, Toward(npc.Center, target.Center) * 8f, BoltDamage);

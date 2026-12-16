@@ -21,6 +21,7 @@ namespace Wispbound.Content.Projectiles.VanillaBoss
 
 		private DartStyle Look => BossStyles.Darts[(int)Projectile.ai[0]];
 		private bool Waiting => Projectile.localAI[0] <= Projectile.ai[1];
+		internal bool Pending => Waiting;
 		private NPC Owner => Projectile.ai[2] > 0f && Main.npc[(int)Projectile.ai[2] - 1].active ? Main.npc[(int)Projectile.ai[2] - 1] : null;
 		private Vector2 offset;
 		private float spread;
