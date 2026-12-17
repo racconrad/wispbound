@@ -20,6 +20,7 @@ public partial class ReworkEffect
 		EffectTone.Steel => (new Color(200, 215, 230), DustID.Silver),
 		EffectTone.Frost => (new Color(150, 220, 255), DustID.IceTorch),
 		EffectTone.Grave => (new Color(120, 180, 90), DustID.GreenBlood),
+		EffectTone.Violet => (new Color(180, 110, 255), DustID.PurpleTorch),
 		_ => (new Color(255, 225, 60), DustID.YellowTorch),
 	};
 

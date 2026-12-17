@@ -61,7 +61,34 @@ public partial class ReworkShot
 			arms.Riposte = false;
 			return;
 		}
+		int gem = Gems.GemTraits.StaffOf(Weapon);
+		if (gem >= 0) {
+			Gems.GemTraits.Hit(player, source, target, gem, 1, damage, kind);
+			return;
+		}
 		switch (Weapon) {
+			case ItemID.EnchantedBoomerang:
+				Nth(3, () => Effect(EffectKind.Seeker, EffectTone.Steel, target.Center, -Vector2.UnitY * 6f, damage * 2 / 3));
+				break;
+			case ItemID.IceBoomerang:
+				Nth(3, () => Effect(EffectKind.Orbit, EffectTone.Frost, target.Center, Vector2.Zero, damage / 3));
+				break;
+			case ItemID.Flamarang:
+				Nth(4, () => Effect(EffectKind.Zone, EffectTone.Blood, target.Bottom, Vector2.Zero, damage / 3));
+				break;
+			case ItemID.Blowpipe:
+				target.AddBuff(BuffID.Poisoned, 240);
+				Nth(5, () => Effect(EffectKind.Zone, EffectTone.Grave, target.Bottom, Vector2.Zero, damage / 3));
+				break;
+			case ItemID.SpaceGun:
+				Nth(4, () => Effect(EffectKind.Nova, EffectTone.Steel, target.Center, Vector2.Zero, damage));
+				break;
+			case ItemID.FlintlockPistol:
+				Nth(3, () => Effect(EffectKind.Nova, EffectTone.Peel, target.Center, Vector2.Zero, damage / 2));
+				break;
+			case ItemID.WandofSparking:
+				Nth(3, () => Effect(EffectKind.Orbit, EffectTone.Peel, target.Center, Vector2.Zero, damage / 4));
+				break;
 			case ItemID.Harpoon:
 				target.AddBuff(ModContent.BuffType<HarpoonedBuff>(), 180);
 				break;

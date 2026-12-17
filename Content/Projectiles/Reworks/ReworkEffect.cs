@@ -8,7 +8,7 @@ namespace Wispbound.Content.Projectiles.Reworks;
 
 internal enum EffectKind { Nova, Seeker, Wave, Orbit, Zone }
 
-internal enum EffectTone { Blood, Steel, Frost, Grave, Peel }
+internal enum EffectTone { Blood, Steel, Frost, Grave, Peel, Violet }
 
 // The extra blows of the reworked weapons: a burst, a homing drop, a ground wave, circling flakes, a holding patch.
 public partial class ReworkEffect : ModProjectile

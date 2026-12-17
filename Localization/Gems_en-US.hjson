@@ -1,0 +1,15 @@
+Mods: {
+	Wispbound: {
+		Gems.Panel: "Gem sockets"
+		Gems.Empty: "Empty socket"
+		Gems.Effect.0: "bolts home in on enemies; every second hit releases a seeking shard"
+		Gems.Effect.1: "one more bolt in the fan; hits leave circling lights"
+		Gems.Effect.2: "bolts pass through one more enemy; hits leave freezing patches"
+		Gems.Effect.3: "poisons; hits leave poison patches and heal you"
+		Gems.Effect.4: "sets on fire; hits burst"
+		Gems.Effect.5: "+12% damage, +8% critical chance; hits send waves along the ground"
+		Items.GemStaff.DisplayName: "Gem Staff [Amber Staff]"
+		Items.GemStaff.Tooltip: "Right-click in the inventory to open its sockets\nThe gems in them change the bolt\nMore of one gem makes its effect stronger"
+		Projectiles.GemBolt.DisplayName: "Gem Bolt"
+	}
+}
