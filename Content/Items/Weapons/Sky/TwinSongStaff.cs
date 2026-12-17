@@ -18,7 +18,7 @@ public class TwinSongStaff : MinionStaff
 	public override void SetDefaults() {
 		base.SetDefaults();
 		Item.width = Item.height = 42;
-		Item.damage = 42;
+		Item.damage = 28;
 		Item.SetShopValues(ItemRarityColor.LightRed4, Item.sellPrice(gold: 2));
 	}
 

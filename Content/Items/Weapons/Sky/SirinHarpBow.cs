@@ -16,7 +16,7 @@ public class SirinHarpBow : ModItem, IMarkSource
 		Item.width = 24;
 		Item.height = 48;
 		Item.DamageType = DamageClass.Ranged;
-		Item.damage = 54;
+		Item.damage = 44;
 		Item.knockBack = 3f;
 		Item.useTime = Item.useAnimation = 22;
 		Item.useStyle = ItemUseStyleID.Shoot;

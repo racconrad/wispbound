@@ -16,7 +16,7 @@ public class ChoraleLyre : ModItem, IMarkSource
 	public override void SetDefaults() {
 		Item.width = Item.height = 34;
 		Item.DamageType = DamageClass.Magic;
-		Item.damage = 52;
+		Item.damage = 40;
 		Item.mana = 10;
 		Item.knockBack = 2f;
 		Item.useTime = Item.useAnimation = 23;

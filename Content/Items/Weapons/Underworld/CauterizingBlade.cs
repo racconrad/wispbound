@@ -28,7 +28,7 @@ public class CauterizingBlade : ModItem, IMarkSource
 
 	public override void SetDefaults() {
 		Item.width = Item.height = 52;
-		Item.damage = 45;
+		Item.damage = 38;
 		Item.knockBack = 6f;
 		Item.DamageType = DamageClass.Melee;
 		Item.useStyle = ItemUseStyleID.Swing;

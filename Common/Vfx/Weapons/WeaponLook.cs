@@ -28,6 +28,7 @@ internal static partial class WeaponLooks
 		AddBiomes();
 		AddLate();
 		AddGuardians();
+		AddRelics();
 	}
 
 	public static WeaponLook For(Item item) =>

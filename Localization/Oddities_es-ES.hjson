@@ -9,7 +9,7 @@ Mods: {
 		Items.CrowStaff.DisplayName: "Báculo del cuervo [Báculo de cuervo]"
 		Items.CrowStaff.Tooltip: "Lanza un cuervo que se posa en el primer enemigo que encuentra\nMientras está posado, cada rayo que lanzas sale del cuervo"
 		Items.Typewriter.DisplayName: "Máquina de escribir [Aserradero]"
-		Items.Typewriter.Tooltip: "Escribe una letra con cada disparo, con lo que dice el juego: una frase de un NPC, o el nombre de un objeto, una criatura o un efecto\nLa última letra de cada frase es grande y hace lo que su tipo de frase\nObjeto: estalla. Criatura: quema. Efecto: te cura. Frase de NPC: ralentiza y confunde. A veces solo escribe ERROR"
+		Items.Typewriter.Tooltip: "Escribe una letra con cada disparo, con lo que dice el juego: una frase de un NPC, o el nombre de un objeto, una criatura o un efecto\nLas letras esperan sobre tu cabeza hasta completar la frase y luego salen todas buscando enemigos\nLa vocal con que empieza o termina la frase decide el vuelo: A ráfaga, E espiral, I lluvia, O anillo, U onda\nLa última letra de cada frase es grande y hace lo que su tipo de frase\nObjeto: estalla. Criatura: quema. Efecto: te cura. Frase de NPC: ralentiza y confunde. A veces solo escribe ERROR"
 		Items.IAmTheBug.DisplayName: "Yo soy el bicho [Buggy]"
 		Items.IAmTheBug.Tooltip: "Aparece un bicho, entra en pánico y dispara un láser ridículo\nLuego se cae"
 		Items.DiceStormSceptre.DisplayName: "Cetro de la tormenta de dados [Báculo de ventisca]"

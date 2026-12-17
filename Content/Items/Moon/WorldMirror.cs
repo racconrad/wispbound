@@ -12,6 +12,7 @@ namespace Wispbound.Content.Items.Moon;
 public class WorldMirror : MoonCurio
 {
 	public override void SetDefaults() {
+		Item.value = Item.sellPrice(gold: 2);
 		base.SetDefaults();
 		Item.rare = ItemRarityID.Red;
 	}

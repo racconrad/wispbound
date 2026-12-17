@@ -15,6 +15,8 @@ public static class HiddenWeapons
 		"CauterizingBlade", "GashadokuroSutra", "RaijuStaff", "PrismRock",
 		"SluiceHook", "ShardCaster", "SerpentCoilTome",
 		"VoidReaver", "WispiteSword", "PilgrimBlade", "VowBow", "BeadWhip", "DeepSong", "HollowCrownBow", "GauntletScepter",
+		"FaeMoteWand", "SpiritRiftScepter", "BloomcapLauncher", "BogLash", "Thunderfork", "CloudCaller",
+		"KarakasaParasol", "ChochinLantern", "ProcessionBell", "ProcessionBanner",
 	};
 
 	public static bool IsHidden(Item item) {

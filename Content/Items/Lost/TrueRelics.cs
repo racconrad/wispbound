@@ -37,7 +37,7 @@ public class TrueBlade : TrueRelic
 
 	public override void SetDefaults() {
 		Item.DamageType = DamageClass.Melee;
-		Item.damage = 80;
+		Item.damage = 70;
 		Item.knockBack = 6f;
 		Item.useStyle = ItemUseStyleID.Swing;
 		Item.useTime = Item.useAnimation = 20;
@@ -115,7 +115,7 @@ public class TrueStaff : TrueRelic
 
 	public override void SetDefaults() {
 		Item.DefaultToStaff(ModContent.ProjectileType<LightLanceProj>(), 13f, 30, 16);
-		Item.damage = 80;
+		Item.damage = 60;
 		Item.knockBack = 5f;
 		Item.UseSound = SoundID.Item43;
 		Blessed();

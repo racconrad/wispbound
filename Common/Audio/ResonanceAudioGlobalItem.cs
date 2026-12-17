@@ -10,7 +10,7 @@ namespace Wispbound.Common.Audio;
 public sealed class ResonanceAudioGlobalItem : GlobalItem
 {
 	public override bool AppliesToEntity(Item entity, bool lateInstantiation) =>
-		entity.ModItem?.Mod is Wispbound && entity.ModItem is IMarkSource;
+		entity.ModItem?.Mod is Wispbound && (entity.ModItem is IMarkSource || WeaponAudioTable.TryGetItem(entity, out _));
 
 	public override void SetDefaults(Item entity) {
 		if (WeaponAudioTable.TryGetItem(entity, out WeaponSoundProfile profile) && profile.Use is SoundStyle use)

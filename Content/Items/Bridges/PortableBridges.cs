@@ -19,6 +19,7 @@ public abstract class PortableBridge : PlaceholderItem
 		Item.useStyle = ItemUseStyleID.HoldUp;
 		Item.UseSound = SoundID.Item23;
 		Item.rare = ItemRarityID.Green;
+		Item.value = Rope ? Item.sellPrice(silver: 1) : Item.sellPrice(silver: 80);
 	}
 
 	public override bool CanUseItem(Player player) {

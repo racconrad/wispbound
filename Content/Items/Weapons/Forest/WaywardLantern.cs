@@ -14,7 +14,7 @@ public class WaywardLantern : ModItem, IMarkSource
 		Item.DefaultToMagicWeapon(ModContent.ProjectileType<WaywardWisp>(), 32, 1f, false);
 		Item.width = 24;
 		Item.height = 34;
-		Item.damage = 26;
+		Item.damage = 22;
 		Item.mana = 8;
 		Item.knockBack = 2f;
 		Item.channel = true;

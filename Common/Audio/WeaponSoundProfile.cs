@@ -38,6 +38,8 @@ public static partial class WeaponAudioTable
 		RegisterNatureBiomes();
 		RegisterLateBiomes();
 		RegisterSkyHollow();
+		RegisterMoon();
+		RegisterRelics();
 	}
 
 	static partial void RegisterCore();
@@ -45,6 +47,8 @@ public static partial class WeaponAudioTable
 	static partial void RegisterNatureBiomes();
 	static partial void RegisterLateBiomes();
 	static partial void RegisterSkyHollow();
+	static partial void RegisterMoon();
+	static partial void RegisterRelics();
 
 	public static bool TryGetItem(Item item, out WeaponSoundProfile profile) {
 		if (item?.ModItem is ModItem modItem && Items.TryGetValue(modItem.Name, out profile))

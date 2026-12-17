@@ -9,7 +9,7 @@ Mods: {
 		Items.CrowStaff.DisplayName: "Crow Staff [Raven Staff]"
 		Items.CrowStaff.Tooltip: "Throws a crow that lands on the first enemy it meets\nWhile it sits there, every bolt you cast leaves from the crow"
 		Items.Typewriter.DisplayName: "Typewriter [Sawmill]"
-		Items.Typewriter.Tooltip: "Types a letter with each shot, from what the game says: an NPC's line, or the name of an item, a creature or a buff\nThe last letter of each phrase is big and does what its kind of phrase does\nItem: bursts. Creature: burns. Buff: heals you. NPC line: slows and confuses. Now and then it only types ERROR"
+		Items.Typewriter.Tooltip: "Types a letter with each shot, from what the game says: an NPC's line, or the name of an item, a creature or a buff\nThe letters wait over your head until the phrase is done, then all fly and seek enemies\nThe vowel the phrase starts or ends with sets the flight: A volley, E spiral, I rain, O ring, U wave\nThe last letter of each phrase is big and does what its kind of phrase does\nItem: bursts. Creature: burns. Buff: heals you. NPC line: slows and confuses. Now and then it only types ERROR"
 		Items.IAmTheBug.DisplayName: "I Am The Bug [Buggy]"
 		Items.IAmTheBug.Tooltip: "A bug turns up, panics and fires a ridiculous laser\nThen it falls over"
 		Items.DiceStormSceptre.DisplayName: "Dice Storm Sceptre [Blizzard Staff]"

@@ -15,12 +15,18 @@ public abstract class MoonCurio : ModItem
 		Item.useTime = Item.useAnimation = 30;
 		Item.UseSound = SoundID.Item29;
 		Item.rare = ItemRarityID.LightPurple;
+		Item.value = Item.sellPrice(gold: 2);
 	}
 }
 
 // Carries the wielder back to where they last fell.
 public class MoonMirror : MoonCurio
 {
+	public override void SetDefaults() {
+		base.SetDefaults();
+		Item.value = Item.sellPrice(gold: 1);
+	}
+
 	public override bool CanUseItem(Player player) => player.showLastDeath;
 
 	public override bool? UseItem(Player player) {
