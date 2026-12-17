@@ -9,14 +9,7 @@ using Wispbound.Content.NPCs.Jungle.Prism;
 
 namespace Wispbound.Content.Items.Prism;
 
-// Stand-in art: the game's own sprite for the item named in Look; an item with its own drawing leaves Look at 0.
-public abstract class PlaceholderItem : ModItem
-{
-	protected virtual int Look => 0;
-	public override string Texture => Look > 0 ? "Terraria/Images/Item_" + Look : base.Texture;
-}
-
-public class MireSap : PlaceholderItem
+public class MireSap : ModItem
 {
 	public override void SetStaticDefaults() => Item.ResearchUnlockCount = 25;
 
@@ -42,7 +35,7 @@ public class MireSeed : BossSummon
 		.AddIngredient<SpiritEssence>(12).AddIngredient(ItemID.CrystalShard, 10).AddTile(TileID.MythrilAnvil).Register();
 }
 
-public class MireBag : PlaceholderItem
+public class MireBag : ModItem
 {
 	public override void SetStaticDefaults() {
 		ItemID.Sets.BossBag[Type] = true;

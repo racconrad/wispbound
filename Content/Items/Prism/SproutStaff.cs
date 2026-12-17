@@ -25,8 +25,6 @@ public class SproutStaff : MinionStaff
 
 public class SproutBuff : ModBuff
 {
-	public override string Texture => "Terraria/Images/Buff_" + BuffID.Regeneration;
-
 	public override void SetStaticDefaults() {
 		Main.buffNoSave[Type] = true;
 		Main.buffNoTimeDisplay[Type] = true;
@@ -54,9 +52,9 @@ public class SproutPlayer : ModPlayer
 public class SproutMinion : ModProjectile
 {
 	private const float Range = 600f, Inertia = 16f;
-	public override string Texture => "Terraria/Images/Item_" + ItemID.Daybloom;
 
 	public override void SetStaticDefaults() {
+		Main.projFrames[Type] = 2;
 		Main.projPet[Type] = true;
 		ProjectileID.Sets.MinionTargettingFeature[Type] = true;
 		ProjectileID.Sets.MinionSacrificable[Type] = true;
@@ -115,10 +113,8 @@ public class SproutMinion : ModProjectile
 
 	// Each head is a snatcher on a stalk; the mouths work while there is prey.
 	public override bool PreDraw(ref Color lightColor) {
-		Main.instance.LoadNPC(NPCID.Snatcher);
-		Microsoft.Xna.Framework.Graphics.Texture2D texture = Terraria.GameContent.TextureAssets.Npc[NPCID.Snatcher].Value;
-		int frames = System.Math.Max(1, Main.npcFrameCount[NPCID.Snatcher]);
-		Microsoft.Xna.Framework.Rectangle frame = texture.Frame(1, frames, 0, Projectile.localAI[0] > 0f ? (int)(Main.GameUpdateCount / 6 % (ulong)frames) : 0);
+		Microsoft.Xna.Framework.Graphics.Texture2D texture = Terraria.GameContent.TextureAssets.Projectile[Type].Value;
+		Microsoft.Xna.Framework.Rectangle frame = texture.Frame(1, 2, 0, Projectile.localAI[0] > 0f ? (int)(Main.GameUpdateCount / 8 % 2UL) : 0);
 		Vector2 root = Projectile.Center + new Vector2(0f, 14f) - Main.screenPosition;
 		var flip = Projectile.velocity.X < 0f ? Microsoft.Xna.Framework.Graphics.SpriteEffects.FlipHorizontally : Microsoft.Xna.Framework.Graphics.SpriteEffects.None;
 		for (int i = 0; i < Heads; i++) {

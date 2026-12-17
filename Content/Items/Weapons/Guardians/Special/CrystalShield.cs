@@ -2,11 +2,10 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Content.Items.Materials.Guardians;
-using Wispbound.Content.Items.Prism;
 
 namespace Wispbound.Content.Items.Weapons.Guardians.Special;
 
-public class CrystalShield : PlaceholderItem
+public class CrystalShield : ModItem
 {
 	public override void SetDefaults() {
 		Item.width = Item.height = 28;

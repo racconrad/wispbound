@@ -6,7 +6,7 @@ using Wispbound.Common.Vfx;
 
 namespace Wispbound.Content.Items.Prism;
 
-public class VerdantHeart : PlaceholderItem
+public class VerdantHeart : ModItem
 {
 	public override void SetDefaults() {
 		Item.width = Item.height = 28;

@@ -5,12 +5,11 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Common.Vfx;
 using Wispbound.Content.Items.Materials.Guardians;
-using Wispbound.Content.Items.Prism;
 
 namespace Wispbound.Content.Items.Weapons.Guardians.Special;
 
 // A key-blade: its swing throws a slash that passes through walls.
-public class RiftKey : PlaceholderItem
+public class RiftKey : ModItem
 {
 	public override void SetDefaults() {
 		Item.width = Item.height = 44;

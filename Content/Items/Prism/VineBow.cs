@@ -6,7 +6,7 @@ using Terraria.ModLoader;
 namespace Wispbound.Content.Items.Prism;
 
 // Every arrow is a vine arrow: the enemies it strikes are joined and share part of each later hit.
-public class VineBow : PlaceholderItem
+public class VineBow : ModItem
 {
 	public override void SetDefaults() {
 		Item.DefaultToBow(20, 12f, true);

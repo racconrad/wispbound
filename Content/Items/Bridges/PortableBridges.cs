@@ -1,13 +1,13 @@
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
+using Terraria.ModLoader;
 using Wispbound.Common.Bridges;
-using Wispbound.Content.Items.Prism;
 
 namespace Wispbound.Content.Items.Bridges;
 
 // The first use anchors the start, the second lays the bridge to the cursor; right-click or another item cancels.
-public abstract class PortableBridge : PlaceholderItem
+public abstract class PortableBridge : ModItem
 {
 	public abstract bool Rope { get; }
 

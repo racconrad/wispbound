@@ -7,7 +7,7 @@ using Wispbound.Common.Vfx;
 namespace Wispbound.Content.Items.Prism;
 
 // Letting go mid-air leaves a root under your feet for three seconds.
-public class RootHook : PlaceholderItem
+public class RootHook : ModItem
 {
 	public override void SetDefaults() {
 		Item.CloneDefaults(ItemID.AmethystHook);

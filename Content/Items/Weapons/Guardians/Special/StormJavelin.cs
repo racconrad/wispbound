@@ -3,13 +3,12 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Content.Items.Materials.Guardians;
-using Wispbound.Content.Items.Prism;
 using Wispbound.Content.Projectiles;
 
 namespace Wispbound.Content.Items.Weapons.Guardians.Special;
 
 // Stays where it lands and calls three strikes of lightning down on that spot.
-public class StormJavelin : PlaceholderItem
+public class StormJavelin : ModItem
 {
 	public override void SetDefaults() {
 		Item.width = Item.height = 40;
@@ -33,7 +32,6 @@ public class StormJavelin : PlaceholderItem
 public class JavelinProj : ModProjectile
 {
 	private static readonly int[] Strikes = [40, 55, 70];
-	public override string Texture => "Terraria/Images/Projectile_" + ProjectileID.ThunderSpear;
 
 	public override void SetDefaults() {
 		Projectile.width = Projectile.height = 16;
@@ -49,7 +47,7 @@ public class JavelinProj : ModProjectile
 	public override void AI() {
 		if (Projectile.ai[0] == 0f && Projectile.ai[1] == 0f) {
 			Projectile.velocity.Y += 0.25f;
-			Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
+			Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver4;
 			return;
 		}
 		Projectile.velocity = Vector2.Zero;

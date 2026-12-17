@@ -5,13 +5,12 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Common.Vfx;
 using Wispbound.Content.Items.Materials.Guardians;
-using Wispbound.Content.Items.Prism;
 using Wispbound.Content.Projectiles;
 
 namespace Wispbound.Content.Items.Weapons.Guardians.Special;
 
 // Hold to gather shards around you, one for every quarter second; let go and they fly at the cursor.
-public class CrystalGrimoire : PlaceholderItem
+public class CrystalGrimoire : ModItem
 {
 	public override void SetDefaults() {
 		Item.width = Item.height = 30;

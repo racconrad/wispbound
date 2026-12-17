@@ -10,7 +10,7 @@ using Wispbound.Common.Vfx;
 namespace Wispbound.Content.Items.Prism;
 
 // Hold to swell a spore lantern beside you; let go and it bursts into a cloud that lingers.
-public class SporeTome : PlaceholderItem
+public class SporeTome : ModItem
 {
 	public override void SetDefaults() {
 		Item.width = Item.height = 32;
@@ -34,13 +34,11 @@ public class SporeLantern : ModProjectile
 {
 	private const int Full = 150;
 	private static readonly Color Cloud = new(60, 230, 210);
-	public override string Texture => "Terraria/Images/Item_" + ItemID.ChineseLantern;
 
 	// The lantern turns teal as it swells; the spore ring around it is dust.
 	public override bool PreDraw(ref Color lightColor) {
 		float charge = MathHelper.Min(Projectile.ai[0] / Full, 1f);
-		Main.instance.LoadItem(ItemID.ChineseLantern);
-		Texture2D tex = TextureAssets.Item[ItemID.ChineseLantern].Value;
+		Texture2D tex = TextureAssets.Projectile[Type].Value;
 		Vector2 at = Projectile.Center - Main.screenPosition;
 		PixelFx.Underglow(Main.spriteBatch, at, Cloud, 12f + 10f * charge, 0.3f + 0.4f * charge);
 		Main.EntitySpriteDraw(tex, at, null, Color.Lerp(lightColor, Cloud, 0.3f + 0.6f * charge), Projectile.rotation, tex.Size() / 2f, 1f, SpriteEffects.None);

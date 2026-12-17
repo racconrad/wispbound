@@ -2,12 +2,11 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Wispbound.Content.Items.Prism;
 
 namespace Wispbound.Content.Items.Weapons.Oddities;
 
 // The Hard Mode mage weapons with a joke or a trick of their own.
-public abstract class OddityStaff : PlaceholderItem
+public abstract class OddityStaff : ModItem
 {
 	protected void Cast(int damage, int mana, int time, int gold, SoundStyle sound, int rare = ItemRarityID.Pink) {
 		Item.width = Item.height = 36;

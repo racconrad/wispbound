@@ -7,13 +7,12 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Common.Vfx;
 using Wispbound.Content.Items.Materials.Guardians;
-using Wispbound.Content.Items.Prism;
 using Wispbound.Content.Projectiles;
 
 namespace Wispbound.Content.Items.Weapons.Guardians.Special;
 
 // A sentry lantern that lets fire after the nearest enemy.
-public class SentryLanternStaff : PlaceholderItem
+public class SentryLanternStaff : ModItem
 {
 	public override void SetDefaults() {
 		Item.width = Item.height = 40;
@@ -42,8 +41,6 @@ public class SentryLanternStaff : PlaceholderItem
 
 public class LanternSentry : ModProjectile
 {
-	public override string Texture => "Terraria/Images/Item_" + ItemID.HeartLantern;
-
 	public override void SetDefaults() {
 		Projectile.width = Projectile.height = 24;
 		Projectile.sentry = true;
@@ -58,8 +55,7 @@ public class LanternSentry : ModProjectile
 	public override bool PreDraw(ref Color lightColor) {
 		float pulse = 0.5f + 0.5f * System.MathF.Sin(Projectile.ai[0] * 0.1f);
 		float flare = Projectile.ai[0] % 70 < 8 ? 1f : 0f;
-		Main.instance.LoadItem(ItemID.HeartLantern);
-		Texture2D tex = TextureAssets.Item[ItemID.HeartLantern].Value;
+		Texture2D tex = TextureAssets.Projectile[Type].Value;
 		Vector2 at = Projectile.Center - Main.screenPosition;
 		PixelFx.Underglow(Main.spriteBatch, at, new Color(110, 220, 255), 14f + 6f * pulse, 0.3f + 0.3f * pulse + 0.4f * flare);
 		Main.EntitySpriteDraw(tex, at, null, Color.Lerp(lightColor, Color.White, 0.5f + 0.3f * pulse + 0.2f * flare), 0f, tex.Size() / 2f, 1f, SpriteEffects.None);

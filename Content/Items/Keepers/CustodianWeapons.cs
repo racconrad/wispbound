@@ -5,14 +5,13 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Common.Resonance;
 using Wispbound.Common.Vfx;
-using Wispbound.Content.Items.Prism;
 using Wispbound.Content.Items.Weapons;
 using Wispbound.Content.Projectiles;
 
 namespace Wispbound.Content.Items.Keepers;
 
 // Struck enemies drag: the blade's hit shackles them and slows them for two and a half seconds.
-public class ShackleBlade : PlaceholderItem
+public class ShackleBlade : ModItem
 {
 	public override void SetDefaults() {
 		Item.width = Item.height = 44;
@@ -38,7 +37,7 @@ public class ShackleBlade : PlaceholderItem
 }
 
 // Arrows go through up to three enemies.
-public class LinkBow : PlaceholderItem
+public class LinkBow : ModItem
 {
 	public override void SetDefaults() {
 		Item.DefaultToBow(22, 13f, true);
@@ -73,7 +72,7 @@ public class LinkBolt : ModProjectile
 }
 
 // A bell tolls out from the player in a widening ring.
-public class TollTome : PlaceholderItem
+public class TollTome : ModItem
 {
 	public override void SetDefaults() {
 		Item.width = Item.height = 30;
@@ -149,8 +148,6 @@ public class WardenStaff : MinionStaff
 
 public class WardenBuff : ModBuff
 {
-	public override string Texture => "Terraria/Images/Buff_" + BuffID.Regeneration;
-
 	public override void SetStaticDefaults() {
 		Main.buffNoSave[Type] = true;
 		Main.buffNoTimeDisplay[Type] = true;
@@ -169,7 +166,6 @@ public class WardenBuff : ModBuff
 public class WardenMinion : ModProjectile
 {
 	private const float Range = 650f;
-	public override string Texture => "Terraria/Images/Projectile_" + ProjectileID.BookOfSkullsSkull;
 
 	public override void SetStaticDefaults() {
 		Main.projPet[Type] = true;
@@ -202,8 +198,8 @@ public class WardenMinion : ModProjectile
 		Player owner = Main.player[Projectile.owner];
 		Vector2 at = Projectile.Center - Main.screenPosition;
 		PixelFx.Line(Main.spriteBatch, owner.Center - Main.screenPosition, at, new Color(90, 100, 130) * 0.8f, new Color(170, 180, 215) * 0.8f, 1, 10f);
-		Texture2D tex = PixelFx.Proj(ProjectileID.BookOfSkullsSkull);
-		Rectangle frame = PixelFx.ProjFrame(ProjectileID.BookOfSkullsSkull, tex, (int)(Main.GameUpdateCount / 6));
+		Texture2D tex = Terraria.GameContent.TextureAssets.Projectile[Type].Value;
+		Rectangle frame = tex.Frame();
 		PixelFx.Ghosts(Projectile, tex, frame, new Color(140, 170, 255), 0.5f);
 		Main.EntitySpriteDraw(tex, at, frame, new Color(210, 225, 255), Projectile.rotation, frame.Size() / 2f, 1f,
 			Projectile.velocity.X < 0f ? SpriteEffects.FlipHorizontally : SpriteEffects.None);

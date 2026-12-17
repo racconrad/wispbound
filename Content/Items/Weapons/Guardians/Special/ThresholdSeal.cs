@@ -2,12 +2,11 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Content.Items.Materials.Guardians;
-using Wispbound.Content.Items.Prism;
 
 namespace Wispbound.Content.Items.Weapons.Guardians.Special;
 
 // The last seal: it takes the cores of all four special guardians.
-public class ThresholdSeal : PlaceholderItem
+public class ThresholdSeal : ModItem
 {
 	public override void SetDefaults() {
 		Item.width = Item.height = 28;

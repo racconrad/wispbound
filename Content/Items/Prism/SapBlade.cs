@@ -6,7 +6,7 @@ using Wispbound.Content.Projectiles;
 namespace Wispbound.Content.Items.Prism;
 
 // Every hit leaves a bud; the third bursts, and the burst also finds the nearest other enemy.
-public class SapBlade : PlaceholderItem
+public class SapBlade : ModItem
 {
 	public override void SetDefaults() {
 		Item.width = Item.height = 40;

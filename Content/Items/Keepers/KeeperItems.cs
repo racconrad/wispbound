@@ -6,14 +6,13 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Common.Systems.Structures;
 using Wispbound.Content.Items.Moon;
-using Wispbound.Content.Items.Prism;
 using Wispbound.Content.NPCs.Dungeon.Keepers;
 using Wispbound.Content.Projectiles;
 
 namespace Wispbound.Content.Items.Keepers;
 
 // Everything the dungeon's keepers drop or need is made of dungeon things only.
-public class LibrarianPage : PlaceholderItem
+public class LibrarianPage : ModItem
 {
 	public override void SetStaticDefaults() => Item.ResearchUnlockCount = 25;
 
@@ -34,7 +33,7 @@ public class ForbiddenTome : BossSummon
 		.AddIngredient(ItemID.Ectoplasm, 6).AddTile(TileID.Bookcases).Register();
 }
 
-public class ArchiveTome : PlaceholderItem
+public class ArchiveTome : ModItem
 {
 	public override void SetDefaults() {
 		Item.width = Item.height = 28;
@@ -60,7 +59,7 @@ public class ArchiveTome : PlaceholderItem
 	}
 }
 
-public class ReadingLamp : PlaceholderItem
+public class ReadingLamp : ModItem
 {
 	public override void SetDefaults() {
 		Item.width = Item.height = 24;
@@ -75,7 +74,7 @@ public class ReadingLamp : PlaceholderItem
 	}
 }
 
-public class CustodianLink : PlaceholderItem
+public class CustodianLink : ModItem
 {
 	public override void SetStaticDefaults() => Item.ResearchUnlockCount = 25;
 
@@ -96,7 +95,7 @@ public class CustodianSeal : BossSummon
 		.AddIngredient(ItemID.Chain, 20).AddTile(TileID.BoneWelder).Register();
 }
 
-public class CustodianShackle : PlaceholderItem
+public class CustodianShackle : ModItem
 {
 	public override void SetDefaults() {
 		Item.width = Item.height = 28;
@@ -112,7 +111,7 @@ public class CustodianShackle : PlaceholderItem
 	}
 }
 
-public class CustodianBag : PlaceholderItem
+public class CustodianBag : ModItem
 {
 	public override void SetStaticDefaults() {
 		ItemID.Sets.BossBag[Type] = true;
