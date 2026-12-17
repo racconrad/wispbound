@@ -6,6 +6,8 @@ namespace Wispbound.Content.Projectiles.Boss.Keepers;
 // A chunk the landing Custodian throws up. Two sprites, picked by projectile identity so every client agrees.
 public class Rubble : BossTrick
 {
+	internal const float Gravity = 0.35f;
+
 	protected override int Warn => 6;
 	protected override int Life => 160;
 
@@ -28,7 +30,7 @@ public class Rubble : BossTrick
 	}
 
 	protected override void Move() {
-		Projectile.velocity.Y += 0.35f;
+		Projectile.velocity.Y += Gravity;
 		Projectile.rotation += 0.2f;
 	}
 }

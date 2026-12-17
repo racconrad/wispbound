@@ -4,7 +4,9 @@ using Terraria;
 using Wispbound.Common.Vfx.Kit;
 using Wispbound.Content.NPCs.Abyss;
 using Wispbound.Content.NPCs.Boss;
+using Wispbound.Content.NPCs.Dungeon.Keepers;
 using Wispbound.Content.NPCs.Events;
+using Wispbound.Content.NPCs.Jungle.Prism;
 using Wispbound.Content.NPCs.Sky;
 
 namespace Wispbound.Common.Vfx.Bosses;
@@ -22,6 +24,9 @@ internal static class BossVfx
 			case Sirin: BossVfxSky.SirinIntro(npc, color); break;
 			case Poludnitsa: BossVfxNoon.PoludnitsaIntro(npc, color); break;
 			case RaijuBeast: BossVfxStorm.RaijuIntro(npc, color); break;
+			case MirePrism: BossVfxMire.PrismIntro(npc, color); break;
+			case Librarian: BossVfxKeepers.LibrarianIntro(npc, color); break;
+			case ChainedCustodian: BossVfxKeepers.CustodianIntro(npc, color); break;
 		}
 	}
 
@@ -35,6 +40,9 @@ internal static class BossVfx
 			case Sirin: BossVfxSky.SirinPhase(npc, color); break;
 			case Poludnitsa: BossVfxNoon.PoludnitsaPhase(npc, color); break;
 			case RaijuBeast: BossVfxStorm.RaijuPhase(npc, color); break;
+			case MirePrism: BossVfxMire.PrismPhase(npc, color); break;
+			case Librarian: BossVfxKeepers.LibrarianPhase(npc, color); break;
+			case ChainedCustodian: BossVfxKeepers.CustodianPhase(npc, color); break;
 		}
 	}
 
@@ -48,6 +56,9 @@ internal static class BossVfx
 			case Sirin: BossVfxSky.SirinDeath(npc, color); break;
 			case Poludnitsa: BossVfxNoon.PoludnitsaDeath(npc, color); break;
 			case RaijuBeast: BossVfxStorm.RaijuDeath(npc, color); break;
+			case MirePrism: BossVfxMire.PrismDeath(npc, color); break;
+			case Librarian: BossVfxKeepers.LibrarianDeath(npc, color); break;
+			case ChainedCustodian: BossVfxKeepers.CustodianDeath(npc, color); break;
 		}
 	}
 
@@ -60,6 +71,9 @@ internal static class BossVfx
 			case Sirin: BossVfxSky.SirinTick(npc, trail, color, phase2); break;
 			case Poludnitsa: BossVfxNoon.PoludnitsaTick(npc, color, phase2); break;
 			case RaijuBeast: BossVfxStorm.RaijuTick(npc, trail, color, phase2); break;
+			case MirePrism: BossVfxMire.PrismTick(npc, color); break;
+			case Librarian: BossVfxKeepers.LibrarianTick(npc, color); break;
+			case ChainedCustodian: BossVfxKeepers.CustodianTick(npc, color); break;
 		}
 	}
 

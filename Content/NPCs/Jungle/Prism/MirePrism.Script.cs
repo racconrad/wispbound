@@ -11,15 +11,11 @@ namespace Wispbound.Content.NPCs.Jungle.Prism;
 // The fight is a fixed script of turns; each turn is steps of telegraph (Wait ticks, the arm glows), action (Do), then the next step.
 public partial class MirePrism
 {
-	private enum Turn : byte { Combo, Volley, Cage, Bell, Burst }
+	private enum Turn : byte { Spit, Spores, Drop, Ring }
 	private readonly record struct Step(int Arm, int Wait, Func<bool> Do = null, bool Lock = false);
 
-	// After a full cycle it overheats; in the last phase the cycle ends with the all-arms burst.
-	private static readonly Turn[][] Script = [
-		[Turn.Combo, Turn.Volley],
-		[Turn.Combo, Turn.Volley, Turn.Cage],
-		[Turn.Combo, Turn.Volley, Turn.Cage, Turn.Bell, Turn.Combo, Turn.Burst],
-	];
+	// The decoy crystal: four plain attacks, then it overheats. The real fight is the swarm below.
+	private static readonly Turn[] Decoy = [Turn.Spit, Turn.Spores, Turn.Drop, Turn.Ring];
 
 	private Step[] steps = [];
 	private int step, stepStart, stepLen, count, seed;
@@ -27,19 +23,19 @@ public partial class MirePrism
 	private Vector2 mark;
 
 	private Step[] Steps(Turn turn) => turn switch {
-		Turn.Combo => [new((int)Arm.Sword, 40, Thrust, true), new((int)Arm.Censer, 30, Bloom), new(-1, 70)],
-		Turn.Volley => [new((int)Arm.Rod, 35, FirstSeed), new(-1, 0, Landed), new((int)Arm.Rod, 25, SecondSeed), new(-1, 80)],
-		Turn.Cage => [new((int)Arm.Gauntlet, 45, Cage), new((int)Arm.Chalice, 35, Chalice), new(-1, 80)],
-		Turn.Bell => [new((int)Arm.Bell, 50, Bells), new(-1, 100)],
-		_ => [
-			new(All, 60), new((int)Arm.Sword, 18, Thrust, true), new((int)Arm.Censer, 18, Bloom), new((int)Arm.Rod, 18, FirstSeed),
-			new((int)Arm.Gauntlet, 18, Cage), new((int)Arm.Chalice, 18, Chalice), new((int)Arm.Bell, 18, Bells), new(-1, 50),
-		],
+		Turn.Spit => [new(-1, 40, FirstSeed), new(-1, 0, Landed), new(-1, 25, SecondSeed), new(-1, 80)],
+		Turn.Spores => [new(-1, 45, Bloom, true), new(-1, 80)],
+		Turn.Drop => [new(-1, 45, Chalice, true), new(-1, 80)],
+		_ => [new(-1, 50, Bells), new(-1, 90)],
 	};
 
 	private void Begin() {
-		Turn[] turns = Script[Phase];
-		steps = Steps(turns[count++ % turns.Length]);
+		if (Phase > 0) {
+			count++;
+			Next(Act.Swarm);
+			return;
+		}
+		steps = Steps(Decoy[count++ % Decoy.Length]);
 		Next(Act.Wind);
 		Enter(0);
 	}
@@ -61,7 +57,75 @@ public partial class MirePrism
 			return;
 		}
 		locked = false;
-		Next(count % Script[Phase].Length == 0 ? Act.Heat : Act.Idle);
+		Next(count % Decoy.Length == 0 ? Act.Heat : Act.Idle);
+	}
+
+	// The swarm: every arm repeats its own attack on its own beat, glowing for TellTicks before each one. The beats are a
+	// pure function of the timer so clients draw the tells without being sent them.
+	private static readonly int[] Cadence = [110, 160, 190, 300, 130, 260], First = [60, 85, 110, 135, 160, 185];
+	private const int TellTicks = 28, CrystalCadence = 170;
+	private int shot;
+	private bool Hard => Phase == 2;
+
+	private int Every(int arm) => (int)(Cadence[arm] * (Hard ? 0.7f : 1f) * (Wild ? 0.85f : 1f));
+	private bool Firing(int arm, int t) => t >= First[arm] && (t - First[arm]) % Every(arm) == 0;
+	private bool Telling(int arm) {
+		int t = (int)Timer, wait = t < First[arm] ? First[arm] - t : Every(arm) - (t - First[arm]) % Every(arm);
+		return wait <= TellTicks;
+	}
+
+	private void Swarm() {
+		int t = (int)Timer;
+		for (int arm = 0; arm < 6; arm++)
+			if (Firing(arm, t)) Fire(arm);
+		// Only the last phase has the crystal attacking too.
+		if (Hard && t >= 90 && (t - 90) % CrystalCadence == 0) Crystal();
+	}
+
+	private void Fire(int arm) {
+		mark = Target.Center + Target.velocity * 12f;
+		locked = false;
+		float side = Main.rand.NextBool() ? 1f : -1f;
+		switch ((Arm)arm) {
+			case Arm.Sword:
+				Thrust();
+				if (Hard) Spawn<MireBlade>(NPC.Center, Vector2.Zero, 70, mark.X + side * 170f, mark.Y);
+				break;
+			case Arm.Censer:
+				Bloom();
+				if (Hard)
+					for (int i = 0; i < 10; i++)
+						Spawn<SporeBloom>(mark + (count * 0.4f + 0.3f + i * MathHelper.TwoPi / 10f).ToRotationVector2() * 320f, Vector2.Zero, 55);
+				break;
+			case Arm.Rod:
+				FirstSeed();
+				if (Hard) Spawn<CrystalSeed>(NPC.Center, MireMath.Lob(NPC.Center, mark + new Vector2(side * 260f, 0f), 11f, 0.3f), 60);
+				break;
+			case Arm.Gauntlet:
+				Cage();
+				locked = false;
+				break;
+			case Arm.Chalice:
+				Chalice();
+				if (Hard) {
+					mark += new Vector2(side * 230f, 0f);
+					Chalice();
+				}
+				break;
+			default:
+				Bells();
+				break;
+		}
+	}
+
+	private void Crystal() {
+		mark = Target.Center;
+		switch (shot++ % 4) {
+			case 0: FirstSeed(); break;
+			case 1: Bloom(); break;
+			case 2: Chalice(); break;
+			default: Bells(); break;
+		}
 	}
 
 	private int Hit(int effective) => (int)(effective / 2 * (Wild ? 1.2f : 1f));

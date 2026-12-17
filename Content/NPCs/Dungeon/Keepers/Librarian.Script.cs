@@ -4,6 +4,8 @@ using Terraria;
 using Terraria.ID;
 using Wispbound.Content.Projectiles.Boss.Keepers;
 using Wispbound.Content.Projectiles.Boss.Mire;
+using Wispbound.Content.Projectiles.VanillaBoss;
+using Wispbound.Common.Vanilla.Bosses;
 
 namespace Wispbound.Content.NPCs.Dungeon.Keepers;
 
@@ -83,6 +85,10 @@ public partial class Librarian
 				NPC.velocity = Vector2.Zero;
 				NPC.netUpdate = true;
 				break;
+			// The light attack between set pieces: a few pages flung from where it lands.
+			case Act.Step when t == 30:
+				Fling();
+				break;
 			case Act.Shelf when t == 24:
 				int gap = Main.rand.NextBool() ? 1 : -1;
 				Shelves(Phase == 0 ? [gap, -2 * gap] : [gap]);
@@ -96,6 +102,15 @@ public partial class Librarian
 			case Act.Volley when t == VolleyAt:
 				for (int i = 0; i < Books; i++) Spawn<OrbitBook>(NPC.Center, Vector2.Zero, 50, NPC.whoAmI, i + Books * 0.01f);
 				break;
+		}
+	}
+
+	private void Fling() {
+		int count = Phase == 0 ? 2 : 3;
+		Vector2 forward = NPC.DirectionTo(Target.Center);
+		for (int i = 0; i < count; i++) {
+			Vector2 dir = forward.RotatedBy((i - (count - 1) * 0.5f) * 0.2f);
+			BossPatternNPC.Dart(NPC, BossStyles.Paper, NPC.Center + dir * 40f, dir * 9f, 24, 50);
 		}
 	}
 

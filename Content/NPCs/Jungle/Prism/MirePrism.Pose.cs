@@ -23,8 +23,12 @@ public partial class MirePrism
 	// The player's spot when the sword locked it, else wherever the player is now.
 	private Vector2 Aim => locked ? mark : Target.Center;
 	private float WindFrac => Winding >= 0 && stepLen > 0 ? MathHelper.Clamp((Timer - stepStart) / stepLen, 0f, 1f) : 0f;
-	private bool Armed(int arm) => Winding == arm || Winding == All;
-	private float Grow(int arm) => State == Act.Shatter && arm >= ArmsAt[Phase] ? Timer / ShatterTicks : 1f;
+	private bool Armed(int arm) => Winding == arm || Winding == All || State == Act.Swarm && Telling(arm);
+	private float Grow(int arm) => State == Act.Reveal ? MathHelper.Clamp((Timer - BurstAt) / (float)(RevealTicks - BurstAt), 0f, 1f)
+		: State == Act.Shatter && arm >= ArmsAt[Phase] ? MathHelper.Clamp((Timer - ChargeTicks) / (float)(ShatterTicks - ChargeTicks), 0f, 1f) : 1f;
+	private float Charge => State == Act.Shatter && Timer < ChargeTicks ? Timer / (float)ChargeTicks : State == Act.Reveal && Timer < DissolveAt ? Timer / (float)DissolveAt : 0f;
+	// The body shows its next form from the burst on.
+	private int ShownPhase => Math.Min(Phase + (State == Act.Shatter && Timer >= ChargeTicks ? 1 : 0), 2);
 	private Vector2 Body => NPC.Center + lean;
 
 	private Vector2 Hand(int arm) {
@@ -41,8 +45,14 @@ public partial class MirePrism
 		}
 		release = release < 0.02f ? 0f : release * 0.88f;
 		bladeOut = Math.Max(0, bladeOut - 1);
+		if (State == Act.Swarm)
+			for (int arm = 0; arm < 6; arm++)
+				if (Firing(arm, (int)Timer)) Release(arm, dir);
+		if (State == Act.Wind && Winding < 0 && stepLen <= 60 && Timer % 3 == 0) Gather(WindFrac2);
 		// Pulls back while the arm charges, snaps forward on release.
-		lean = dir * (-8f * WindFrac * WindFrac) + kick * 14f * release;
+		// Whole-pixel shake that grows as the charge builds.
+		Vector2 shake = Charge > 0f ? new Vector2((int)(Main.rand.NextFloat(-1f, 1f) * (1f + 5f * Charge)) * 2, (int)(Main.rand.NextFloat(-1f, 1f) * (1f + 5f * Charge)) * 2) : Vector2.Zero;
+		lean = dir * (-8f * WindFrac * WindFrac) + kick * 14f * release + shake;
 		heat += ((State == Act.Heat ? 1f : 0f) - heat) * 0.08f;
 		NPC.rotation = Utils.AngleLerp(NPC.rotation, State == Act.Heat ? (Target.Center - NPC.Center).ToRotation() + MathHelper.PiOver2 : 0f, 0.03f);
 		for (int i = 0; i < 6; i++) {
@@ -68,5 +78,21 @@ public partial class MirePrism
 		Kit.VfxShake.At(NPC.Center, 2f, 0.15f, 1600f);
 		for (int i = 0; i < 6; i++)
 			if (arm == All || arm == i) VfxArt.DustBurst(Hand(i), Tints[i], 10, 24f, 6f, 1.3f);
+	}
+
+	private float WindFrac2 => stepLen > 0 ? MathHelper.Clamp((Timer - stepStart) / stepLen, 0f, 1f) : 0f;
+
+	private void Gather(float frac) {
+		for (int i = 0; i < 2; i++) {
+			Vector2 from = NPC.Center + Main.rand.NextVector2CircularEdge(1f, 1f) * (320f - 220f * frac);
+			VfxArt.SpawnDust(from, (NPC.Center - from) * 0.07f, DustID.TintableDustLighted, Tints[Phase], 1f + frac, false);
+		}
+	}
+
+	private void Burst() {
+		SoundEngine.PlaySound(SoundID.Item62, NPC.Center);
+		Kit.VfxShake.At(NPC.Center, 8f, 0.6f, 2400f);
+		(release, kick) = (1f, Vector2.Zero);
+		VfxArt.DustBurst(NPC.Center, Tints[Math.Min(Phase + 1, 2)], 40, 60f, 14f, 1.8f);
 	}
 }

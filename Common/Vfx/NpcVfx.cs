@@ -2,6 +2,7 @@ using System;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Common.Vfx.Bosses;
 using Wispbound.Common.Vfx.Kit;
@@ -30,7 +31,8 @@ public sealed class NpcVfx : GlobalNPC
 	public override bool AppliesToEntity(NPC entity, bool lateInstantiation) =>
 		lateInstantiation && entity.ModNPC?.Mod == Mod
 		// Guardians, the Knocker and the Veil Wanderer draw their own particles.
-		&& entity.ModNPC is not (global::Wispbound.Content.NPCs.Caverns.Knocker or global::Wispbound.Content.NPCs.VeilWanderer or GuardianBase or GuardianAttack or ThresholdGuardian or SovereignPiece);
+		&& entity.ModNPC is not (global::Wispbound.Content.NPCs.Caverns.Knocker or global::Wispbound.Content.NPCs.VeilWanderer or GuardianBase or GuardianAttack or ThresholdGuardian or SovereignPiece
+			or global::Wispbound.Content.NPCs.Critters.Raccoon);
 	public override void PostAI(NPC npc) {
 		if (Main.dedServ || npc.IsABestiaryIconDummy) return;
 		bool boss = MainBoss(npc);
@@ -140,6 +142,8 @@ public sealed class NpcVfx : GlobalNPC
 		npc.ModNPC is ElderWisp && (int)npc.ai[1] == 0;
 	private static int Phase(NPC npc) => npc.ModNPC switch {
 		ElderWisp or HollowSovereign or Alkonost or Sirin => (int)npc.ai[0],
+		// These keep their phase in ai3 and turn it on their own schedule, not at half life.
+		global::Wispbound.Content.NPCs.Jungle.Prism.MirePrism or global::Wispbound.Content.NPCs.Dungeon.Keepers.KeeperBoss => (int)npc.ai[3],
 		_ => npc.life < npc.lifeMax * 0.5f ? 1 : 0,
 	};
 	private static float Radius(NPC npc) => Math.Clamp(Math.Max(npc.width, npc.height) * 0.68f, 24f, 122f);

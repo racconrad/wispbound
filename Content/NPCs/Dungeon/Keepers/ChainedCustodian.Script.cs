@@ -9,18 +9,18 @@ namespace Wispbound.Content.NPCs.Dungeon.Keepers;
 
 public partial class ChainedCustodian
 {
-	private enum Act { Idle, Yank, Toll, Call, CallToll, Leap, Shackle, Arc, Death }
+	private enum Act { Idle, Yank, Toll, Call, CallToll, Leap, Shackle, Arc, Flick, Death }
 
 	// Ticks into an action at which it does its work; before that it telegraphs.
-	private const int RainAt = 40, TollAt = 20, MarkAt = 12, ChainAt = 28, PullTicks = 70, DeathTicks = 48, FlareAt = 66;
+	private const int RainAt = 40, TollAt = 20, MarkAt = 12, ChainAt = 28, PullTicks = 70, DeathTicks = 48, FlareAt = 66, FlickAt = 24;
 	// The leap: crouch, arc up (Leap), drop (Drop), land on ImpactAt, then settle.
 	private const int Leap = 36, Drop = 14, ImpactAt = SlamMark.Ticks, Crouch = ImpactAt - Leap - Drop;
 
-	// The order is fixed per phase and loops.
+	// The order is fixed per phase and loops. Flick is the light throw that keeps pressure between the set pieces.
 	private static readonly Act[][] Scripts = [
-		[Act.Yank, Act.Toll, Act.Yank, Act.Call],
-		[Act.Leap, Act.Toll, Act.Shackle, Act.Leap, Act.Shackle, Act.Toll],
-		[Act.Leap, Act.Leap, Act.CallToll, Act.Arc],
+		[Act.Yank, Act.Flick, Act.Toll, Act.Yank, Act.Flick, Act.Call],
+		[Act.Leap, Act.Toll, Act.Flick, Act.Shackle, Act.Leap, Act.Flick, Act.Shackle, Act.Toll],
+		[Act.Leap, Act.Flick, Act.Leap, Act.CallToll, Act.Flick, Act.Arc],
 	];
 
 	// ai2 holds the action (plus 100 per argument) and ai1 (Timer) the ticks into it, so clients animate from the same pair.
@@ -44,6 +44,7 @@ public partial class ChainedCustodian
 		Act.Leap => ImpactAt + 44,
 		Act.Shackle => 130,
 		Act.Arc => 170,
+		Act.Flick => FlickAt + 40,
 		_ => int.MaxValue,
 	};
 
@@ -109,6 +110,18 @@ public partial class ChainedCustodian
 				Spawn<ChainArc>(NPC.Center, Vector2.Zero, 70, NPC.whoAmI, -300f);
 				break;
 			case Act.Leap: Jump(t); break;
+			case Act.Flick when t == FlickAt: Flick(); break;
+		}
+	}
+
+	// Chunks of floor tossed on lobs that land around the player at different moments.
+	private void Flick() {
+		int count = Phase == 0 ? 2 : 3;
+		for (int i = 0; i < count; i++) {
+			float ticks = 34f + i * 8f;
+			Vector2 to = Target.Center + new Vector2((i - (count - 1) * 0.5f) * 70f, 0f) - NPC.Center;
+			Vector2 velocity = new(MathHelper.Clamp(to.X / ticks, -12f, 12f), to.Y / ticks - 0.5f * Rubble.Gravity * ticks);
+			Spawn<Rubble>(NPC.Center, velocity, 60);
 		}
 	}
 

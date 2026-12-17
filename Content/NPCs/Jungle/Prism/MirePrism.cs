@@ -9,20 +9,20 @@ using Wispbound.Content.Items.Prism;
 namespace Wispbound.Content.NPCs.Jungle.Prism;
 
 // The Mire Prism: a crystal wrapped in vines that wakes up to six arms, each with its own colour and attack.
-// Placeholder art: the game's Plantera bud and item sprites held by vines.
 public partial class MirePrism : ModNPC
 {
-	public override string Texture => "Terraria/Images/NPC_" + NPCID.Plantera;
+	// Four animation frames for each of the three phases, stacked in MirePrism.png.
+	private const int FramesPerPhase = 4;
 
 	public override void SetStaticDefaults() {
-		Main.npcFrameCount[Type] = Main.npcFrameCount[NPCID.Plantera];
+		Main.npcFrameCount[Type] = FramesPerPhase * 3;
 		NPCID.Sets.MPAllowedEnemies[Type] = true;
 		NPCID.Sets.BossBestiaryPriority.Add(Type);
 		NPCID.Sets.TrailCacheLength[Type] = 8;
 	}
 
 	public override void SetDefaults() {
-		NPC.width = NPC.height = 100;
+		NPC.width = NPC.height = 120;
 		NPC.lifeMax = 40000;
 		NPC.defense = 30;
 		NPC.damage = 70;
@@ -40,6 +40,8 @@ public partial class MirePrism : ModNPC
 
 	public override void ApplyDifficultyAndPlayerScaling(int numPlayers, float balance, float bossAdjustment) =>
 		NPC.lifeMax = (int)(NPC.lifeMax * 0.7f * balance * bossAdjustment);
+
+	public override void FindFrame(int frameHeight) => NPC.frame.Y = (ShownPhase * FramesPerPhase + (int)(Main.GameUpdateCount / 8 % FramesPerPhase)) * frameHeight;
 
 	public override bool CanHitPlayer(Player target, ref int cooldownSlot) {
 		cooldownSlot = ImmunityCooldownID.Bosses;

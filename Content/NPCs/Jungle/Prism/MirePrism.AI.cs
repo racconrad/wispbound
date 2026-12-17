@@ -3,20 +3,23 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
+using Wispbound.Common.Vfx;
 using Kit = Wispbound.Common.Vfx.Kit;
 
 namespace Wispbound.Content.NPCs.Jungle.Prism;
 
 public partial class MirePrism
 {
-	// Arms in the order they wake: three, then five, then six.
+	// Phase 0 is the decoy crystal on its own; the real fight, phases 1 and 2, has all six arms at once.
 	internal enum Arm : byte { Sword, Censer, Rod, Gauntlet, Chalice, Bell }
-	private enum Act : byte { Rise, Idle, Wind, Shatter, Heat }
+	private enum Act : byte { Rise, Idle, Wind, Shatter, Heat, Swarm, Reveal }
 
-	private const int RiseTicks = 90, ShatterTicks = 100, HeatTicks = 180, BurstHeatTicks = 300;
+	private const int RiseTicks = 90, ShatterTicks = 170, ChargeTicks = 90, HeatTicks = 180, SwarmTicks = 600;
+	// The decoy shakes until DissolveAt, comes apart until BurstAt, then the real body breaks out and its arms grow.
+	private const int DissolveAt = 70, BurstAt = 170, RevealTicks = 260;
 	// Winding value for "every arm".
 	internal const int All = 6;
-	private static readonly int[] ArmsAt = [3, 5, 6], Gaps = [100, 75, 55];
+	private static readonly int[] ArmsAt = [0, 6, 6], Gaps = [100, 45, 35];
 
 	private Act State { get => (Act)NPC.ai[0]; set => NPC.ai[0] = (float)value; }
 	private ref float Timer => ref NPC.ai[1];
@@ -25,7 +28,6 @@ public partial class MirePrism
 	private Player Target => Main.player[NPC.target];
 	// Outside the jungle it is faster and hits harder.
 	private bool Wild => !Target.ZoneJungle;
-	private int HeatLen => Phase == 2 && count % Script[2].Length == 0 ? BurstHeatTicks : HeatTicks;
 
 	public override void OnSpawn(Terraria.DataStructures.IEntitySource source) => (State, NPC.ai[2]) = (Act.Rise, -1);
 
@@ -36,12 +38,12 @@ public partial class MirePrism
 			NPC.EncourageDespawn(10);
 			return;
 		}
-		int wanted = NPC.life < NPC.lifeMax * 0.3f ? 2 : NPC.life < NPC.lifeMax * 0.65f ? 1 : 0;
+		int wanted = Phase == 0 ? 0 : NPC.life < NPC.lifeMax * 0.4f ? 2 : 1;
 		if (wanted > Phase && State != Act.Shatter && Main.netMode != NetmodeID.MultiplayerClient) {
 			(count, locked) = (0, false);
 			Next(Act.Shatter);
 		}
-		NPC.dontTakeDamage = State is Act.Rise or Act.Shatter;
+		NPC.dontTakeDamage = State is Act.Rise or Act.Shatter or Act.Reveal;
 		NPC.defense = Phase == 2 ? 15 : 30;
 		Move();
 		Timer++;
@@ -50,7 +52,9 @@ public partial class MirePrism
 			case Act.Idle when Timer >= Gaps[Phase] / (Wild ? 1.3f : 1f) && Main.netMode != NetmodeID.MultiplayerClient: Begin(); break;
 			case Act.Wind when Main.netMode != NetmodeID.MultiplayerClient: Run(); break;
 			case Act.Shatter: Shatter(wanted); break;
-			case Act.Heat when Timer >= HeatLen: Next(Act.Idle); break;
+			case Act.Heat when Timer >= HeatTicks: Next(Act.Idle); break;
+			case Act.Swarm: if (Main.netMode != NetmodeID.MultiplayerClient) Swarm(); if (Timer >= SwarmTicks) Next(Act.Heat); break;
+			case Act.Reveal: Reveal(); break;
 		}
 		Animate();
 		Lighting.AddLight(NPC.Center, 0.3f, 0.8f, 0.5f);
@@ -73,16 +77,52 @@ public partial class MirePrism
 		NPC.velocity = (NPC.velocity * 20f + (want - NPC.Center).SafeNormalize(Vector2.Zero) * MathHelper.Min(speed, (want - NPC.Center).Length() * 0.1f)) / 21f;
 	}
 
+	// A phase change charges (motes gather, the body shakes), bursts, then the body grows into its next form.
 	private void Shatter(int wanted) {
 		NPC.velocity *= 0.9f;
 		if (Timer == 1 && !Main.dedServ) {
 			SoundEngine.PlaySound(SoundID.Item69 with { Pitch = -0.4f }, NPC.Center);
 			Kit.VfxShake.BossIntro(NPC.Center);
 		}
-		if (!Main.dedServ && Timer % 5 == 0) Dust.NewDustPerfect(NPC.Center + Main.rand.NextVector2Circular(80f, 80f), DustID.JungleGrass, Main.rand.NextVector2Circular(4f, 4f)).noGravity = true;
+		if (!Main.dedServ) {
+			if (Timer < ChargeTicks) Gather(Charge);
+			else if (Timer == ChargeTicks) Burst();
+		}
 		if (Timer < ShatterTicks) return;
 		Phase = wanted;
 		Next(Act.Idle);
+	}
+
+	// The decoy cannot die: its last hit starts the reveal, and the real boss comes out with a full bar.
+	public override bool CheckDead() {
+		if (Phase > 0 && State != Act.Reveal) return true;
+		NPC.life = 1;
+		if (State == Act.Reveal) return false;
+		(count, locked) = (0, false);
+		Next(Act.Reveal);
+		return false;
+	}
+
+	private void Reveal() {
+		NPC.velocity *= 0.9f;
+		if (Timer == 1 && !Main.dedServ) {
+			SoundEngine.PlaySound(SoundID.Item69 with { Pitch = -0.6f }, NPC.Center);
+			Kit.VfxShake.BossIntro(NPC.Center);
+		}
+		if (!Main.dedServ) {
+			if (Timer < DissolveAt) Gather(Charge);
+			else if (Timer < BurstAt)
+				for (int i = 0; i < 3; i++)
+					VfxArt.SpawnDust(NPC.Center + Main.rand.NextVector2Circular(60f, 60f), Main.rand.NextVector2Circular(3f, 3f) + new Vector2(0f, -1f), DustID.JungleGrass, new Color(150, 255, 120), 1.4f, true);
+			else if (Timer == BurstAt) Burst();
+		}
+		if (Timer == BurstAt) {
+			Phase = 1;
+			NPC.HealEffect(NPC.lifeMax - NPC.life);
+			NPC.life = NPC.lifeMax;
+			NPC.netUpdate = true;
+		}
+		if (Timer >= RevealTicks) Next(Act.Idle);
 	}
 
 	public override void ModifyHitByItem(Player player, Item item, ref NPC.HitModifiers modifiers) => Overheated(ref modifiers);
@@ -91,5 +131,7 @@ public partial class MirePrism
 
 	private void Overheated(ref NPC.HitModifiers modifiers) {
 		if (State == Act.Heat) modifiers.FinalDamage *= 1.25f;
+		// The decoy is a minor boss: its bar drains fast.
+		if (Phase == 0) modifiers.FinalDamage *= 2.2f;
 	}
 }
