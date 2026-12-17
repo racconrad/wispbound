@@ -32,7 +32,7 @@ public class LarpItem : GlobalItem
 		if (item.CountsAsClass(DamageClass.Summon)) return !Refuses(larper, "Refuses", 4);
 		if (item.CountsAsClass(DamageClass.Magic)) {
 			if (!Refuses(larper, "Fizzle", 5)) return true;
-			Puff(position, DustID.Smoke);
+			LarpCues.Smoke(position);
 			return false;
 		}
 		if (item.CountsAsClass(DamageClass.Ranged)) {
@@ -40,11 +40,13 @@ public class LarpItem : GlobalItem
 				larper.Say(LarpPlayer.Line("Jam"), Color.Orange);
 				SoundEngine.PlaySound(SoundID.Item14, player.Center);
 				Puff(position, DustID.Torch);
+				LarpCues.Smoke(position);
 				larper.HurtSelf();
 				return false;
 			}
 			if (Main.rand.NextBool(4)) {
 				larper.Say(LarpPlayer.Line("Backwards"), Color.Orange);
+				LarpCues.Question(player.Top);
 				Projectile.NewProjectile(source, player.MountedCenter, -velocity, type, damage, knockback, player.whoAmI);
 				return false;
 			}

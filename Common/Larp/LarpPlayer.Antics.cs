@@ -84,13 +84,6 @@ public partial class LarpPlayer
 				new Vector2(Main.rand.NextFloat(-4f, 4f), -Main.rand.NextFloat(2f, 7f)), 0, default, 1.3f);
 	}
 
-	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
-		if (LarpWorld.On && Class != LarpClass.None && target.life <= 0 && hush == 0 && Main.rand.NextBool(8)) {
-			hush = 90;
-			Say(Line("Kill." + Class));
-		}
-	}
-
 	public override void OnHurt(Player.HurtInfo info) {
 		if (LarpWorld.On && Player.whoAmI == Main.myPlayer && Class != LarpClass.None && Main.rand.NextBool(5)) Say(Line("Excuse"), Color.White);
 	}

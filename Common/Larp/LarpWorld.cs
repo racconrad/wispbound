@@ -57,6 +57,7 @@ public partial class LarpWorld : ModSystem
 				for (int dy = 1; dy <= 2; dy++)
 					if (WorldGen.InWorld(Main.spawnTileX + column + dx, floor - dy, 10))
 						Stone(Main.tile[Main.spawnTileX + column + dx, floor - dy], TileID.MarbleBlock);
+		WorldGen.RangeFrame(Main.spawnTileX - Half - 1, floor - Height - 1, Main.spawnTileX + Half + 1, floor + 1);
 	}
 
 	private static void Stone(Tile tile, ushort type) {

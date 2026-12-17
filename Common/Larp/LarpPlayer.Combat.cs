@@ -59,6 +59,7 @@ public partial class LarpPlayer
 	private void Ouch() {
 		if (!ouch) return;
 		ouch = false;
+		LarpCues.Bonk(Player.Top);
 		Say(Line("SelfHit"), Color.OrangeRed);
 		Player.Hurt(PlayerDeathReason.ByCustomReason(NetworkText.FromKey("Mods.Wispbound.Larp.Death.Self", Player.name)),
 			System.Math.Max(10, Player.statLifeMax2 / 20), -Player.direction, armorPenetration: 999f, dodgeable: false);

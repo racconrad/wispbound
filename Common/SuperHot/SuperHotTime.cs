@@ -1,4 +1,6 @@
+using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Common.Cutscenes;
 
@@ -8,6 +10,11 @@ namespace Wispbound.Common.SuperHot;
 public class SuperHotTime : ModSystem
 {
 	public static bool Frozen { get; private set; }
+
+	// Eased 0..1 version of Frozen for the visuals: the one creeping tick must not make them blink.
+	public static float Stillness { get; private set; }
+
+	private int idle;
 
 	public override void Load() {
 		On_NPC.UpdateNPC += (orig, npc, index) => { if (!Frozen) orig(npc, index); };
@@ -21,11 +28,24 @@ public class SuperHotTime : ModSystem
 		On_Wiring.UpdateMech += orig => { if (!Frozen) orig(); };
 	}
 
-	public override void OnWorldUnload() => Frozen = false;
+	public override void OnWorldUnload() => (Frozen, Stillness) = (false, 0f);
 
 	// Decided once the player has read their keys and before anything else moves.
-	public override void PostUpdatePlayers() =>
-		Frozen = SuperHotWorld.On && SuperHotRules.Frozen(Acting(Main.LocalPlayer), Main.GameUpdateCount);
+	public override void PostUpdatePlayers() {
+		bool acting = Acting(Main.LocalPlayer);
+		Frozen = SuperHotWorld.On && SuperHotRules.Frozen(acting, Main.GameUpdateCount);
+		Stillness = MathHelper.Lerp(Stillness, SuperHotWorld.On && !acting ? 1f : 0f, 0.12f);
+		if (!SuperHotWorld.On) return;
+		if (acting && idle >= 30) Resume(Main.LocalPlayer.Center);
+		idle = acting ? 0 : idle + 1;
+	}
+
+	// Time picks up again: a ring of white sparks spreads from the player.
+	private static void Resume(Vector2 at) {
+		if (Main.dedServ) return;
+		for (int i = 0; i < 24; i++)
+			Dust.NewDustPerfect(at, DustID.WhiteTorch, Vector2.UnitX.RotatedBy(i / 24f * MathHelper.TwoPi) * 4f, 0, default, 1.4f).noGravity = true;
+	}
 
 	// Looking around costs nothing; moving, using something or being carried does.
 	private static bool Acting(Player player) {
