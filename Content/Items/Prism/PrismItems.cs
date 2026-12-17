@@ -9,17 +9,15 @@ using Wispbound.Content.NPCs.Jungle.Prism;
 
 namespace Wispbound.Content.Items.Prism;
 
-// Stand-in art: the game's own sprite for the item named in Look, until the real drawing exists.
+// Stand-in art: the game's own sprite for the item named in Look; an item with its own drawing leaves Look at 0.
 public abstract class PlaceholderItem : ModItem
 {
-	protected abstract int Look { get; }
-	public override string Texture => "Terraria/Images/Item_" + Look;
+	protected virtual int Look => 0;
+	public override string Texture => Look > 0 ? "Terraria/Images/Item_" + Look : base.Texture;
 }
 
 public class MireSap : PlaceholderItem
 {
-	protected override int Look => ItemID.Vine;
-
 	public override void SetStaticDefaults() => Item.ResearchUnlockCount = 25;
 
 	public override void SetDefaults() {
@@ -32,7 +30,6 @@ public class MireSap : PlaceholderItem
 
 public class MireSeed : BossSummon
 {
-	public override string Texture => "Terraria/Images/Item_" + ItemID.LifeFruit;
 	protected override int Boss => ModContent.NPCType<MirePrism>();
 	protected override bool Allowed(Player player) => player.ZoneJungle && NPC.downedPlantBoss;
 
@@ -47,8 +44,6 @@ public class MireSeed : BossSummon
 
 public class MireBag : PlaceholderItem
 {
-	protected override int Look => ItemID.PlanteraBossBag;
-
 	public override void SetStaticDefaults() {
 		ItemID.Sets.BossBag[Type] = true;
 		Item.ResearchUnlockCount = 3;

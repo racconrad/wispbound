@@ -1,5 +1,7 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Common.Resonance;
@@ -16,6 +18,8 @@ public class DrownedSailor : ModProjectile, IMarkSource
 		ProjectileID.Sets.MinionTargettingFeature[Type] = true;
 		Main.projPet[Type] = true;
 		ProjectileID.Sets.MinionSacrificable[Type] = true;
+		ProjectileID.Sets.TrailCacheLength[Type] = 6;
+		ProjectileID.Sets.TrailingMode[Type] = 0;
 	}
 
 	public override void SetDefaults() {
@@ -53,7 +57,32 @@ public class DrownedSailor : ModProjectile, IMarkSource
 		if (dist > 14f)
 			Projectile.velocity = Vector2.Lerp(Projectile.velocity, toGoal / dist * speed, 0.12f);
 		Projectile.spriteDirection = Projectile.velocity.X >= 0f ? 1 : -1;
-		if (!Main.dedServ && Main.rand.NextBool(12))
-			Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Water, 0f, 0.6f);
+		if (!Main.dedServ) Drip(wetBoost);
+	}
+
+	// A sailor always drips; in water or rain it trails bubbles and spray, so the speed-up can be seen.
+	private void Drip(bool boosted) {
+		if (Main.rand.NextBool(boosted ? 3 : 8))
+			Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Water, 0f, 0.6f, 0, default, 1.2f);
+		if (boosted && Main.rand.NextBool(4))
+			Dust.NewDustPerfect(Projectile.Center, DustID.BubbleBurst_Blue, -Projectile.velocity * 0.15f + new Vector2(0f, -0.5f), 0, default, 1f).noGravity = true;
+	}
+
+	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
+		if (Main.dedServ) return;
+		for (int i = 0; i < 8; i++)
+			Dust.NewDustPerfect(target.Center, DustID.Water, Main.rand.NextVector2Circular(4f, 4f) + new Vector2(0f, -2f), 0, default, 1.3f).noGravity = i % 2 == 0;
+	}
+
+	public override bool PreDraw(ref Color lightColor) {
+		Texture2D texture = TextureAssets.Projectile[Type].Value;
+		Rectangle frame = texture.Frame(1, 2, 0, Projectile.frame);
+		SpriteEffects flip = Projectile.spriteDirection == -1 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
+		for (int i = Projectile.oldPos.Length - 1; i >= 1; i--) {
+			if (Projectile.oldPos[i] == Vector2.Zero) continue;
+			Main.EntitySpriteDraw(texture, Projectile.oldPos[i] + Projectile.Size / 2f - Main.screenPosition, frame, lightColor * (0.35f * (1f - i / 6f)),
+				0f, frame.Size() / 2f, 1f, flip);
+		}
+		return true;
 	}
 }

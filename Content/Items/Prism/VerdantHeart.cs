@@ -8,8 +8,6 @@ namespace Wispbound.Content.Items.Prism;
 
 public class VerdantHeart : PlaceholderItem
 {
-	protected override int Look => ItemID.NaturesGift;
-
 	public override void SetDefaults() {
 		Item.width = Item.height = 28;
 		Item.accessory = true;
@@ -35,6 +33,9 @@ public class VerdantPlayer : ModPlayer
 
 	public override void PostUpdate() {
 		if (cooldown > 0) cooldown--;
+		// The cocoon: a ring of leaves turning round the wearer while it holds.
+		if (Heart && cooldown > Recharge - Shield && Main.GameUpdateCount % 3 == 0)
+			PixelFx.Ring(Player.Center, new Microsoft.Xna.Framework.Color(120, 255, 90), 34f, 8, 0f, 1.1f, Main.GameUpdateCount * 0.05f);
 		if (!Heart || cooldown > 0 || Player.statLife >= Player.statLifeMax2 * 0.3f) return;
 		cooldown = Recharge;
 		Player.SetImmuneTimeForAllTypes(Shield);

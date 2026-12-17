@@ -1,4 +1,5 @@
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -21,4 +22,7 @@ public class AreaBlast : ModProjectile
 		Projectile.usesLocalNPCImmunity = true;
 		Projectile.localNPCHitCooldown = -1;
 	}
+
+	// Melee unless a ranged or magic weapon fired it.
+	public override void OnSpawn(IEntitySource source) => SpawnerClass.Inherit(Projectile, source);
 }

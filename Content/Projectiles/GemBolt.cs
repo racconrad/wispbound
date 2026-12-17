@@ -13,7 +13,13 @@ namespace Wispbound.Content.Projectiles;
 public class GemBolt : ModProjectile, IMarkSource
 {
 	private int Packed => (int)Projectile.ai[0];
+	private static readonly int[] Sprites = [ProjectileID.AmethystBolt, ProjectileID.TopazBolt, ProjectileID.SapphireBolt, ProjectileID.EmeraldBolt, ProjectileID.RubyBolt, ProjectileID.DiamondBolt];
 	public override string Texture => "Terraria/Images/Projectile_0";
+
+	public override void SetStaticDefaults() {
+		ProjectileID.Sets.TrailCacheLength[Type] = 6;
+		ProjectileID.Sets.TrailingMode[Type] = 0;
+	}
 
 	public Mark Mark => GemTraits.MarkOf(GemPack.Dominant(Packed));
 
@@ -40,12 +46,13 @@ public class GemBolt : ModProjectile, IMarkSource
 				Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.DirectionTo(target.Center) * Projectile.velocity.Length(), 0.05f * homing);
 		}
 		Color tint = GemTraits.ColorOf(GemPack.Dominant(Packed));
-		WeaponFx.Trail(Projectile, tint, Projectile.ai[1] > 0f ? 1.4f : 1f);
+		Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
+		PixelFx.Trail(Projectile, tint, Projectile.ai[1] > 0f ? 1.4f : 1f);
 		Lighting.AddLight(Projectile.Center, tint.ToVector3() * 0.4f);
 	}
 
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
-		WeaponFx.Pop(target.Center, GemTraits.ColorOf(GemPack.Dominant(Packed)), Projectile.ai[1] > 0f ? 1.5f : 1f);
+		PixelFx.Pop(target.Center, GemTraits.ColorOf(GemPack.Dominant(Packed)), Projectile.ai[1] > 0f ? 1.5f : 1f);
 		var source = Projectile.GetSource_FromThis();
 		Player owner = Main.player[Projectile.owner];
 		for (int gem = 0; gem < GemTraits.Count; gem++) {
@@ -58,7 +65,8 @@ public class GemBolt : ModProjectile, IMarkSource
 	}
 
 	public override bool PreDraw(ref Color lightColor) {
-		VfxTextures.Bloom(Main.spriteBatch, Projectile.Center - Main.screenPosition, GemTraits.ColorOf(GemPack.Dominant(Packed)), 14f, 0.9f);
+		int gem = GemPack.Dominant(Packed);
+		PixelFx.Bolt(Projectile, Sprites[gem < 0 ? 5 : gem], GemTraits.ColorOf(gem));
 		return false;
 	}
 }

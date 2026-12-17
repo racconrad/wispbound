@@ -8,9 +8,11 @@ using Wispbound.Content.Projectiles.Mire;
 
 namespace Wispbound.Content.Items.Weapons.Mire;
 
+// Pours fog from the body toward the aim; every third pour also breathes a fan of poison spores.
 public class FogPitcher : ModItem, IMarkSource
 {
 	public Mark Mark => Mark.Spore;
+	private int pours;
 
 	public override void SetDefaults() {
 		Item.width = 28;
@@ -19,7 +21,8 @@ public class FogPitcher : ModItem, IMarkSource
 		Item.damage = 15;
 		Item.mana = 10;
 		Item.useTime = Item.useAnimation = 30;
-		Item.useStyle = ItemUseStyleID.Swing;
+		Item.useStyle = ItemUseStyleID.Shoot;
+		Item.shootSpeed = 9f;
 		Item.UseSound = SoundID.Item21;
 		Item.noMelee = true;
 		Item.shoot = ModContent.ProjectileType<FogBank>();
@@ -43,9 +46,11 @@ public class FogPitcher : ModItem, IMarkSource
 		if (count >= 3)
 			oldest.Kill();
 
-		Vector2 point = Main.MouseWorld;
-		player.LimitPointToPlayerReachableArea(ref point);
-		Projectile.NewProjectile(source, point, Vector2.Zero, type, damage, knockback, player.whoAmI);
+		Projectile.NewProjectile(source, player.Center, velocity, type, damage, knockback, player.whoAmI);
+		if (++pours % 3 == 0)
+			for (int i = -2; i <= 2; i++)
+				Projectile.NewProjectile(source, player.Center, velocity.RotatedBy(i * 0.18f) * 0.8f, ModContent.ProjectileType<FogGust>(),
+					(int)(damage * 0.6f), knockback, player.whoAmI);
 		return false;
 	}
 

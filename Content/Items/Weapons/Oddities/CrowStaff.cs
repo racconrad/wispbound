@@ -11,18 +11,23 @@ namespace Wispbound.Content.Items.Weapons.Oddities;
 // Throws a crow that lands on the first enemy it meets. While it sits there, every bolt you cast leaves from the crow.
 public class CrowStaff : OddityStaff
 {
-	protected override int Look => ItemID.RavenStaff;
-
 	public override void SetDefaults() {
 		Cast(78, 14, 28, 10, SoundID.Item8);
 		Item.shoot = ModContent.ProjectileType<CrowPerch>();
 		Item.shootSpeed = 12f;
 	}
 
-	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
-		Projectile crow = null;
+	private static Projectile Crow(Player player) {
 		foreach (Projectile p in Main.ActiveProjectiles)
-			if (p.owner == player.whoAmI && p.type == type) crow = p;
+			if (p.owner == player.whoAmI && p.type == ModContent.ProjectileType<CrowPerch>()) return p;
+		return null;
+	}
+
+	// While the crow flies out or back nothing would leave the staff, so the cast is not spent.
+	public override bool CanUseItem(Player player) => Crow(player) is not { } crow || crow.ai[0] == 1f;
+
+	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
+		Projectile crow = Crow(player);
 		if (crow == null) Projectile.NewProjectile(source, position, velocity, type, damage, knockback, player.whoAmI);
 		else if (crow.ai[0] == 1f)
 			Projectile.NewProjectile(source, crow.Center, (Main.MouseWorld - crow.Center).SafeNormalize(Vector2.UnitX) * 14f, ModContent.ProjectileType<SeekerBolt>(), damage * 3 / 2, knockback, player.whoAmI, 3f, 0.8f);
@@ -59,11 +64,11 @@ public class CrowPerch : ModProjectile
 		switch ((int)Projectile.ai[0]) {
 			case 0:
 				Fly(Projectile.velocity);
-				WeaponFx.Trail(Projectile, new Color(110, 90, 150));
+				PixelFx.Trail(Projectile, new Color(110, 90, 150));
 				foreach (NPC npc in Main.ActiveNPCs)
 					if (npc.CanBeChasedBy() && npc.Distance(Projectile.Center) < 30f + npc.width / 2f) {
 						(Projectile.ai[0], Projectile.ai[1], Projectile.localAI[0]) = (1f, npc.whoAmI + 1, 0f);
-						WeaponFx.Pop(Projectile.Center, new Color(150, 120, 210), 1.2f, 10);
+						PixelFx.Pop(Projectile.Center, new Color(150, 120, 210), 1.2f, 10);
 						Projectile.netUpdate = true;
 						return;
 					}
@@ -79,11 +84,11 @@ public class CrowPerch : ModProjectile
 				Projectile.velocity = Vector2.Zero;
 				Projectile.spriteDirection = Projectile.direction = host.Center.X > owner.Center.X ? -1 : 1;
 				Projectile.rotation = 0f;
-				if (Main.rand.NextBool(20)) WeaponFx.Rise(Projectile.Center, new Color(150, 120, 210), 1, 8);
+				if (Main.rand.NextBool(20)) PixelFx.Rise(Projectile.Center, new Color(150, 120, 210), 1, 8);
 				break;
 			default:
 				Fly((owner.Center - Projectile.Center).SafeNormalize(Vector2.Zero) * 14f);
-				WeaponFx.Trail(Projectile, new Color(110, 90, 150));
+				PixelFx.Trail(Projectile, new Color(110, 90, 150));
 				if (Projectile.Distance(owner.Center) < 36f) Projectile.Kill();
 				break;
 		}

@@ -15,7 +15,6 @@ namespace Wispbound.Content.Items.Keepers;
 // Everything the dungeon's keepers drop or need is made of dungeon things only.
 public class LibrarianPage : PlaceholderItem
 {
-	protected override int Look => ItemID.Book;
 	public override void SetStaticDefaults() => Item.ResearchUnlockCount = 25;
 
 	public override void SetDefaults() {
@@ -28,7 +27,6 @@ public class LibrarianPage : PlaceholderItem
 
 public class ForbiddenTome : BossSummon
 {
-	public override string Texture => "Terraria/Images/Item_" + ItemID.SpellTome;
 	protected override int Boss => ModContent.NPCType<Librarian>();
 	protected override bool Allowed(Player player) => player.ZoneDungeon && NPC.downedPlantBoss && StructureRooms.At(player.Center) == RoomKind.Library;
 
@@ -38,8 +36,6 @@ public class ForbiddenTome : BossSummon
 
 public class ArchiveTome : PlaceholderItem
 {
-	protected override int Look => ItemID.BookofSkulls;
-
 	public override void SetDefaults() {
 		Item.width = Item.height = 28;
 		Item.DamageType = DamageClass.Magic;
@@ -59,15 +55,13 @@ public class ArchiveTome : PlaceholderItem
 	// Three pages fan out and turn toward whatever they pass.
 	public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback) {
 		for (int i = -1; i <= 1; i++)
-			Projectile.NewProjectile(source, position, velocity.RotatedBy(i * 0.2f), type, damage, knockback, player.whoAmI, 0f, 1.3f);
+			Projectile.NewProjectile(source, position, velocity.RotatedBy(i * 0.2f), type, damage, knockback, player.whoAmI, 4f, 1.3f);
 		return false;
 	}
 }
 
 public class ReadingLamp : PlaceholderItem
 {
-	protected override int Look => ItemID.WaterCandle;
-
 	public override void SetDefaults() {
 		Item.width = Item.height = 24;
 		Item.accessory = true;
@@ -83,7 +77,6 @@ public class ReadingLamp : PlaceholderItem
 
 public class CustodianLink : PlaceholderItem
 {
-	protected override int Look => ItemID.Chain;
 	public override void SetStaticDefaults() => Item.ResearchUnlockCount = 25;
 
 	public override void SetDefaults() {
@@ -96,7 +89,6 @@ public class CustodianLink : PlaceholderItem
 
 public class CustodianSeal : BossSummon
 {
-	public override string Texture => "Terraria/Images/Item_" + ItemID.DungeonDesertKey;
 	protected override int Boss => ModContent.NPCType<ChainedCustodian>();
 	protected override bool Allowed(Player player) => player.ZoneDungeon && NPC.downedPlantBoss;
 
@@ -106,8 +98,6 @@ public class CustodianSeal : BossSummon
 
 public class CustodianShackle : PlaceholderItem
 {
-	protected override int Look => ItemID.ObsidianShield;
-
 	public override void SetDefaults() {
 		Item.width = Item.height = 28;
 		Item.accessory = true;
@@ -124,8 +114,6 @@ public class CustodianShackle : PlaceholderItem
 
 public class CustodianBag : PlaceholderItem
 {
-	protected override int Look => ItemID.PlanteraBossBag;
-
 	public override void SetStaticDefaults() {
 		ItemID.Sets.BossBag[Type] = true;
 		Item.ResearchUnlockCount = 3;

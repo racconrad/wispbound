@@ -91,8 +91,6 @@ public abstract class GemStaffBase : PlaceholderItem, IMarkSource
 public class GemStaff : GemStaffBase
 {
 	public override int Sockets => 3;
-	protected override int Look => ItemID.AmberStaff;
-
 	public override void SetDefaults() => Basics(34, 8, 26, 10f, ItemRarityID.Orange, 3);
 
 	// An old gem staff is the core of it: one of any of the six, with gold or platinum and the glint of fallen stars.
@@ -108,8 +106,6 @@ public class PrismGemStaff : GemStaffBase
 {
 	public override int Sockets => 5;
 	public override bool Hard => true;
-	protected override int Look => ItemID.RainbowRod;
-
 	public override void SetDefaults() => Basics(82, 14, 22, 12f, ItemRarityID.Pink, 12);
 
 	// Its gems move over to the new staff, never lost in the forge.

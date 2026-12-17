@@ -9,8 +9,6 @@ namespace Wispbound.Content.Items.Prism;
 // Letting go mid-air leaves a root under your feet for three seconds.
 public class RootHook : PlaceholderItem
 {
-	protected override int Look => ItemID.IvyWhip;
-
 	public override void SetDefaults() {
 		Item.CloneDefaults(ItemID.AmethystHook);
 		Item.shoot = ModContent.ProjectileType<RootHookHead>();
@@ -39,7 +37,8 @@ public class RootHookHead : ModProjectile
 	public override void PostAI() => Main.player[Projectile.owner].GetModPlayer<RootPlayer>().Using = true;
 
 	public override bool PreDrawExtras() {
-		VfxArt.Line(Main.spriteBatch, Main.player[Projectile.owner].MountedCenter - Main.screenPosition, Projectile.Center - Main.screenPosition, new Color(50, 160, 60), 6f, 0.9f);
+		Vector2 from = Main.player[Projectile.owner].MountedCenter - Main.screenPosition, to = Projectile.Center - Main.screenPosition;
+		PixelFx.Line(Main.spriteBatch, from, to, new Color(90, 60, 35), new Color(60, 150, 55), 1, 0f, new Color(120, 220, 80));
 		return false;
 	}
 }
@@ -82,9 +81,11 @@ public class RootPlatform : ModProjectile
 		player.fallStart = (int)(player.position.Y / 16f);
 	}
 
+	// A root laid flat with leaf sprouts, thinning out as it fades.
 	public override bool PreDraw(ref Color lightColor) {
 		Vector2 at = Projectile.Center - Main.screenPosition;
-		VfxArt.Line(Main.spriteBatch, at - new Vector2(Wide / 2f, 0f), at + new Vector2(Wide / 2f, 0f), new Color(60, 170, 70), 7f, 0.95f * System.Math.Min(1f, Projectile.timeLeft / 30f));
+		float fade = System.Math.Min(1f, Projectile.timeLeft / 30f);
+		PixelFx.Line(Main.spriteBatch, at - new Vector2(Wide / 2f, 0f), at + new Vector2(Wide / 2f, 0f), new Color(90, 60, 35) * fade, new Color(60, 150, 55) * fade, 1, 0f, new Color(120, 220, 80) * fade);
 		return false;
 	}
 }

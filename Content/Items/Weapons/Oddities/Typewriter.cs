@@ -21,8 +21,6 @@ public class Typewriter : OddityStaff
 	private string phrase = "";
 	private int pos, effect;
 
-	protected override int Look => ItemID.Sawmill;
-
 	public override void SetDefaults() {
 		Cast(40, 3, 9, 10, SoundID.MenuTick);
 		Item.autoReuse = true;
@@ -87,14 +85,17 @@ public class LetterShot : ModProjectile
 	private static readonly Color[] Tints = [Color.White, new(255, 220, 90), new(255, 140, 60), new(130, 170, 255), new(120, 240, 150), new(255, 80, 80)];
 	private Color Tint => Tints[(int)Projectile.ai[1]];
 
+	// The strike of the key: a pop of ink where the letter leaves, bigger for the last one.
+	public override void OnSpawn(IEntitySource source) => PixelFx.Pop(Projectile.Center, Tint, Projectile.ai[1] > 0f ? 1.1f : 0.4f, Projectile.ai[1] > 0f ? 10 : 3);
+
 	public override void AI() {
 		Projectile.rotation += 0.1f;
-		WeaponFx.Trail(Projectile, Tint, Projectile.ai[1] > 0f ? 1.6f : 0.8f);
+		PixelFx.Trail(Projectile, Tint, Projectile.ai[1] > 0f ? 1.6f : 0.8f);
 	}
 
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
 		int word = (int)Projectile.ai[1];
-		WeaponFx.Pop(target.Center, Tint, word > 0 ? 2.4f : 0.8f, word > 0 ? 16 : 4);
+		PixelFx.Pop(target.Center, Tint, word > 0 ? 2.4f : 0.8f, word > 0 ? 16 : 4);
 		if (word == 0) return;
 		Player owner = Main.player[Projectile.owner];
 		var source = Projectile.GetSource_FromThis();

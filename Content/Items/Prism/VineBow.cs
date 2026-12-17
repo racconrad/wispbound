@@ -8,8 +8,6 @@ namespace Wispbound.Content.Items.Prism;
 // Every arrow is a vine arrow: the enemies it strikes are joined and share part of each later hit.
 public class VineBow : PlaceholderItem
 {
-	protected override int Look => ItemID.ChlorophyteShotbow;
-
 	public override void SetDefaults() {
 		Item.DefaultToBow(20, 12f, true);
 		Item.width = 24;
@@ -32,8 +30,14 @@ public class VineArrow : ModProjectile
 		AIType = ProjectileID.WoodenArrowFriendly;
 	}
 
+	public override void PostAI() {
+		if (Projectile.timeLeft % 3 == 0) Common.Vfx.PixelFx.Spark(Projectile.Center, new Color(110, 220, 80), 0.8f);
+	}
+
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
-		target.GetGlobalNPC<PrismNPC>().Vined = PrismNPC.VineTicks;
+		PrismNPC vines = target.GetGlobalNPC<PrismNPC>();
+		vines.Vined = PrismNPC.VineTicks;
+		vines.Sync(target);
 		Common.Vfx.VfxArt.DustBurst(target.Center, new Color(120, 255, 90), 6, 20f, 3f, 1f);
 	}
 }

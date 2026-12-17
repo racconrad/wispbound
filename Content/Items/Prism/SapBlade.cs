@@ -8,8 +8,6 @@ namespace Wispbound.Content.Items.Prism;
 // Every hit leaves a bud; the third bursts, and the burst also finds the nearest other enemy.
 public class SapBlade : PlaceholderItem
 {
-	protected override int Look => ItemID.BladeofGrass;
-
 	public override void SetDefaults() {
 		Item.width = Item.height = 40;
 		Item.DamageType = DamageClass.Melee;
@@ -25,8 +23,14 @@ public class SapBlade : PlaceholderItem
 
 	public override void OnHitNPC(Player player, NPC target, NPC.HitInfo hit, int damageDone) {
 		PrismNPC buds = target.GetGlobalNPC<PrismNPC>();
-		if (++buds.Buds < 3 || player.whoAmI != Main.myPlayer) return;
+		if (player.whoAmI == Main.myPlayer) Common.Vfx.PixelFx.Rise(target.Center, new Microsoft.Xna.Framework.Color(255, 150, 190), 3, 10f);
+		if (player.whoAmI != Main.myPlayer) return;
+		if (++buds.Buds < 3) {
+			buds.Sync(target);
+			return;
+		}
 		buds.Buds = 0;
+		buds.Sync(target);
 		Burst(player, target.Center, damageDone);
 		NPC other = null;
 		foreach (NPC npc in Main.ActiveNPCs)
@@ -36,6 +40,8 @@ public class SapBlade : PlaceholderItem
 
 	private void Burst(Player player, Microsoft.Xna.Framework.Vector2 at, int damage) {
 		Projectile.NewProjectile(player.GetSource_ItemUse(Item), at, Microsoft.Xna.Framework.Vector2.Zero, ModContent.ProjectileType<AreaBlast>(), damage, 2f, player.whoAmI);
-		Common.Vfx.VfxArt.DustBurst(at, new Microsoft.Xna.Framework.Color(120, 255, 90), 16, 40f, 5f, 1.2f);
+		Common.Vfx.VfxArt.DustBurst(at, new Microsoft.Xna.Framework.Color(255, 150, 190), 14, 40f, 5f, 1.2f);
+		Common.Vfx.VfxArt.DustBurst(at, new Microsoft.Xna.Framework.Color(120, 255, 90), 8, 40f, 4f, 1f);
+		Common.Vfx.PixelFx.Ring(at, new Microsoft.Xna.Framework.Color(255, 190, 215), 30f, 12, 1.5f);
 	}
 }

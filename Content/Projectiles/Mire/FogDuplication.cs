@@ -56,6 +56,8 @@ public class FogDuplication : GlobalProjectile
 		if (index >= Main.maxProjectiles)
 			return;
 
+		for (int i = 0; i < 8; i++)
+			Dust.NewDustPerfect(shot.Center, DustID.GreenTorch, Main.rand.NextVector2Circular(3f, 3f), 0, default, 1.2f).noGravity = true;
 		Projectile copy = Main.projectile[index];
 		copy.GetGlobalProjectile<FogDuplication>().isCopy = true;
 		copy.timeLeft = shot.timeLeft;

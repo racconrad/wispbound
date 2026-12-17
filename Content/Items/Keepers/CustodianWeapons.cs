@@ -1,8 +1,10 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Common.Resonance;
+using Wispbound.Common.Vfx;
 using Wispbound.Content.Items.Prism;
 using Wispbound.Content.Items.Weapons;
 using Wispbound.Content.Projectiles;
@@ -12,8 +14,6 @@ namespace Wispbound.Content.Items.Keepers;
 // Struck enemies drag: the blade's hit shackles them and slows them for two and a half seconds.
 public class ShackleBlade : PlaceholderItem
 {
-	protected override int Look => ItemID.BrokenHeroSword;
-
 	public override void SetDefaults() {
 		Item.width = Item.height = 44;
 		Item.DamageType = DamageClass.Melee;
@@ -27,14 +27,19 @@ public class ShackleBlade : PlaceholderItem
 		Item.value = Item.sellPrice(gold: 12);
 	}
 
-	public override void OnHitNPC(Player player, NPC target, NPC.HitInfo hit, int damageDone) => target.AddBuff(BuffID.Slow, 150);
+	private static readonly Color Steel = new(200, 210, 235);
+
+	// A chain flashes from the wielder to the enemy it shackles.
+	public override void OnHitNPC(Player player, NPC target, NPC.HitInfo hit, int damageDone) {
+		target.AddBuff(BuffID.Slow, 150);
+		PixelFx.DustLine(player.Center, target.Center, Steel, 8f);
+		PixelFx.Pop(target.Center, Steel, 0.7f, 5);
+	}
 }
 
 // Arrows go through up to three enemies.
 public class LinkBow : PlaceholderItem
 {
-	protected override int Look => ItemID.Tsunami;
-
 	public override void SetDefaults() {
 		Item.DefaultToBow(22, 13f, true);
 		Item.width = 24;
@@ -57,13 +62,19 @@ public class LinkBolt : ModProjectile
 		AIType = ProjectileID.WoodenArrowFriendly;
 		Projectile.penetrate = 3;
 	}
+
+	// ai: the arrow's own; localAI0 remembers the last enemy it went through, plus one.
+	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
+		if (Projectile.localAI[0] > 0f && Main.npc[(int)Projectile.localAI[0] - 1] is { active: true } last)
+			PixelFx.DustLine(last.Center, target.Center, new Color(150, 200, 255), 6f, 1.1f);
+		Projectile.localAI[0] = target.whoAmI + 1;
+		PixelFx.Pop(target.Center, new Color(150, 200, 255), 0.6f, 4);
+	}
 }
 
 // A bell tolls out from the player in a widening ring.
 public class TollTome : PlaceholderItem
 {
-	protected override int Look => ItemID.BookStaff;
-
 	public override void SetDefaults() {
 		Item.width = Item.height = 30;
 		Item.DamageType = DamageClass.Magic;
@@ -84,6 +95,7 @@ public class TollTome : PlaceholderItem
 public class TollRing : ModProjectile
 {
 	private const int Ticks = 30;
+	private const float Band = 28f;
 	public override string Texture => "Terraria/Images/Projectile_0";
 
 	public override void SetDefaults() {
@@ -102,13 +114,26 @@ public class TollRing : ModProjectile
 		int size = 40 + (int)(300f * (Ticks - Projectile.timeLeft) / Ticks);
 		Projectile.Resize(size, size);
 		Projectile.Center = centre;
-		Common.Vfx.VfxArt.DustBurst(centre + Main.rand.NextVector2CircularEdge(size / 2f, size / 2f), new Color(220, 225, 255), 1, 2f, 1f, 1f);
+		// The bell wave is the edge of the ring: dust round it, a gold toll now and then.
+		float radius = size / 2f;
+		PixelFx.Ring(centre, new Color(220, 225, 255), radius, (int)(radius / 8f) + 6, 0.6f, 1f, Main.rand.NextFloat(MathHelper.TwoPi));
+		if (Projectile.timeLeft % 6 == 0) PixelFx.Ring(centre, new Color(255, 225, 130), radius - 6f, 8, 0f, 1.2f, Main.rand.NextFloat(MathHelper.TwoPi));
+	}
+
+	// Only the wave hurts: the band along the edge, so the ring sweeps past what it has already struck.
+	public override bool? Colliding(Rectangle projHitbox, Rectangle targetHitbox) {
+		Vector2 centre = Projectile.Center;
+		float radius = Projectile.width / 2f;
+		float near = centre.Distance(Vector2.Clamp(centre, targetHitbox.TopLeft(), targetHitbox.BottomRight()));
+		float far = 0f;
+		foreach (Vector2 corner in new[] { targetHitbox.TopLeft(), targetHitbox.TopRight(), targetHitbox.BottomLeft(), targetHitbox.BottomRight() })
+			far = MathHelper.Max(far, centre.Distance(corner));
+		return near <= radius && far >= radius - Band;
 	}
 }
 
 public class WardenStaff : MinionStaff
 {
-	public override string Texture => "Terraria/Images/Item_" + ItemID.SpiderStaff;
 	public override Mark Mark => Mark.Haunt;
 	protected override int BuffType => ModContent.BuffType<WardenBuff>();
 	protected override int MinionType => ModContent.ProjectileType<WardenMinion>();
@@ -144,13 +169,15 @@ public class WardenBuff : ModBuff
 public class WardenMinion : ModProjectile
 {
 	private const float Range = 650f;
-	public override string Texture => "Terraria/Images/Item_" + ItemID.Skull;
+	public override string Texture => "Terraria/Images/Projectile_" + ProjectileID.BookOfSkullsSkull;
 
 	public override void SetStaticDefaults() {
 		Main.projPet[Type] = true;
 		ProjectileID.Sets.MinionTargettingFeature[Type] = true;
 		ProjectileID.Sets.MinionSacrificable[Type] = true;
 		ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+		ProjectileID.Sets.TrailCacheLength[Type] = 6;
+		ProjectileID.Sets.TrailingMode[Type] = 0;
 	}
 
 	public override void SetDefaults() {
@@ -169,6 +196,19 @@ public class WardenMinion : ModProjectile
 	public override bool? CanCutTiles() => false;
 
 	public override bool MinionContactDamage() => true;
+
+	// The spirit trails a chain of blocks back to its keeper.
+	public override bool PreDraw(ref Color lightColor) {
+		Player owner = Main.player[Projectile.owner];
+		Vector2 at = Projectile.Center - Main.screenPosition;
+		PixelFx.Line(Main.spriteBatch, owner.Center - Main.screenPosition, at, new Color(90, 100, 130) * 0.8f, new Color(170, 180, 215) * 0.8f, 1, 10f);
+		Texture2D tex = PixelFx.Proj(ProjectileID.BookOfSkullsSkull);
+		Rectangle frame = PixelFx.ProjFrame(ProjectileID.BookOfSkullsSkull, tex, (int)(Main.GameUpdateCount / 6));
+		PixelFx.Ghosts(Projectile, tex, frame, new Color(140, 170, 255), 0.5f);
+		Main.EntitySpriteDraw(tex, at, frame, new Color(210, 225, 255), Projectile.rotation, frame.Size() / 2f, 1f,
+			Projectile.velocity.X < 0f ? SpriteEffects.FlipHorizontally : SpriteEffects.None);
+		return false;
+	}
 
 	public override void AI() {
 		Player owner = Main.player[Projectile.owner];
