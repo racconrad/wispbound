@@ -18,6 +18,7 @@ internal static class StructureDecor
 				else WorldGen.PlaceTile(i, j, style.Plant, true, true);
 				break;
 			case 'V': Vine(i, j, style.Vine); break;
+			case 'Y': WorldGen.PlaceTile(i, j, TileID.Torches, true, true, style: style.Torch); break;
 		}
 	}
 

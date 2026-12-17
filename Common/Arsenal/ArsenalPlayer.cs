@@ -70,8 +70,9 @@ public class ArsenalPlayer : ModPlayer
 		bool press = free && Player.controlUseTile && !heldRight;
 		heldRight = Player.controlUseTile;
 		bool draws = ArsenalRules.Draws(kind);
-		// A weapon that charges keeps the right button for that.
-		if (ArsenalRules.Magazine(kind, Player.HeldItem).Rounds > 0) Magazine(kind, press && !draws);
+		// A weapon that charges keeps the right button for that; the reload key works for all.
+		bool key = !Player.dead && ArsenalKeys.Reload.JustPressed;
+		if (ArsenalRules.Magazine(kind, Player.HeldItem).Rounds > 0) Magazine(kind, (press && !draws) || key);
 		if (draws) Draw(free && Player.controlUseTile && !Player.controlUseItem && Player.itemAnimation == 0 && Reloading == 0);
 		if (++idle > 30 && Heat > 0) Heat = Math.Max(0, Heat - 2);
 	}

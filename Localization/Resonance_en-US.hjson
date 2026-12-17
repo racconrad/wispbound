@@ -56,7 +56,7 @@ Mods: {
 		Resonance: {
 			ConcordTag: Concord
 			DiscoverFormat: Resonance Discovered - {0}: {1}
-			ShiftPrompt: Hold Shift for the full Resonance guide
+			ShiftPrompt: Hold {0} for the full Resonance guide
 			BestiaryBossHint: Resonance: Resists reaction displacement and takes 25% less burst damage, but remains vulnerable to Rot, armor shred, and Concord triggers.
 			Tooltip: "{0} mark - {1}"
 			MarkEffect: {

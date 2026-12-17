@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
 
 namespace Wispbound.Common.Config;
@@ -7,6 +8,21 @@ namespace Wispbound.Common.Config;
 public class WispboundClientConfig : ModConfig
 {
 	public override ConfigScope Mode => ConfigScope.ClientSide;
+
+	internal static WispboundClientConfig Now => ModContent.GetInstance<WispboundClientConfig>();
+
+	[Header("Extras")]
+	[DefaultValue(true)]
+	public bool DeathRecap;
+
+	[DefaultValue(true)]
+	public bool LaughingCat;
+
+	[DefaultValue(true)]
+	public bool FourthWall;
+
+	[DefaultValue(true)]
+	public bool CampfireTalks;
 
 	[Header("Bosses")]
 	[DefaultValue(true)]
@@ -54,6 +70,10 @@ public class WispboundClientConfig : ModConfig
 	// Sword crescents, mace trails and their sparks.
 	[DefaultValue(true)]
 	public bool WeaponEffects;
+
+	// Rounds and gauges by the cursor instead of over the head.
+	[DefaultValue(false)]
+	public bool AmmoAtCursor;
 
 	// The motion and flourish of using a weapon.
 	[DefaultValue(true)]

@@ -21,8 +21,8 @@ namespace Wispbound.Common.Resonance
 			Color color = element != Mark.None ? Resonance.ColorFor(element) : Color.White;
 			string[] rows = Language.GetTextValue(key).Split('\n');
 			tooltips.Add(ResonanceGuide.Line(Mod, "GuideShort", $"{icon} {rows[0]}", color));
-			if (!Main.keyState.PressingShift()) {
-				tooltips.Add(ResonanceGuide.Line(Mod, "GuideHint", ResonanceGuide.Text("ShiftPrompt"), Color.Gray));
+			if (!ResonanceKeys.Guide.Current) {
+				tooltips.Add(ResonanceGuide.Line(Mod, "GuideHint", Language.GetTextValue("Mods.Wispbound.Guide.ShiftPrompt", ResonanceKeys.Bound), Color.Gray));
 				return;
 			}
 			for (int i = 1; i < rows.Length; i++)

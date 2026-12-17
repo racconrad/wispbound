@@ -1,7 +1,9 @@
 Mods: {
 	Wispbound: {
 		Commands: {
-			DevOnly: Solo en un jugador, con un personaje llamado test.
+			OrdersDescription: "Daño de órdenes y entrega de báculos (pruebas)."
+		OrdersReport: "Órdenes: {0} de {1} de daño de invocación ({2}%). Contador reiniciado."
+		DevOnly: Solo en un jugador, con un personaje llamado test.
 			EventDescription: Activa o desactiva un evento o fase del mundo (pruebas).
 			EventUsage: "Uso: /event <nombre>. Nombres: {0}"
 			EventState: "{0}: {1}"

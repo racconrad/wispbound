@@ -56,7 +56,7 @@ Mods: {
 		Resonance: {
 			ConcordTag: Concordia
 			DiscoverFormat: Resonancia descubierta - {0}: {1}
-			ShiftPrompt: Mantén Shift para ver la guía de resonancia completa
+			ShiftPrompt: Mantén {0} para ver la guía de resonancia completa
 			BestiaryBossHint: Resonancia: Resiste el desplazamiento y recibe un 25% menos de daño por reacción, pero sigue vulnerable a Putrefacción, reducción de defensa y Concordia.
 			Tooltip: "Marca {0} - {1}"
 			MarkEffect: {

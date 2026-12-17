@@ -2,8 +2,41 @@ Mods: {
 	Wispbound: {
 		Configs: {
 			WispboundWorldConfig: {
+				ArcSwords: {
+					Label: "Combo en espadas de arco"
+					Tooltip: "Night's Edge, Excalibur y Terra Blade con combo y carga."
+				}
+				ForgottenAccessories: {
+					Label: "Accesorios olvidados"
+					Tooltip: "Efectos nuevos para accesorios que casi nadie usa."
+				}
+				LeftoverRecipes: {
+					Label: "Recetas extra de materiales"
+					Tooltip: "Más usos para los materiales del mod."
+				}
+				MinionOrders: {
+					Label: "Órdenes a las invocaciones"
+					Tooltip: "Una tecla para el ataque especial de cada esbirro temprano."
+				}
+				FishingMinibosses: {
+					Label: "Minijefes de pesca"
+					Tooltip: "A veces el anzuelo saca un enemigo fuerte con buen botín."
+				}
+				MoonSecret: {
+					Label: "Secreto de la luna"
+					Tooltip: "Una ofrenda al agua bajo la luna da una mascota."
+				}
+				WishingWell: {
+					Label: "Pozo de los deseos"
+					Tooltip: "Una estrella fugaz arrojada a un pozo da un premio."
+				}
+				WorldSecrets: {
+					Label: "Secretos en mundos nuevos"
+					Tooltip: "Genera el pozo y la sala tras la cascada."
+				}
 				DisplayName: "Reglas del mundo"
 				Headers: {
+					Extras: "Extras"
 					Weapons: "Armas"
 					Bosses: "Jefes"
 					World: "Mundo"
@@ -110,8 +143,25 @@ Mods: {
 				}
 			}
 			WispboundClientConfig: {
+				DeathRecap: {
+					Label: "Resumen de muerte"
+					Tooltip: "Panel con lo que te mató."
+				}
+				LaughingCat: {
+					Label: "Gato que se ríe"
+					Tooltip: "A veces un gato se burla de tu muerte."
+				}
+				FourthWall: {
+					Label: "Cuarta pared"
+					Tooltip: "Un jefe que te mata muchas veces seguidas te habla."
+				}
+				CampfireTalks: {
+					Label: "Charlas junto a la fogata"
+					Tooltip: "Historias, pastel y bromas al sentarte de noche."
+				}
 				DisplayName: "Opciones visuales"
 				Headers: {
+					Extras: "Extras"
 					Town: "Pueblo"
 					Bosses: "Jefes"
 					Effects: "Efectos"
@@ -163,6 +213,10 @@ Mods: {
 				ScreenShake: {
 					Label: "Temblor de pantalla"
 					Tooltip: "Sacudidas de cámara en golpes, embestidas y momentos clave de los jefes."
+				}
+				AmmoAtCursor: {
+					Label: "Munición junto al cursor"
+					Tooltip: "Muestra la munición y las barras de carga y recarga junto al cursor."
 				}
 				AmbientEffects: {
 					Label: "Efectos ambientales"

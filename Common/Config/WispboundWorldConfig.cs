@@ -96,4 +96,31 @@ public class WispboundWorldConfig : ModConfig
 	[ReloadRequired]
 	[DefaultValue(true)]
 	public bool AccessoryRecipes;
+
+	[Header("Extras")]
+	[ReloadRequired]
+	[DefaultValue(true)]
+	public bool ArcSwords;
+
+	[DefaultValue(true)]
+	public bool ForgottenAccessories;
+
+	[DefaultValue(true)]
+	public bool LeftoverRecipes;
+
+	[DefaultValue(true)]
+	public bool MinionOrders;
+
+	[DefaultValue(true)]
+	public bool FishingMinibosses;
+
+	[DefaultValue(true)]
+	public bool WishingWell;
+
+	[DefaultValue(true)]
+	public bool MoonSecret;
+
+	// Only worlds made from now on: the old well and the room behind the falls.
+	[DefaultValue(true)]
+	public bool WorldSecrets;
 }

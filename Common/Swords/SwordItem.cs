@@ -39,6 +39,13 @@ public class SwordItem : GlobalItem
 		if (On && combo.Finishing) modifiers.SourceDamage *= 1f + combo.Bonus;
 	}
 
+	// An arc sword's finisher strikes through what it throws.
+	public override void ModifyShootStats(Item item, Player player, ref Vector2 position, ref Vector2 velocity, ref int type,
+		ref int damage, ref float knockback) {
+		SwordPlayer combo = player.GetModPlayer<SwordPlayer>();
+		if (On && SwordRules.Arc(item) && combo.Finishing) damage = (int)(damage * (1f + combo.Bonus));
+	}
+
 	// Only the first third of the swing parries.
 	public override void MeleeEffects(Item item, Player player, Rectangle hitbox) {
 		if (On && player.whoAmI == Main.myPlayer && player.itemAnimation > player.itemAnimationMax * 2 / 3) SwordDeflect.Sweep(hitbox);

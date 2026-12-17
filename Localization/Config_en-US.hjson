@@ -2,8 +2,41 @@ Mods: {
 	Wispbound: {
 		Configs: {
 			WispboundWorldConfig: {
+				ArcSwords: {
+					Label: "Arc sword combo"
+					Tooltip: "Night's Edge, Excalibur and Terra Blade gain combo and charge."
+				}
+				ForgottenAccessories: {
+					Label: "Forgotten accessories"
+					Tooltip: "New effects for accessories hardly anyone wears."
+				}
+				LeftoverRecipes: {
+					Label: "Extra material recipes"
+					Tooltip: "More uses for the mod materials."
+				}
+				MinionOrders: {
+					Label: "Minion orders"
+					Tooltip: "A key for each early minion's special attack."
+				}
+				FishingMinibosses: {
+					Label: "Fishing minibosses"
+					Tooltip: "Sometimes the hook brings up a strong foe with good loot."
+				}
+				MoonSecret: {
+					Label: "Moon secret"
+					Tooltip: "An offering to water under the moon grants a pet."
+				}
+				WishingWell: {
+					Label: "Wishing well"
+					Tooltip: "A fallen star thrown down a well grants a prize."
+				}
+				WorldSecrets: {
+					Label: "Secrets in new worlds"
+					Tooltip: "Generates the well and the room behind the falls."
+				}
 				DisplayName: "World rules"
 				Headers: {
+					Extras: "Extras"
 					Weapons: "Weapons"
 					Bosses: "Bosses"
 					World: "World"
@@ -110,8 +143,25 @@ Mods: {
 				}
 			}
 			WispboundClientConfig: {
+				DeathRecap: {
+					Label: "Death recap"
+					Tooltip: "A card with what killed you."
+				}
+				LaughingCat: {
+					Label: "Laughing cat"
+					Tooltip: "Sometimes a cat mocks your death."
+				}
+				FourthWall: {
+					Label: "Fourth wall"
+					Tooltip: "A boss that keeps killing you speaks up."
+				}
+				CampfireTalks: {
+					Label: "Campfire talks"
+					Tooltip: "Stories, cake and jokes when you sit at night."
+				}
 				DisplayName: "Visual options"
 				Headers: {
+					Extras: "Extras"
 					Town: "Town"
 					Bosses: "Bosses"
 					Effects: "Effects"
@@ -163,6 +213,10 @@ Mods: {
 				ScreenShake: {
 					Label: "Screen shake"
 					Tooltip: "Camera shakes on hits, dashes and key boss moments."
+				}
+				AmmoAtCursor: {
+					Label: "Ammunition at the cursor"
+					Tooltip: "Shows rounds, charge and reload by the cursor."
 				}
 				AmbientEffects: {
 					Label: "Ambient effects"

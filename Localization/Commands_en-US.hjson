@@ -1,7 +1,9 @@
 Mods: {
 	Wispbound: {
 		Commands: {
-			DevOnly: Only in single player, with a character named test.
+			OrdersDescription: "Order damage and staff hand-out (testing)."
+		OrdersReport: "Orders: {0} of {1} summon damage ({2}%). Counter reset."
+		DevOnly: Only in single player, with a character named test.
 			EventDescription: Switches an event or world phase on or off (testing).
 			EventUsage: "Usage: /event <name>. Names: {0}"
 			EventState: "{0}: {1}"

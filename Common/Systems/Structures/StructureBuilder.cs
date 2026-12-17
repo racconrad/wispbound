@@ -31,7 +31,7 @@ internal static class StructureBuilder
 	}
 
 	// Cells with these marks are open to the sky or solid, so they get no back wall.
-	private const string Unwalled = "#AaVsR";
+	private const string Unwalled = "#AaVsR,h";
 
 	public static void Build(string[] plan, StructureStyle style, Rectangle area) {
 		Item platform = ContentSamples.ItemsByType[style.Platform];
@@ -45,6 +45,12 @@ internal static class StructureBuilder
 				case 'A': Set(i, j, style.Accent); break;
 				case 'a': Set(i, j, style.Accent2); break;
 				case 'I': Set(i, j, style.Column); break;
+				case 'g': tile.WallType = style.Glass; break;
+				case '~': (tile.LiquidType, tile.LiquidAmount) = (LiquidID.Water, 255); break;
+				case 'h':
+					WorldGen.PlaceTile(i, j, style.Block, true, true);
+					tile.IsHalfBlock = true;
+					break;
 			}
 		});
 		// Furnish once every floor exists.
@@ -60,7 +66,7 @@ internal static class StructureBuilder
 		});
 		Each(plan, area, (cell, i, j) => StructureDecor.Place(cell, i, j, style));
 		WorldGen.RangeFrame(area.Left - 1, area.Top - 1, area.Right + 1, area.Bottom + 1);
-		GenVars.structures.AddProtectedStructure(area, 6);
+		GenVars.structures?.AddProtectedStructure(area, 6);
 	}
 
 	// Candles only stand on tables and platforms, so theirs comes with a shelf.

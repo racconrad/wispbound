@@ -8,7 +8,8 @@ namespace Wispbound.Common.Systems.Structures;
 //
 // Plan legend. ' ' left as it was, '.' room with back wall, '#' block, '=' platform, 'A'/'a' accent blocks,
 // 'I' column, 'C' chest, 'L' lamp, 'F' furniture, 'P' pot, 'H' hanging lantern, 'B' banner, 'K' chain,
-// 'W' cobweb, 'T' icicle or drip, 'O' bones, 'V' vine, 'S' plant indoors, 's' plant outdoors, 'R' rail.
+// 'W' cobweb, 'T' icicle or drip, 'O' bones, 'V' vine, 'S' plant indoors, 's' plant outdoors, 'R' rail,
+// ',' open air, '~' water, 'h' half block, 'g' glass wall, 'Y' torch.
 internal sealed partial record StructureStyle(ushort Block, ushort Wall, int Platform, int Chest, int Lamp, int[] Furniture, ushort[] Ground)
 {
 	public string[] Plan { get; init; }
@@ -18,6 +19,8 @@ internal sealed partial record StructureStyle(ushort Block, ushort Wall, int Pla
 	public ushort Vine { get; init; } = TileID.Vines;
 	public ushort Plant { get; init; } = TileID.Plants;
 	public int Pots { get; init; }
+	public ushort Glass { get; init; }
+	public int Torch { get; init; }
 	public int Banner { get; init; } = ItemID.RedBanner;
 	public int Hanging { get; init; } = ItemID.ChainLantern;
 

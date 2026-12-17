@@ -2,6 +2,7 @@ Mods: {
 	Wispbound: {
 		Tiles: {
 			RelicPedestal.MapEntry: Pedestal de reliquia
+			FallsPedestal.MapEntry: Pedestal de la cascada
 		}
 		Items: {
 			RustedBlade: {

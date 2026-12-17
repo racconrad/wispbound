@@ -6,6 +6,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 using Terraria.UI;
+using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Arsenal;
 
@@ -27,7 +28,8 @@ public class AmmoHud : ModSystem
 		ArmKind kind = arms.Holding;
 		if (player.dead || kind == ArmKind.None) return true;
 		SpriteBatch sb = Main.spriteBatch;
-		Vector2 above = (player.Top + new Vector2(0f, player.gfxOffY - 36f) - Main.screenPosition).Floor();
+		Vector2 above = WispboundClientConfig.Now.AmmoAtCursor ? (Main.MouseScreen + new Vector2(0f, -22f)).Floor()
+			: (player.Top + new Vector2(0f, player.gfxOffY - 36f) - Main.screenPosition).Floor();
 		(int rounds, int time) = ArsenalRules.Magazine(kind, player.HeldItem);
 		if (rounds > 0) Rounds(sb, player, above - new Vector2(0f, 14f), Math.Max(0, rounds - arms.Spent), rounds);
 		if (arms.Drawn > 0) {

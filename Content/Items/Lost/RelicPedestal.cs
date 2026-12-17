@@ -30,6 +30,8 @@ public class RelicPedestal : ModTile
 		DustType = DustID.Stone;
 	}
 
+	protected virtual int[] Held => LostRelics.Rusted;
+
 	private static int Style(int i, int j) => Main.tile[i, j].TileFrameX / Wide;
 
 	public override bool CanExplode(int i, int j) => false;
@@ -40,7 +42,7 @@ public class RelicPedestal : ModTile
 
 	public override IEnumerable<Item> GetItemDrops(int i, int j) {
 		int style = Style(i, j);
-		if (style != Bare) yield return new Item(LostRelics.Rusted[style]);
+		if (style != Bare) yield return new Item(Held[style]);
 	}
 
 	public override void MouseOver(int i, int j) {
@@ -49,7 +51,7 @@ public class RelicPedestal : ModTile
 		Player player = Main.LocalPlayer;
 		player.noThrow = 2;
 		player.cursorItemIconEnabled = true;
-		player.cursorItemIconID = LostRelics.Rusted[style];
+		player.cursorItemIconID = Held[style];
 	}
 
 	// Taking the weapon leaves the plinth standing.
@@ -59,7 +61,7 @@ public class RelicPedestal : ModTile
 		int left = i - Main.tile[i, j].TileFrameX % Wide / 18;
 		for (int x = left; x < left + 2; x++) Main.tile[x, j].TileFrameX = (short)(Bare * Wide + (x - left) * 18);
 		if (Main.netMode == NetmodeID.MultiplayerClient) NetMessage.SendTileSquare(-1, left, j, 2, 1);
-		Main.LocalPlayer.QuickSpawnItem(new EntitySource_TileInteraction(Main.LocalPlayer, i, j), LostRelics.Rusted[style]);
+		Main.LocalPlayer.QuickSpawnItem(new EntitySource_TileInteraction(Main.LocalPlayer, i, j), Held[style]);
 		SoundEngine.PlaySound(SoundID.Item37, new Vector2(i, j) * 16f);
 		return true;
 	}
@@ -73,7 +75,7 @@ public class RelicPedestal : ModTile
 	public override void PostDraw(int i, int j, SpriteBatch spriteBatch) {
 		int style = Style(i, j);
 		if (style == Bare || Main.tile[i, j].TileFrameX % Wide != 0) return;
-		int type = LostRelics.Rusted[style];
+		int type = Held[style];
 		Main.instance.LoadItem(type);
 		Texture2D item = TextureAssets.Item[type].Value;
 		Vector2 offScreen = Main.drawToScreen ? Vector2.Zero : new Vector2(Main.offScreenRange);
