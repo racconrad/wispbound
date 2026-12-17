@@ -1,9 +1,7 @@
 using System.IO;
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.Chat;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Wispbound.Common.Systems.Events;
@@ -51,14 +49,7 @@ namespace Wispbound.Common.Systems
 				return;
 
 			VeilActive = active;
-			string key = active ? "Mods.Wispbound.Common.VeilRises" : "Mods.Wispbound.Common.VeilFades";
-			if (Main.netMode == NetmodeID.Server) {
-				ChatHelper.BroadcastChatMessage(NetworkText.FromKey(key), new Color(100, 230, 255));
-				NetMessage.SendData(MessageID.WorldData);
-			}
-			else {
-				Main.NewText(Language.GetTextValue(key), 100, 230, 255);
-			}
+			if (Main.netMode == NetmodeID.Server) NetMessage.SendData(MessageID.WorldData);
 		}
 
 		public override void SaveWorldData(TagCompound tag) {

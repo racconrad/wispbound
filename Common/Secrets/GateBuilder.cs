@@ -17,6 +17,7 @@ internal static class GateBuilder
 					var area = new Rectangle(Main.spawnTileX + side * step - width / 2, top, width, plan.Length);
 					if (!SecretSites.Safe(area) || dry && !SecretSites.Dry(area)) continue;
 					StructureBuilder.Build(plan, SecretStyles.Gate, area);
+					WellSite.Add(area);
 					return;
 				}
 	}

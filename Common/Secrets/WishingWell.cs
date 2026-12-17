@@ -6,7 +6,7 @@ using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Secrets;
 
-// A fallen star thrown down any narrow shaft of water buys a wish, once a day and once a night.
+// A fallen star thrown down the water shaft of a built well buys a wish, once a day and once a night.
 public class WishingWell : GlobalItem
 {
 	public override bool AppliesToEntity(Item entity, bool lateInstantiation) => entity.type == ItemID.FallenStar;
@@ -19,7 +19,7 @@ public class WishingWell : GlobalItem
 		Player wisher = Main.player[Player.FindClosest(item.position, item.width, item.height)];
 		if (!wisher.active || wisher.dead) return;
 		item.noGrabDelay = 0;
-		if (!WellDays.Take(wisher.name)) WishOutcome.Tell(wisher, Main.dayTime ? "RestDay" : "RestNight");
+		if (!WellDays.Take(wisher.name)) WishOutcome.Speak(Main.dayTime ? "RestDay" : "RestNight", item.Center, WellBreath.Quiet);
 		else {
 			if (--item.stack <= 0) item.TurnToAir();
 			WishOutcome.Grant(SecretRules.Draw(Main.rand.Next(100)), wisher, item.Center);
@@ -29,7 +29,7 @@ public class WishingWell : GlobalItem
 
 	internal static bool Holds(Item item) {
 		Point at = item.Center.ToTileCoordinates();
-		return SecretRules.Well(Wall(at, -1), Wall(at, 1));
+		return WellSite.Contains(at) && SecretRules.Well(Wall(at, -1), Wall(at, 1));
 	}
 
 	private static int Wall(Point at, int side) {

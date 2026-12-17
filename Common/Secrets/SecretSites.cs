@@ -1,6 +1,7 @@
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
+using Terraria.WorldBuilding;
 
 namespace Wispbound.Common.Secrets;
 
@@ -14,8 +15,9 @@ internal static class SecretSites
 		return true;
 	}
 
-	// Never cuts into the dungeon, the temple, anything holding a chest or the foot of a tree.
+	// Never cuts into the dungeon, the temple, other structures, anything holding a chest or the foot of a tree.
 	public static bool Safe(Rectangle area) {
+		if (GenVars.structures != null && !GenVars.structures.CanPlace(area, 4)) return false;
 		for (int i = area.Left; i < area.Right; i++)
 			for (int j = area.Top - 2; j < area.Bottom; j++) {
 				if (!WorldGen.InWorld(i, j, 20)) return false;

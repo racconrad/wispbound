@@ -2,6 +2,7 @@ using System.IO;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 
 namespace Wispbound.Common.Systems.Events;
@@ -11,6 +12,7 @@ public class EventSystem : ModSystem
 	public static EventId Current { get; private set; }
 	public static Vector2 Anchor;
 	public static float Progress;
+	private static EventId seen;
 
 	// Indexed by EventId.
 	private static readonly WorldEvent[] Events = [null, new KupalaNight(), new SkyStorm(), new PoludnitsaHour()];
@@ -26,15 +28,14 @@ public class EventSystem : ModSystem
 		Current = id;
 		Anchor = anchor;
 		Progress = 0f;
-		EventWorld.Announce(id + ".Start");
 		Events[(int)id].Begin();
 		Sync();
 		return true;
 	}
 
-	public static void End(bool won) => Finish(won, Current + (won ? ".Win" : ".Lose"));
+	public static void End(bool won) => Finish(won);
 
-	private static void Finish(bool won, string message) {
+	private static void Finish(bool won) {
 		if (Current == EventId.None)
 			return;
 
@@ -42,7 +43,6 @@ public class EventSystem : ModSystem
 		Current = EventId.None;
 		ending.Cleanup(won);
 		EventWorld.RemoveEnemies();
-		EventWorld.Announce(message);
 		Sync();
 	}
 
@@ -66,13 +66,22 @@ public class EventSystem : ModSystem
 		}
 
 		if (EventWorld.AnyBoss()) {
-			Finish(false, "Interrupted");
+			Finish(false);
 			return;
 		}
 
 		Events[(int)Current].Update();
 		if (Current != EventId.None && Main.GameUpdateCount % 60 == 0)
 			Sync();
+	}
+
+	// None of the three events has a HUD, so each client names the one that begins. It reads the synced state,
+	// which also covers joining a world mid-event.
+	public override void PostUpdateEverything() {
+		if (Main.dedServ) return;
+		if (Current != seen && Current != EventId.None)
+			ChatNotice.Popup(Language.GetTextValue($"Mods.Wispbound.Events.{Current}.Start").Split('.')[0], new Color(150, 220, 190));
+		seen = Current;
 	}
 
 	private static void Sync() {
@@ -82,7 +91,7 @@ public class EventSystem : ModSystem
 
 	// Events are never saved: leaving the world cancels them.
 	public override void ClearWorld() {
-		Current = EventId.None;
+		Current = seen = EventId.None;
 		Anchor = Vector2.Zero;
 		Progress = 0f;
 	}

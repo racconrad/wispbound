@@ -2,13 +2,14 @@ using System;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
 
 namespace Wispbound.Common.Cutscenes;
 
 /// <summary>The pillars wait for the Cultist's last rite before they come down.</summary>
 public class LunarRite : ModSystem
 {
-	internal const int Wait = 240;
+	internal const int Wait = 300;
 
 	private static int left;
 	private static bool releasing;
@@ -17,9 +18,12 @@ public class LunarRite : ModSystem
 
 	public override void ClearWorld() => left = 0;
 
-	public override void PreSaveAndQuit() {
-		if (left > 0) Summon();
+	// A rite cut short by leaving the world resumes on the next load instead of changing the world mid-save.
+	public override void SaveWorldData(TagCompound tag) {
+		if (left > 0) tag["riteLeft"] = left;
 	}
+
+	public override void LoadWorldData(TagCompound tag) => left = tag.GetInt("riteLeft");
 
 	private static void Delay(On_WorldGen.orig_TriggerLunarApocalypse orig) {
 		int cultist = NPC.FindFirstNPC(NPCID.CultistBoss);
@@ -32,7 +36,7 @@ public class LunarRite : ModSystem
 	}
 
 	public override void PostUpdateWorld() {
-		if (left > 0 && --left == 0) Summon();
+		if (Main.netMode != NetmodeID.MultiplayerClient && left > 0 && --left == 0) Summon();
 	}
 
 	private static void Summon() {

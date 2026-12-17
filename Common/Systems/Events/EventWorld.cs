@@ -1,10 +1,8 @@
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.Chat;
 using Terraria.DataStructures;
 using Terraria.ID;
-using Terraria.Localization;
 
 namespace Wispbound.Common.Systems.Events;
 
@@ -19,15 +17,6 @@ internal static class EventWorld
 				return true;
 		}
 		return false;
-	}
-
-	public static void Announce(string key) {
-		string full = "Mods.Wispbound.Events." + key;
-		var color = new Color(150, 220, 190);
-		if (Main.netMode == NetmodeID.Server)
-			ChatHelper.BroadcastChatMessage(NetworkText.FromKey(full), color);
-		else
-			Main.NewText(Language.GetTextValue(full), color);
 	}
 
 	public static IEnumerable<Player> Players(Vector2 center, float range = float.MaxValue) {

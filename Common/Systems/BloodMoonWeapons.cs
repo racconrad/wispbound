@@ -8,7 +8,7 @@ namespace Wispbound.Common.Systems;
 /// <summary>What blood moon enemies drop is rare to get and was weak to use.</summary>
 public class BloodMoonWeapons : GlobalItem
 {
-	private static float Gain(int type) => type switch {
+	internal static float Gain(int type) => type switch {
 		ItemID.BloodRainBow or ItemID.VampireFrogStaff => 1.6f,
 		ItemID.DripplerFlail => 1.25f,
 		ItemID.Bananarang => 1.2f,

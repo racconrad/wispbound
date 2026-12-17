@@ -1,22 +1,23 @@
 using Microsoft.Xna.Framework;
 using Terraria;
-using Wispbound.Common.Systems.Structures;
 
 namespace Wispbound.Common.Secrets;
 
-// The old well on the surface, a walk from the spawn.
+// The wishing tree on the surface, a walk from the spawn.
 internal static class WellBuilder
 {
 	public static void Build() {
-		string[] plan = SecretPlans.Well;
 		for (int tries = 0; tries < 600; tries++) {
 			int x = Main.spawnTileX + WorldGen.genRand.Next(50, 200) * (WorldGen.genRand.NextBool() ? 1 : -1);
 			int y = Main.spawnTileY - 60;
+			if (!WorldGen.InWorld(x, y, 60)) continue;
 			while (y < Main.worldSurface && !WorldGen.SolidTile(x, y)) y++;
-			var area = new Rectangle(x - plan[0].Length / 2, y - SecretPlans.Ground, plan[0].Length, plan.Length);
+			WellTree tree = WellTree.Roll();
+			Rectangle area = tree.Area(x, y);
 			// Level enough at both ends that neither side is left hanging or walled in.
-			if (!Level(area.Left, y) || !Level(area.Right - 1, y) || !SecretSites.Safe(area)) continue;
-			StructureBuilder.Build(plan, SecretStyles.Well, area);
+			if (!Level(area.Left, y) || !Level(area.Right - 1, y) || !SecretSites.Safe(area) || !SecretSites.Dry(area)) continue;
+			tree.Build(x, y);
+			WellSite.Add(area);
 			return;
 		}
 	}

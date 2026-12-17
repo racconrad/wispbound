@@ -16,13 +16,23 @@ public class MoonPetOffering : GlobalItem
 	private const int Rest = 600;
 
 	private bool offered;
+	// Whoever threw it: the game names them in ownIgnore for the first moments after a throw.
+	private int thrower = -1;
 
 	public override bool InstancePerEntity => true;
+
+	// A copy in a pack or on the ground starts fresh, so a star taken out of a pool is not still an offering.
+	public override GlobalItem Clone(Item from, Item to) {
+		var copy = (MoonPetOffering)base.Clone(from, to);
+		(copy.offered, copy.thrower) = (false, -1);
+		return copy;
+	}
 
 	public override bool AppliesToEntity(Item entity, bool lateInstantiation) =>
 		lateInstantiation && (entity.type == ItemID.FallenStar || ItemID.Sets.Torches[entity.type]);
 
 	public override void Update(Item item, ref float gravity, ref float maxFallSpeed) {
+		if (item.ownIgnore >= 0) thrower = item.ownIgnore;
 		if (!WispboundWorldConfig.Now.MoonSecret || Main.netMode == NetmodeID.MultiplayerClient || !item.wet || item.lavaWet
 			|| item.honeyWet || item.shimmerWet || !MoonShines(item)) return;
 		if (!offered) {
@@ -32,7 +42,7 @@ public class MoonPetOffering : GlobalItem
 			item.noGrabDelay = Rest;
 			NetMessage.SendData(MessageID.SyncItem, -1, -1, null, item.whoAmI);
 		}
-		Gather(item);
+		Gather(item, thrower);
 	}
 
 	private static bool MoonShines(Item item) =>
@@ -41,7 +51,7 @@ public class MoonPetOffering : GlobalItem
 	private static bool Near(Item other, Item item) =>
 		other.active && other.TryGetGlobalItem(out MoonPetOffering mark) && mark.offered && other.Distance(item.Center) < Around;
 
-	private static void Gather(Item item) {
+	private static void Gather(Item item, int thrower) {
 		int stars = 0, torches = 0;
 		foreach (Item other in Main.item) {
 			if (!Near(other, item)) continue;
@@ -49,7 +59,7 @@ public class MoonPetOffering : GlobalItem
 			else torches += other.stack;
 		}
 		if (!SecretRules.Offering(stars, torches)) return;
-		Player giver = Main.player[Player.FindClosest(item.position, item.width, item.height)];
+		Player giver = thrower >= 0 && Main.player[thrower].active ? Main.player[thrower] : Main.player[Player.FindClosest(item.position, item.width, item.height)];
 		if (!giver.active || giver.dead) return;
 		Take(item, SecretRules.Stars, SecretRules.Torches);
 		Item.NewItem(giver.GetSource_FromThis(), giver.Hitbox, ModContent.ItemType<MoonPebble>());

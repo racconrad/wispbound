@@ -22,13 +22,14 @@ public static class InfernalSeal
 
 public class InfernalSealPlayer : ModPlayer
 {
-	private const int GraceTicks = 180, LifePerSecond = 20;
+	private const int GraceTicks = 180, LifePerSecond = 20, WarnEvery = 60 * 60;
 	private int inside;
+	private uint warnedAt;
 	private bool hinted;
 
 	private bool Burning => inside > GraceTicks;
 
-	public override void OnEnterWorld() => hinted = false;
+	public override void OnEnterWorld() => (hinted, warnedAt) = (false, 0);
 
 	public override void UpdateDead() => inside = 0;
 
@@ -52,7 +53,8 @@ public class InfernalSealPlayer : ModPlayer
 			inside = 0;
 			return;
 		}
-		if (++inside == 1 && Player.whoAmI == Main.myPlayer) Say("Mods.Wispbound.Seal.Warning");
+		// Skimming the border would otherwise repeat it on every entry.
+		if (++inside == 1 && Player.whoAmI == Main.myPlayer && ChatNotice.Ready(ref warnedAt, WarnEvery)) Say("Mods.Wispbound.Seal.Warning");
 		if (Burning) Player.AddBuff(ModContent.BuffType<InfernalBurn>(), 2);
 	}
 

@@ -25,7 +25,7 @@ internal static class WaterfallRoom
 
 	private static void Furnish(Rectangle area) {
 		int floor = area.Bottom - 2;
-		WorldGen.PlaceTile(area.Left + 2, floor, TileID.Signs, true);
+		WorldGen.PlaceObject(area.Left + 2, floor, TileID.Signs, true);
 		int sign = Sign.ReadSign(area.Left + 2, floor - 1);
 		if (sign >= 0) Sign.TextSign(sign, Language.GetTextValue("Mods.Wispbound.Waterfall.Clue"));
 		WorldGen.PlaceObject(area.Left + 15, floor, ModContent.TileType<FallsPedestal>(), true,

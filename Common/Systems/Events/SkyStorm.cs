@@ -65,7 +65,7 @@ internal sealed class SkyStorm : WorldEvent
 		}
 		if (timer == Duration / 2 && !ShelvedBosses.Is<RaijuBeast>() && Main.rand.NextBool(3)
 			&& EventWorld.Spawn(raiju, Main.rand.Next(players).Center - new Vector2(0f, 480f)) != null)
-			EventWorld.Announce("SkyStorm.Raiju");
+			ChatNotice.Broadcast("Mods.Wispbound.Events.SkyStorm.Raiju", new Color(150, 220, 190));
 	}
 
 	// Anywhere around someone, never aimed; it earths itself on whatever ground lies below.
