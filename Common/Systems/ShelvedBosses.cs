@@ -18,7 +18,6 @@ internal static class ShelvedBosses
 		["BabaYaga"] = "YagaMortar",
 		["ZmeyGorynych"] = "GorynychHorn",
 		["Poludnitsa"] = "",
-		["RaijuBeast"] = "",
 	};
 
 	public static bool Is<T>() where T : ModNPC => Bosses.ContainsKey(ModContent.GetInstance<T>().Name);

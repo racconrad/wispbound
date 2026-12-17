@@ -26,7 +26,7 @@ public partial class RaijuBeast : EventChampion
 
 	public override void SetStaticDefaults() {
 		base.SetStaticDefaults();
-		Main.npcFrameCount[Type] = 6;
+		Main.npcFrameCount[Type] = 3;
 	}
 
 	protected override SoundStyle? IntroSound => BossAudio.RaijuIntro;
@@ -38,14 +38,12 @@ public partial class RaijuBeast : EventChampion
 
 	public override void FindFrame(int frameHeight) {
 		NPC.spriteDirection = NPC.direction;
-		int first = SecondPhase ? 3 : 0;
-		int frame = NPC.frame.Y / frameHeight;
-		if (frame < first || frame >= first + 3)
-			frame = first;
-		if (++NPC.frameCounter >= 6) {
-			NPC.frameCounter = 0;
-			frame = first + (frame - first + 1) % 3;
-		}
+		int frame = State switch {
+			Aim or BallCoil or Crackle => 2,
+			Ride or Dive => 1,
+			SnapHop when Timer % 22 >= 10 => 1,
+			_ => 0,
+		};
 		NPC.frame.Y = frame * frameHeight;
 	}
 
@@ -70,11 +68,18 @@ public partial class RaijuBeast : EventChampion
 	}
 
 	public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) {
-		if (State != Aim || Timer < 2 || NPC.IsABestiaryIconDummy)
+		if (NPC.IsABestiaryIconDummy)
 			return true;
-		Color warning = BossColors.Storm * (0.25f + 0.5f * Timer / 40f);
-		for (int i = 1; i < forkPoints; i++)
-			Telegraph.Line(fork[i - 1], fork[i], warning, 3f);
+		if (State == Aim && Timer >= 2) {
+			Color warning = BossColors.Storm * (0.25f + 0.5f * Timer / 40f);
+			for (int i = 1; i < forkPoints; i++)
+				Telegraph.Line(fork[i - 1], fork[i], warning, 3f);
+		}
+		else if (State == Ride) {
+			int legs = System.Math.Max(1, forkPoints - 1);
+			for (int i = 1; i <= legs; i++)
+				Common.Vfx.Rays.RayVfx.Draw(spriteBatch, fork[i - 1] - screenPos, fork[i] - screenPos, BossColors.Storm, 18f, 0.9f, Common.Vfx.Rays.RayStyle.Electric, (int)Main.GameUpdateCount + i * 31);
+		}
 		return true;
 	}
 
