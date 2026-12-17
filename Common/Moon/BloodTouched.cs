@@ -14,11 +14,14 @@ namespace Wispbound.Common.Moon;
 // Blood moon elites: one surface enemy in seven comes out tougher and bursts when it dies.
 public class BloodTouched : GlobalNPC
 {
-	private const int Odds = 7;
+	private const int Odds = 7, LateOdds = 4;
 
 	private bool touched;
 
 	public override bool InstancePerEntity => true;
+
+	// The second half of the night: the moon is at its reddest and the elites come out of it more often.
+	private static bool Late => Main.time > Main.nightLength / 2.0;
 
 	private static bool Surface(float y) => y < Main.worldSurface * 16.0;
 
@@ -26,7 +29,7 @@ public class BloodTouched : GlobalNPC
 		&& npc.aiStyle != NPCAIStyleID.Worm && !npc.SpawnedFromStatue && Surface(npc.position.Y);
 
 	public override void OnSpawn(NPC npc, IEntitySource source) {
-		if (!Main.bloodMoon || Main.dayTime || source is EntitySource_Parent || !Common(npc) || !Main.rand.NextBool(Odds)) return;
+		if (!Main.bloodMoon || Main.dayTime || source is EntitySource_Parent || !Common(npc) || !Main.rand.NextBool(Late ? LateOdds : Odds)) return;
 		Empower(npc);
 		npc.life = npc.lifeMax;
 		npc.netUpdate = true;
@@ -83,7 +86,7 @@ public class BloodTouched : GlobalNPC
 
 	public override void EditSpawnRate(Player player, ref int spawnRate, ref int maxSpawns) {
 		if (!Main.bloodMoon || Main.dayTime || !Surface(player.position.Y)) return;
-		spawnRate = (int)(spawnRate * 0.65f);
-		maxSpawns = (int)(maxSpawns * 1.4f);
+		spawnRate = (int)(spawnRate * (Late ? 0.5f : 0.65f));
+		maxSpawns = (int)(maxSpawns * (Late ? 1.7f : 1.4f));
 	}
 }
