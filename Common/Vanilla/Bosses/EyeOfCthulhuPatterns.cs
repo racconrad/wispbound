@@ -1,3 +1,5 @@
+using Terraria.ModLoader;
+using Wispbound.Content.Projectiles.VanillaBoss.Tricks;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -33,7 +35,7 @@ namespace Wispbound.Common.Vanilla.Bosses
 					Gesture(npc, StageAct.Shake, pass.Ticks, (_, _) => Charge(pass));
 					break;
 				}
-				default: Plain(npc, StageAct.Spin, 40, (boss, _) => Ring(boss)); break;
+				default: Plain(npc, StageAct.Spin, 130, Weeping); break;
 			}
 		}
 
@@ -42,11 +44,13 @@ namespace Wispbound.Common.Vanilla.Bosses
 			if (npc.velocity.Y == 0f && tick % 16 == 8) Minion(npc, NPCID.ServantofCthulhu, npc.Center, new Vector2(0f, -4f), 8);
 		}
 
-		private static void Ring(NPC npc) {
-			for (int i = 0; i < 5; i++) {
-				Vector2 dir = (i * MathHelper.TwoPi / 5f).ToRotationVector2();
-				Minion(npc, NPCID.ServantofCthulhu, npc.Center + dir * 90f, dir * 5f, 9);
-			}
+		// A ring of tears around the player that winds inward, with one mouth to leave by.
+		private static void Weeping(NPC npc, Player target) {
+			const int Count = 14;
+			int gap = Main.rand.Next(Count);
+			for (int i = 0; i < Count; i++)
+				if ((i - gap + Count) % Count > 2)
+					Shot(npc, ModContent.ProjectileType<SpiralTear>(), target.Center, target.Center, 12, i * MathHelper.TwoPi / Count);
 		}
 	}
 }

@@ -1,3 +1,5 @@
+using Terraria.ModLoader;
+using Wispbound.Content.Projectiles.VanillaBoss.Tricks;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -28,9 +30,9 @@ namespace Wispbound.Common.Vanilla.Bosses
 					Dart(boss, BossStyles.DarkBolt, boss.Center + around * 70f, around * 7f, 40 + i * 4, Damage(boss));
 				}
 			});
-			else Plain(npc, StageAct.Rise, 130, (_, _) => Volley(7, 0, 12, (boss, aim, i) => {
-				Vector2 from = aim.Center + new Vector2(Main.rand.NextFloat(-260f, 260f), -420f);
-				Dart(boss, BossDart.Style.Skull, from, Toward(from, aim.Center) * 6f, 30, Damage(boss));
+			else Plain(npc, StageAct.Rise, 130, (_, _) => Volley(6, 1, 8, (boss, aim, i) => {
+				Vector2 launch = Toward(boss.Center, aim.Center).RotatedBy((i - 2.5f) * 0.3f) * 13f;
+				Shot(boss, ModContent.ProjectileType<ReturningScythe>(), boss.Center, Vector2.Zero, Damage(boss), launch.X, launch.Y);
 			}));
 		}
 	}

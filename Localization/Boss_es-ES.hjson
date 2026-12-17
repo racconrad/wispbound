@@ -1,5 +1,18 @@
 Mods: {
 	Wispbound: {
+		Projectiles.SpiralTear.DisplayName: Lágrima en espiral
+		Projectiles.BounceGel.DisplayName: Gel saltarín
+		Projectiles.HoneyDrop.DisplayName: Miel pegajosa
+		Projectiles.SplitCrystal.DisplayName: Cristal que se parte
+		Projectiles.FallingPetal.DisplayName: Pétalo
+		Projectiles.Whirlpool.DisplayName: Remolino
+		Projectiles.ReturningScythe.DisplayName: Guadaña que regresa
+		Projectiles.RollingBoulder.DisplayName: Roca rodante
+		Projectiles.ChasingFlame.DisplayName: Llama cazadora
+		Projectiles.LiftingBubble.DisplayName: Burbuja que alza
+		Projectiles.LockingRune.DisplayName: Círculo rúnico
+		Projectiles.LikhoEye.DisplayName: Ojo de Lijo
+		Boss.LikhoGaze: "¡No te muevas!"
 		Projectiles.WallGore.DisplayName: Carne del Muro
 		NPCs: {
 			ElderWisp.DisplayName: Farolero amortajado

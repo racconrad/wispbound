@@ -1,3 +1,5 @@
+using Terraria.ModLoader;
+using Wispbound.Content.Projectiles.VanillaBoss.Tricks;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -27,15 +29,16 @@ namespace Wispbound.Common.Vanilla.Bosses
 					Gesture(npc, StageAct.Shake, run.Ticks, (_, _) => Charge(run));
 					break;
 				}
-				case 1: Summon(npc, StageAct.Spin, 100, (_, _) => Swarm()); break;
+				case 1: Plain(npc, StageAct.Spin, 100, (_, _) => Honey()); break;
 				default: Plain(npc, StageAct.Rise, 190, (_, _) => Barrage()); break;
 			}
 		}
 
 		private static Vector2 Abdomen(NPC npc) => npc.Center + new Vector2(-npc.direction * npc.width * 0.3f, npc.height * 0.25f);
 
-		private void Swarm() => Volley(Main.expertMode ? 12 : 9, 5, 7, (queen, aim, i) =>
-			Hatch(queen, i % 2 == 0 ? NPCID.Bee : NPCID.BeeSmall, Abdomen(queen), Toward(Abdomen(queen), aim.Center) * 5f, 14));
+		// Honey rains around the player and stays where it lands.
+		private void Honey() => Volley(Main.expertMode ? 8 : 6, 5, 12, (queen, aim, _) =>
+			Shot(queen, ModContent.ProjectileType<HoneyDrop>(), aim.Center + new Vector2(Main.rand.NextFloat(-420f, 420f), -380f), Vector2.Zero, Damage));
 
 		// She settles high above and fires bursts of three, each aimed where you are by then.
 		private void Barrage() {

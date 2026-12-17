@@ -1,3 +1,5 @@
+using Wispbound.Common.Vanilla.Bosses;
+using Wispbound.Content.Projectiles.VanillaBoss.Tricks;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -29,9 +31,10 @@ public class Vodyanoy : WispBoss
 				});
 				break;
 			case 3:
-				Perform(StageAct.Mark, Enraged ? 180 : 140, player => {
-					Shapes.Ring(NPC, Style.Brine, player.Center, 20, 420f, 4.8f, 55, true);
-					if (Enraged) Later(65, aim => Shapes.Ring(NPC, Style.Brine, aim.Center, 16, 320f, 4.8f, 45, true));
+				Perform(StageAct.Mark, Enraged ? 180 : 140, _ => {
+					for (int i = 0; i < (Enraged ? 10 : 7); i++)
+						Later(1 + i * 9, player => BossPatternNPC.Shot(NPC, ModContent.ProjectileType<LiftingBubble>(),
+							player.Center + new Vector2(Main.rand.NextFloat(-170f, 170f), 300f), Vector2.Zero, ShotDamage));
 				});
 				break;
 			default:

@@ -1,3 +1,5 @@
+using Terraria.ModLoader;
+using Wispbound.Content.Projectiles.VanillaBoss.Tricks;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -28,9 +30,9 @@ namespace Wispbound.Common.Vanilla.Bosses
 				for (int i = -2; i <= 2; i++)
 					Dart(boss, BossStyles.OgreSpit, mouth, Lob(mouth, aim.Center + new Vector2(i * 130f, 0f), 70f, 0.25f), 0, Damage(boss));
 			});
-			else Perform(npc, StageAct.Rise, 150, (_, _) => Volley(8, 0, 14, (boss, aim, i) => {
-				Vector2 from = aim.Center + new Vector2(Main.rand.NextFloat(-320f, 320f), -460f);
-				Dart(boss, BossStyles.Rock, from, new Vector2(0f, 3f), 36, Damage(boss));
+			else Gesture(npc, StageAct.Shake, 60, (_, _) => Volley(npc.type == NPCID.DD2OgreT2 ? 2 : 3, 1, 35, (ogre, aim, i) => {
+				float way = aim.Center.X < ogre.Center.X ? -1f : 1f;
+				Shot(ogre, ModContent.ProjectileType<RollingBoulder>(), ogre.Top + new Vector2(way * 60f, 0f), Vector2.Zero, Damage(ogre), way * (6f + i * 1.5f));
 			}));
 		}
 	}

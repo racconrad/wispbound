@@ -1,3 +1,5 @@
+using Terraria.ModLoader;
+using Wispbound.Content.Projectiles.VanillaBoss.Tricks;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -28,7 +30,7 @@ namespace Wispbound.Common.Vanilla.Bosses
 				else Plain(npc, StageAct.Shake, 130, (_, _) => Seeds());
 			}
 			else if (Open(npc)) Summon(npc, StageAct.Spin, 110, (_, _) => Spores());
-			else Plain(npc, StageAct.Rise, 120, (_, _) => ThornBalls());
+			else Plain(npc, StageAct.Rise, 150, (_, _) => Flowers());
 		}
 
 		// Three bursts of seeds, the poison ones in the middle.
@@ -37,8 +39,15 @@ namespace Wispbound.Common.Vanilla.Bosses
 			Shot(boss, i % 4 is 1 or 2 ? ProjectileID.PoisonSeedPlantera : ProjectileID.SeedPlantera, boss.Center + dir * 50f, dir * 11f, Damage);
 		});
 
-		private void ThornBalls() => Volley(4, 5, 24, (boss, aim, _) =>
-			Shot(boss, ProjectileID.ThornBall, boss.Center, Toward(boss.Center, aim.Center).RotatedByRandom(0.4) * 9f, Damage));
+		// Flowers open around the player and shed petals that sway down.
+		private void Flowers() => Volley(4, 1, 28, (boss, aim, _) => {
+			Vector2 heart = aim.Center + new Vector2(Main.rand.NextFloat(-360f, 360f), Main.rand.NextFloat(-320f, -180f));
+			TellAt(boss, heart, 26, BossTell.Kind.Sprout);
+			for (int i = 0; i < 7; i++) {
+				Vector2 petal = heart + (i * MathHelper.TwoPi / 7f).ToRotationVector2() * 46f;
+				Shot(boss, ModContent.ProjectileType<FallingPetal>(), petal, Vector2.Zero, Damage, i);
+			}
+		});
 
 		private void Spores() => Volley(10, 5, 9, (boss, _, i) => {
 			Vector2 dir = (i * MathHelper.TwoPi / 10f).ToRotationVector2();

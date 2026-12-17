@@ -1,5 +1,18 @@
 Mods: {
 	Wispbound: {
+		Projectiles.SpiralTear.DisplayName: Spiralling tear
+		Projectiles.BounceGel.DisplayName: Bouncing gel
+		Projectiles.HoneyDrop.DisplayName: Sticky honey
+		Projectiles.SplitCrystal.DisplayName: Splitting crystal
+		Projectiles.FallingPetal.DisplayName: Petal
+		Projectiles.Whirlpool.DisplayName: Whirlpool
+		Projectiles.ReturningScythe.DisplayName: Returning scythe
+		Projectiles.RollingBoulder.DisplayName: Rolling boulder
+		Projectiles.ChasingFlame.DisplayName: Hunting flame
+		Projectiles.LiftingBubble.DisplayName: Lifting bubble
+		Projectiles.LockingRune.DisplayName: Rune circle
+		Projectiles.LikhoEye.DisplayName: Likho's eye
+		Boss.LikhoGaze: "Don't move!"
 		Projectiles.WallGore.DisplayName: Wall Flesh
 		NPCs: {
 			ElderWisp.DisplayName: Shrouded Lanternist

@@ -1,3 +1,5 @@
+using Terraria.ModLoader;
+using Wispbound.Content.Projectiles.VanillaBoss.Tricks;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -23,7 +25,7 @@ namespace Wispbound.Common.Vanilla.Bosses
 			switch (step % 3) {
 				case 0: Gesture(npc, StageAct.Shake, LeapTicks, (boss, _) => Leap(boss)); break;
 				case 1: Gesture(npc, StageAct.Recoil, 220, (_, _) => { hops = 3; hopWait = 1; airTicks = 0; }); break;
-				default: Summon(npc, StageAct.Rise, 80, (boss, _) => Court(boss)); break;
+				default: Plain(npc, StageAct.Rise, 90, Bouncing); break;
 			}
 		}
 
@@ -60,8 +62,10 @@ namespace Wispbound.Common.Vanilla.Bosses
 				}
 		}
 
-		private void Court(NPC npc) => Volley(Main.expertMode ? 5 : 4, 1, 10, (boss, _, i) =>
-			Hatch(boss, Main.expertMode && i % 2 == 0 ? NPCID.SlimeSpiked : NPCID.BlueSlime, boss.Top,
-				new Vector2(Main.rand.NextFloat(-6f, 6f), Main.rand.NextFloat(-9f, -6f)), 8));
+		private static void Bouncing(NPC npc, Player target) {
+			int count = Main.expertMode ? 7 : 5;
+			for (int i = 0; i < count; i++)
+				Shot(npc, ModContent.ProjectileType<BounceGel>(), npc.Top, new Vector2((i - (count - 1) / 2f) * 2.4f, -7f - i % 2 * 2f), Damage);
+		}
 	}
 }

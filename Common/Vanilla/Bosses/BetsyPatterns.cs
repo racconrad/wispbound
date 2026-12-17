@@ -1,3 +1,5 @@
+using Terraria.ModLoader;
+using Wispbound.Content.Projectiles.VanillaBoss.Tricks;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -30,12 +32,8 @@ namespace Wispbound.Common.Vanilla.Bosses
 				for (int i = -side; i <= side; i++)
 					Dart(boss, BossStyles.BetsyFire, mouth, dir.RotatedBy(i * 0.17f) * 9f, 24, Damage);
 			});
-			else Perform(npc, StageAct.Rise, 150, (boss, aim) => {
-				int from = Main.rand.NextBool() ? 1 : -1;
-				Vector2 above = aim.Center + new Vector2(0f, -480f);
-				Volley(11, 0, 9, (queen, _, i) =>
-					Dart(queen, BossStyles.BetsyFire, above + new Vector2(from * (i - 5) * 110f, 0f), new Vector2(0f, 7f), 30, Damage));
-			});
+			else Perform(npc, StageAct.Rise, 150, (_, _) => Volley(5, 1, 18, (queen, _, i) =>
+				Shot(queen, ModContent.ProjectileType<ChasingFlame>(), queen.Center, new Vector2((i - 2) * 3f, -6f), Damage)));
 		}
 	}
 }

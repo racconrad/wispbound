@@ -1,3 +1,5 @@
+using Wispbound.Common.Vanilla.Bosses;
+using Wispbound.Content.Projectiles.VanillaBoss.Tricks;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -26,7 +28,10 @@ public class OneEyedLikho : WispBoss
 					for (int i = 0; i < 3; i++) Later(1 + i * 30, player => Shapes.Beam(NPC, Style.Gaze, player.Center, 40));
 				});
 				break;
-			case 1: Perform(StageAct.Spin, 150, player => Shapes.Ring(NPC, Style.Curse, player.Center, 16, 380f, 4.6f, 55, true)); break;
+			case 1:
+				Perform(StageAct.Mark, 180, player => BossPatternNPC.Shot(NPC, ModContent.ProjectileType<LikhoEye>(),
+					player.Center + new Vector2(0f, -200f), Vector2.Zero, ShotDamage));
+				break;
 			case 2:
 				Perform(StageAct.Shake, 90, player => {
 					Blink(player);

@@ -1,3 +1,5 @@
+using Wispbound.Common.Vanilla.Bosses;
+using Wispbound.Content.Projectiles.VanillaBoss.Tricks;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -26,7 +28,12 @@ public class BabaYaga : WispBoss
 						Later(1 + i * 32, player => Shapes.Curtain(NPC, Style.Pestle, player.Center, -Vector2.UnitY, 1, 0f, 34, 0));
 				});
 				break;
-			case 1: Perform(StageAct.Spin, 160, player => Shapes.Ring(NPC, Style.Hex, player.Center, Enraged ? 18 : 14, 360f, 3.8f, 60, true)); break;
+			case 1:
+				Perform(StageAct.Spin, 160, _ => {
+					for (int i = 0; i < (Enraged ? 3 : 2); i++)
+						Later(1 + i * 48, player => BossPatternNPC.Shot(NPC, ModContent.ProjectileType<LockingRune>(), player.Center, Vector2.Zero, ShotDamage));
+				});
+				break;
 			case 2: Perform(StageAct.Recoil, 80, _ => Dash()); break;
 			case 3: Perform(StageAct.Shake, 130, _ => Shapes.Spiral(NPC, Style.Hex, Enraged ? 4 : 3, 6, 5.5f)); break;
 			default:

@@ -1,3 +1,5 @@
+using Terraria.ModLoader;
+using Wispbound.Content.Projectiles.VanillaBoss.Tricks;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -20,7 +22,7 @@ namespace Wispbound.Common.Vanilla.Bosses
 		protected override void Attack(NPC npc, Player target, int step) {
 			switch (step % 3) {
 				case 0: Gesture(npc, StageAct.Shake, LeapTicks, (boss, _) => Leap(boss)); break;
-				case 1: Plain(npc, StageAct.Spin, 110, (_, _) => Rings()); break;
+				case 1: Plain(npc, StageAct.Spin, 110, Crystals); break;
 				default: Summon(npc, StageAct.Rise, 80, (_, _) => Court()); break;
 			}
 		}
@@ -30,7 +32,11 @@ namespace Wispbound.Common.Vanilla.Bosses
 			Burst(npc, 10, 0f);
 		}
 
-		private void Rings() => Volley(3, 5, 35, (queen, _, i) => Burst(queen, 12, i * MathHelper.Pi / 12f));
+		private void Crystals(NPC npc, Player target) {
+			float way = target.Center.X < npc.Center.X ? -1f : 1f;
+			Volley(2, 1, 24, (queen, _, i) =>
+				Shot(queen, ModContent.ProjectileType<SplitCrystal>(), queen.Top, new Vector2(way * (3f + i * 2.5f), -9f), Damage));
+		}
 
 		private static void Burst(NPC npc, int count, float turn) {
 			for (int i = 0; i < count; i++)

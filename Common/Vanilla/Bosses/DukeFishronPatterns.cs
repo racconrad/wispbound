@@ -1,3 +1,5 @@
+using Terraria.ModLoader;
+using Wispbound.Content.Projectiles.VanillaBoss.Tricks;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -28,7 +30,7 @@ namespace Wispbound.Common.Vanilla.Bosses
 					break;
 				}
 				case 1: Plain(npc, StageAct.Shake, 110, (_, _) => Jet()); break;
-				default: Plain(npc, StageAct.Spin, 100, Ring); break;
+				default: Plain(npc, StageAct.Spin, 100, Vortex); break;
 			}
 		}
 
@@ -41,15 +43,10 @@ namespace Wispbound.Common.Vanilla.Bosses
 			Minion(boss, NPCID.DetonatingBubble, boss.Center + dir * 60f, dir * 9f, 18);
 		});
 
-		// Bubbles all around, drifting in, with one side left open.
-		private static void Ring(NPC npc, Player target) {
-			const int Count = 14;
-			int gap = Main.rand.Next(Count);
-			for (int i = 0; i < Count; i++) {
-				if ((i - gap + Count) % Count < 3) continue;
-				Vector2 dir = (i * MathHelper.TwoPi / Count).ToRotationVector2();
-				Minion(npc, NPCID.DetonatingBubble, target.Center + dir * 420f, -dir * 3f, 18);
-			}
+		private static void Vortex(NPC npc, Player target) {
+			Shot(npc, ModContent.ProjectileType<Whirlpool>(), target.Center + new Vector2(0f, -40f), Vector2.Zero, 50);
+			if (Enraged(npc))
+				Shot(npc, ModContent.ProjectileType<Whirlpool>(), target.Center + new Vector2(target.direction * 560f, -40f), Vector2.Zero, 50);
 		}
 	}
 }
