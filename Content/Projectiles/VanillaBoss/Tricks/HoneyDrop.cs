@@ -30,7 +30,7 @@ public class HoneyDrop : BossTrick
 		Rectangle patch = new((int)Projectile.Center.X - Across / 2, (int)Projectile.Bottom.Y - 16, Across, 20);
 		Player player = Main.LocalPlayer;
 		if (!Main.dedServ && player.active && !player.dead && player.Hitbox.Intersects(patch)) player.AddBuff(BuffID.Slow, 60);
-		if (Main.rand.NextBool(6))
+		if (!Main.dedServ && Main.rand.NextBool(6))
 			Dust.NewDust(patch.TopLeft(), patch.Width, 8, DustID.Honey2, 0f, -0.5f);
 	}
 
@@ -38,6 +38,7 @@ public class HoneyDrop : BossTrick
 		Projectile.ai[0] = 1f;
 		Projectile.tileCollide = false;
 		Projectile.timeLeft = Stay;
+		Projectile.netUpdate = true;
 		return false;
 	}
 

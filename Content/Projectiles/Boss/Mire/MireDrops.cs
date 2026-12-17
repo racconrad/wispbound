@@ -67,6 +67,8 @@ public class MireBlob : BossTrick
 	protected override Color Tint => new(90, 140, 255);
 	public override string Texture => "Terraria/Images/Projectile_" + ProjectileID.QueenSlimeGelAttack;
 
+	public override void OnHitPlayer(Player target, Player.HurtInfo info) => Projectile.Kill();
+
 	protected override void Move() {
 		Projectile.velocity.Y += 0.3f;
 		Projectile.rotation += 0.1f;

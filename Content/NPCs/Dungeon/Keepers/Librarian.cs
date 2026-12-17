@@ -4,37 +4,40 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Content.Items.Keepers;
-using Wispbound.Content.Projectiles.Boss.Keepers;
 
 namespace Wispbound.Content.NPCs.Dungeon.Keepers;
 
-// The Librarian: shelves on marked spots, silence seals underfoot, and books that circle and fly one by one.
-public class Librarian : KeeperBoss
+// The Librarian: shelves on marked spots, silence seals underfoot, and books that circle and fly one by one. It steps
+// between pages instead of drifting, and follows a fixed script per phase (see Librarian.Script.cs).
+public partial class Librarian : KeeperBoss
 {
-	protected override int Look => NPCID.Necromancer;
+	protected override int Frames => 42;
 	protected override int Life => 18000;
 	protected override int Armor => 25;
 	protected override int Contact => 60;
-	protected override float[] Turns => [0.5f, 0.0f];
-	protected override int Gap(int phase) => phase == 0 ? 110 : 80;
-	private int last = -1;
+	protected override float[] Turns => [0.5f, 0.2f];
+	protected override bool Still => true;
+	// The script paces the fight; the base timer never fires an attack.
+	protected override int Gap(int phase) => int.MaxValue;
+	protected override void Attack() { }
 
-	protected override void Attack() {
-		int pick;
-		do pick = Main.rand.Next(3); while (pick == last);
-		last = pick;
-		Vector2 at = Target.Center;
-		switch (pick) {
-			case 0:
-				for (int i = 0; i < (Phase == 0 ? 4 : 6); i++)
-					Spawn<FallingShelf>(Floor(at + new Vector2(Main.rand.NextFloat(-320f, 320f), 0f)) - new Vector2(0f, 560f), Vector2.Zero, 70, 0f, 0f);
-				break;
-			case 1: Spawn<SilenceSeal>(Floor(at) - new Vector2(0f, 6f), Vector2.Zero, 60); break;
-			default:
-				int books = Phase == 0 ? 6 : 8;
-				for (int i = 0; i < books; i++) Spawn<OrbitBook>(NPC.Center, Vector2.Zero, 50, NPC.whoAmI, i + books * 0.01f);
-				break;
-		}
+	public override void SetDefaults() {
+		base.SetDefaults();
+		NPC.width = 64;
+		NPC.height = 110;
+		NPC.spriteDirection = -1;
+	}
+
+	public override bool CanHitPlayer(Player target, ref int cooldownSlot) =>
+		Action != Act.Death && base.CanHitPlayer(target, ref cooldownSlot);
+
+	// The killing blow starts the collapse instead; the server ends it with a real kill so loot drops once.
+	public override bool CheckDead() {
+		if (Action == Act.Death) return Timer >= DeathTicks;
+		NPC.life = 1;
+		NPC.dontTakeDamage = true;
+		if (Main.netMode != NetmodeID.MultiplayerClient) Begin(Act.Death);
+		return false;
 	}
 
 	public override void ModifyNPCLoot(NPCLoot npcLoot) {

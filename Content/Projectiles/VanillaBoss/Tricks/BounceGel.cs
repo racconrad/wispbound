@@ -26,8 +26,10 @@ public class BounceGel : BossTrick
 		if (++Projectile.localAI[1] > 4f) return true;
 		if (Projectile.velocity.X != oldVelocity.X) Projectile.velocity.X = -oldVelocity.X;
 		if (Projectile.velocity.Y != oldVelocity.Y) Projectile.velocity.Y = -System.Math.Max(6f, oldVelocity.Y * 0.85f);
-		for (int i = 0; i < 6; i++)
-			Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.t_Slime, 0f, -1f, 120, new Color(60, 120, 255));
+		Projectile.netUpdate = true;
+		if (!Main.dedServ)
+			for (int i = 0; i < 6; i++)
+				Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.t_Slime, 0f, -1f, 120, new Color(60, 120, 255));
 		return false;
 	}
 }

@@ -24,12 +24,14 @@ public class LikhoEye : BossTrick
 
 	protected override void Move() {
 		if (Main.dedServ) return;
+		// Counted from the projectile's own timer, which the game runs identically on every client.
+		int elapsed = Life - Projectile.timeLeft;
 		Player player = Main.LocalPlayer;
 		bool seen = player.active && !player.dead && player.Distance(Projectile.Center) < Sight;
-		if (Age == 1 && seen)
+		if (elapsed == 1 && seen)
 			CombatText.NewText(player.getRect(), Color.OrangeRed, Language.GetTextValue("Mods.Wispbound.Boss.LikhoGaze"), true);
-		if (Age == Warn) SoundEngine.PlaySound(SoundID.Zombie104, Projectile.Center);
-		if (Age < Warn) return;
+		if (elapsed == Warn) SoundEngine.PlaySound(SoundID.Zombie104, Projectile.Center);
+		if (elapsed < Warn) return;
 		Dust.NewDustPerfect(Projectile.Center + Main.rand.NextVector2CircularEdge(34f, 34f), DustID.RedTorch, Vector2.Zero, 0, default, 1.5f)
 			.noGravity = true;
 		if (seen && TrickMath.Caught(player.velocity.X, player.velocity.Y))

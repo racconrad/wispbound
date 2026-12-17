@@ -9,10 +9,12 @@ using Kit = Wispbound.Common.Vfx.Kit;
 namespace Wispbound.Content.NPCs.Dungeon.Keepers;
 
 // A boss of the dungeon: hovers over its target, attacks on a rhythm, and changes phase at set shares of life with a short
-// invulnerable scene. Subclasses choose the attacks. Art is a placeholder: the game's own sprite for the NPC in Look.
+// invulnerable scene. Subclasses choose the attacks. Art is the game's own sprite for the NPC in Look, unless Look is 0
+// and the subclass ships its own texture next to its class.
 public abstract class KeeperBoss : ModNPC
 {
-	protected abstract int Look { get; }
+	protected virtual int Look => 0;
+	protected virtual int Frames => Main.npcFrameCount[Look];
 	protected abstract int Life { get; }
 	protected abstract int Armor { get; }
 	protected abstract int Contact { get; }
@@ -23,16 +25,16 @@ public abstract class KeeperBoss : ModNPC
 	protected virtual bool Still => false;
 	protected virtual void PhaseChanged(int phase) { }
 
-	public override string Texture => "Terraria/Images/NPC_" + Look;
+	public override string Texture => Look > 0 ? "Terraria/Images/NPC_" + Look : base.Texture;
 	protected const int SceneTicks = 90;
 
 	protected int Phase { get => (int)NPC.ai[3]; set => NPC.ai[3] = value; }
 	protected ref float Timer => ref NPC.ai[1];
-	private bool Scene { get => NPC.ai[0] == 1f; set => NPC.ai[0] = value ? 1f : 0f; }
+	protected bool Scene { get => NPC.ai[0] == 1f; set => NPC.ai[0] = value ? 1f : 0f; }
 	protected Player Target => Main.player[NPC.target];
 
 	public override void SetStaticDefaults() {
-		Main.npcFrameCount[Type] = Main.npcFrameCount[Look];
+		Main.npcFrameCount[Type] = Frames;
 		NPCID.Sets.MPAllowedEnemies[Type] = true;
 		NPCID.Sets.BossBestiaryPriority.Add(Type);
 	}
@@ -109,8 +111,8 @@ public abstract class KeeperBoss : ModNPC
 	}
 
 	// Projectile damage handed to the game, halved from what the attack table says.
-	protected void Spawn<T>(Vector2 at, Vector2 velocity, int damage, float ai0 = 0f, float ai1 = 0f) where T : ModProjectile =>
-		Projectile.NewProjectile(NPC.GetSource_FromAI(), at, velocity, ModContent.ProjectileType<T>(), damage / 2, 0f, Main.myPlayer, ai0, ai1);
+	protected void Spawn<T>(Vector2 at, Vector2 velocity, int damage, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f) where T : ModProjectile =>
+		Projectile.NewProjectile(NPC.GetSource_FromAI(), at, velocity, ModContent.ProjectileType<T>(), damage / 2, 0f, Main.myPlayer, ai0, ai1, ai2);
 
 	protected static Vector2 Floor(Vector2 from) => global::Wispbound.Content.Projectiles.Boss.Mire.MireMath.Floor(from);
 }

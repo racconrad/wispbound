@@ -30,6 +30,9 @@ public class RollingBoulder : BossTrick
 
 	public override bool OnTileCollide(Vector2 oldVelocity) {
 		if (Projectile.velocity.X != oldVelocity.X) {
+			// Bumps count per obstacle: a run of them with no gap means a wall, not a step.
+			if (Age - Projectile.localAI[2] > 12f) Projectile.localAI[1] = 0f;
+			Projectile.localAI[2] = Age;
 			if (++Projectile.localAI[1] > 3f) return true;
 			Projectile.velocity.Y = -7f;
 		}
@@ -37,6 +40,7 @@ public class RollingBoulder : BossTrick
 			Projectile.velocity.Y = -oldVelocity.Y * 0.4f;
 			SoundEngine.PlaySound(SoundID.Dig, Projectile.Center);
 		}
+		Projectile.netUpdate = true;
 		return false;
 	}
 

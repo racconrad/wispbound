@@ -22,10 +22,11 @@ public class Whirlpool : BossTrick
 	}
 
 	protected override void Move() {
+		if (Main.dedServ) return;
 		Vector2 spray = Main.rand.NextVector2CircularEdge(1f, 1f) * (Age < Warn ? 90f : Main.rand.NextFloat(60f, 240f));
 		Dust water = Dust.NewDustPerfect(Projectile.Center + spray, DustID.Water, -spray.SafeNormalize(Vector2.Zero).RotatedBy(0.9) * 4f);
 		water.noGravity = true;
-		if (Age < Warn || Main.dedServ) return;
+		if (Age < Warn) return;
 		Player player = Main.LocalPlayer;
 		Vector2 pull = Projectile.Center - player.Center;
 		if (player.active && !player.dead && pull.Length() is > 30f and < Reach)

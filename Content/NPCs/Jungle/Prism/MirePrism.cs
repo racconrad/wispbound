@@ -18,6 +18,7 @@ public partial class MirePrism : ModNPC
 		Main.npcFrameCount[Type] = Main.npcFrameCount[NPCID.Plantera];
 		NPCID.Sets.MPAllowedEnemies[Type] = true;
 		NPCID.Sets.BossBestiaryPriority.Add(Type);
+		NPCID.Sets.TrailCacheLength[Type] = 8;
 	}
 
 	public override void SetDefaults() {

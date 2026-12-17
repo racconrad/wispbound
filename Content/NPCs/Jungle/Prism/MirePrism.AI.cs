@@ -1,33 +1,31 @@
-using System.Collections.Generic;
+using System;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
-using Terraria.ModLoader;
-using Wispbound.Content.Projectiles.Boss.Mire;
 using Kit = Wispbound.Common.Vfx.Kit;
 
 namespace Wispbound.Content.NPCs.Jungle.Prism;
 
 public partial class MirePrism
 {
-	// Arms in the order they wake: two, then four, then six.
-	internal enum Arm : byte { Sword, Censer, Gauntlet, Rod, Chalice, Bell }
+	// Arms in the order they wake: three, then five, then six.
+	internal enum Arm : byte { Sword, Censer, Rod, Gauntlet, Chalice, Bell }
 	private enum Act : byte { Rise, Idle, Wind, Shatter, Heat }
 
-	private const int RiseTicks = 90, ShatterTicks = 100, HeatTicks = 180, Lead = 25;
-	private static readonly int[] ArmsAt = [2, 4, 6], Gaps = [100, 75, 55];
+	private const int RiseTicks = 90, ShatterTicks = 100, HeatTicks = 180, BurstHeatTicks = 300;
+	// Winding value for "every arm".
+	internal const int All = 6;
+	private static readonly int[] ArmsAt = [3, 5, 6], Gaps = [100, 75, 55];
 
 	private Act State { get => (Act)NPC.ai[0]; set => NPC.ai[0] = (float)value; }
 	private ref float Timer => ref NPC.ai[1];
 	internal int Winding => (int)NPC.ai[2];
 	internal int Phase { get => (int)NPC.ai[3]; set => NPC.ai[3] = value; }
-	private int Count { get => (int)NPC.localAI[2]; set => NPC.localAI[2] = value; }
-	private int last = -1, queued;
-	private readonly List<(int At, Arm Arm)> queue = [];
 	private Player Target => Main.player[NPC.target];
 	// Outside the jungle it is faster and hits harder.
 	private bool Wild => !Target.ZoneJungle;
+	private int HeatLen => Phase == 2 && count % Script[2].Length == 0 ? BurstHeatTicks : HeatTicks;
 
 	public override void OnSpawn(Terraria.DataStructures.IEntitySource source) => (State, NPC.ai[2]) = (Act.Rise, -1);
 
@@ -40,22 +38,21 @@ public partial class MirePrism
 		}
 		int wanted = NPC.life < NPC.lifeMax * 0.3f ? 2 : NPC.life < NPC.lifeMax * 0.65f ? 1 : 0;
 		if (wanted > Phase && State != Act.Shatter && Main.netMode != NetmodeID.MultiplayerClient) {
-			State = Act.Shatter;
-			Timer = 0;
-			queue.Clear();
-			NPC.netUpdate = true;
+			(count, locked) = (0, false);
+			Next(Act.Shatter);
 		}
 		NPC.dontTakeDamage = State is Act.Rise or Act.Shatter;
-		NPC.defense = Phase == 2 || State == Act.Heat ? 15 : 30;
-		Hover();
+		NPC.defense = Phase == 2 ? 15 : 30;
+		Move();
 		Timer++;
 		switch (State) {
 			case Act.Rise when Timer >= RiseTicks: Next(Act.Idle); break;
-			case Act.Idle when Timer >= Gaps[Phase] / (Wild ? 1.3f : 1f) && Main.netMode != NetmodeID.MultiplayerClient: Plan(); break;
-			case Act.Wind: Wind(); break;
+			case Act.Idle when Timer >= Gaps[Phase] / (Wild ? 1.3f : 1f) && Main.netMode != NetmodeID.MultiplayerClient: Begin(); break;
+			case Act.Wind when Main.netMode != NetmodeID.MultiplayerClient: Run(); break;
 			case Act.Shatter: Shatter(wanted); break;
-			case Act.Heat when Timer >= HeatTicks: Next(Act.Idle); break;
+			case Act.Heat when Timer >= HeatLen: Next(Act.Idle); break;
 		}
+		Animate();
 		Lighting.AddLight(NPC.Center, 0.3f, 0.8f, 0.5f);
 	}
 
@@ -66,50 +63,14 @@ public partial class MirePrism
 		NPC.netUpdate = true;
 	}
 
-	private void Hover() {
-		Vector2 want = Target.Center + new Vector2(System.MathF.Sin(Main.GameUpdateCount * 0.012f) * 320f, -270f);
-		float speed = (State == Act.Heat ? 0f : 7f) * (Wild ? 1.4f : 1f);
+	// It drifts to one side of the player, the side flipping every turn, and holds still while it overheats.
+	private void Move() {
+		int side = (State == Act.Wind ? count - 1 : count) % 2 == 0 ? 1 : -1;
+		Vector2 offset = State == Act.Wind ? new Vector2(side * 260f, -200f)
+			: new Vector2(side * 330f + MathF.Sin(Main.GameUpdateCount * 0.012f) * 90f, -270f);
+		Vector2 want = Target.Center + offset;
+		float speed = (State == Act.Heat ? 0f : State == Act.Wind ? 9f : 7f) * (Wild ? 1.4f : 1f);
 		NPC.velocity = (NPC.velocity * 20f + (want - NPC.Center).SafeNormalize(Vector2.Zero) * MathHelper.Min(speed, (want - NPC.Center).Length() * 0.1f)) / 21f;
-	}
-
-	// Two arms or one, never the one that just struck; every sixth turn of the last phase all six strike and it overheats.
-	private void Plan() {
-		queue.Clear();
-		Count++;
-		if (Phase == 2 && Count % 6 == 0) {
-			for (int i = 0; i < 6; i++) queue.Add((30 * i + Lead, (Arm)i));
-			queued = 1;
-		}
-		else {
-			int pick;
-			do pick = Main.rand.Next(ArmsAt[Phase]); while (pick == last);
-			queue.Add((Lead, (Arm)pick));
-			if (Phase > 0 && Main.rand.NextBool(2)) {
-				int second;
-				do second = Main.rand.Next(ArmsAt[Phase]); while (second == pick);
-				queue.Add((Lead + 25, (Arm)second));
-			}
-			last = pick;
-			queued = 0;
-		}
-		Next(Act.Wind);
-	}
-
-	private void Wind() {
-		if (Main.netMode == NetmodeID.MultiplayerClient) return;
-		int arm = -1;
-		for (int i = queue.Count - 1; i >= 0; i--) {
-			if (queue[i].At <= Timer) {
-				Fire(queue[i].Arm);
-				queue.RemoveAt(i);
-			}
-			else if (queue[i].At - Timer <= Lead) arm = (int)queue[i].Arm;
-		}
-		if (arm != Winding) {
-			NPC.ai[2] = arm;
-			NPC.netUpdate = true;
-		}
-		if (queue.Count == 0) Next(queued == 1 ? Act.Heat : Act.Idle);
 	}
 
 	private void Shatter(int wanted) {
@@ -124,41 +85,11 @@ public partial class MirePrism
 		Next(Act.Idle);
 	}
 
-	private int Hit(int effective) => (int)(effective / 2 * (Wild ? 1.2f : 1f));
+	public override void ModifyHitByItem(Player player, Item item, ref NPC.HitModifiers modifiers) => Overheated(ref modifiers);
 
-	private void Spawn<T>(Vector2 at, Vector2 velocity, int damage, float ai0 = 0f, float ai1 = 0f) where T : ModProjectile =>
-		Projectile.NewProjectile(NPC.GetSource_FromAI(), at, velocity, ModContent.ProjectileType<T>(), Hit(damage), 0f, Main.myPlayer, ai0, ai1);
+	public override void ModifyHitByProjectile(Projectile projectile, ref NPC.HitModifiers modifiers) => Overheated(ref modifiers);
 
-	private void Fire(Arm arm) {
-		Vector2 at = Target.Center;
-		Cue(arm);
-		switch (arm) {
-			case Arm.Sword: Spawn<MireBlade>(NPC.Center, Vector2.Zero, 70, at.X, at.Y); break;
-			case Arm.Censer:
-				for (int i = 0; i < 6; i++) Spawn<SporeBloom>(at + (i * MathHelper.TwoPi / 6f + Main.rand.NextFloat(0.4f)).ToRotationVector2() * Main.rand.NextFloat(150f, 270f), Vector2.Zero, 55);
-				break;
-			case Arm.Gauntlet: Spawn<RootCage>(at, Vector2.Zero, 65, 0f, Main.rand.NextFloat(-MathHelper.Pi, MathHelper.Pi)); break;
-			case Arm.Rod: Spawn<CrystalSeed>(NPC.Center, (at - NPC.Center).SafeNormalize(Vector2.UnitY) * 11f, 60); break;
-			case Arm.Chalice:
-				Vector2 mark = MireMath.Floor(at);
-				Spawn<MireDrop>(mark - new Vector2(0f, 420f), Vector2.Zero, 45, mark.X, mark.Y);
-				break;
-			default:
-				float gap = Main.rand.NextFloat(-MathHelper.Pi, MathHelper.Pi);
-				Spawn<BellRing>(at, Vector2.Zero, 60, 0f, gap);
-				Spawn<BellRing>(at, Vector2.Zero, 60, 30f, gap + MathHelper.Pi);
-				break;
-		}
-	}
-
-	// Each arm has its own sound; the crystal takes the arm's colour.
-	private void Cue(Arm arm) {
-		if (Main.dedServ) return;
-		SoundStyle sound = arm switch {
-			Arm.Sword => SoundID.Item71, Arm.Censer => SoundID.Item9, Arm.Gauntlet => SoundID.Item69,
-			Arm.Rod => SoundID.Item8, Arm.Chalice => SoundID.Item85, _ => SoundID.Item35,
-		};
-		SoundEngine.PlaySound(sound, NPC.Center);
-		Kit.VfxShake.At(NPC.Center, 2f, 0.15f, 1600f);
+	private void Overheated(ref NPC.HitModifiers modifiers) {
+		if (State == Act.Heat) modifiers.FinalDamage *= 1.25f;
 	}
 }
