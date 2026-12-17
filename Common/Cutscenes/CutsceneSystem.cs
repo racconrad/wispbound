@@ -19,6 +19,9 @@ public class CutsceneSystem : ModSystem
 	private static readonly List<CutsceneShow> shows = new();
 	private static readonly Color Dread = new(70, 130, 135);
 
+	// The omen runs for minutes in the background, so it does not count as a scene being watched.
+	internal static bool Playing => shows.Exists(show => show is not OmenShow);
+
 	internal static void Play(Scene scene, Vector2 at, int pillar = 0) {
 		if (Main.netMode == NetmodeID.Server) {
 			ModPacket packet = Packets.Begin(PacketType.Cutscene);

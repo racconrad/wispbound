@@ -1,0 +1,5 @@
+Mods: {
+	Wispbound: {
+		SuperHot.SoloOnly: "SuperHot only works in single player: time runs as usual here."
+	}
+}

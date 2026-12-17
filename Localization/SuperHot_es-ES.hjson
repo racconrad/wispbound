@@ -1,0 +1,5 @@
+Mods: {
+	Wispbound: {
+		SuperHot.SoloOnly: "SuperHot solo funciona en un jugador: aquí el tiempo corre normal."
+	}
+}
