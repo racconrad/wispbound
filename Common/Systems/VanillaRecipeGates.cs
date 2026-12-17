@@ -3,6 +3,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Content.Items;
 using Wispbound.Content.Items.Materials.Guardians;
+using Wispbound.Content.Items.Prism;
 using Wispbound.Content.Items.Sky;
 using Wispbound.Content.Items.Fae.Unseelie;
 using Wispbound.Common.Config;
@@ -38,6 +39,13 @@ public class VanillaRecipeGates : ModSystem
 				case ItemID.RainbowRod: recipe.AddIngredient<FaeDust>(10); break;
 				case ItemID.MagicalHarp: recipe.AddIngredient<ChoralPlume>(8); break;
 				case ItemID.TrueExcalibur: recipe.AddIngredient<BlessedLight>(8); break;
+				// Post-Plantera growth waits on the Mire Prism's sap.
+				case ItemID.TerraBlade: recipe.AddIngredient<MireSap>(10); break;
+				case ItemID.ShroomiteHeadgear or ItemID.ShroomiteMask or ItemID.ShroomiteHelmet or ItemID.ShroomiteBreastplate
+					or ItemID.ShroomiteLeggings: recipe.AddIngredient<MireSap>(6); break;
+				case ItemID.FireGauntlet: recipe.AddIngredient<MireSap>(8); break;
+				case ItemID.DestroyerEmblem or ItemID.PapyrusScarab: recipe.AddIngredient<MireSap>(10); break;
+				case ItemID.CelestialShell: recipe.AddIngredient<MireSap>(12); break;
 			}
 		}
 	}

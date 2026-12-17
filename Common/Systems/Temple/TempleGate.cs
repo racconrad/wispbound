@@ -23,6 +23,11 @@ public class TempleGate : ModSystem
 				Main.NewText(Language.GetTextValue("Mods.Wispbound.Temple.Dormant"), new Color(255, 190, 90));
 			return;
 		}
+		if (!DownedBossSystem.Downed.Contains("MirePrism")) {
+			if (used)
+				Main.NewText(Language.GetTextValue("Mods.Wispbound.Temple.NeedsPrism"), new Color(255, 190, 90));
+			return;
+		}
 		// Vanilla reads this flag to refuse the power cell; it is only borrowed for the call.
 		bool plantera = NPC.downedPlantBoss;
 		NPC.downedPlantBoss = true;
