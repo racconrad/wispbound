@@ -53,6 +53,50 @@ Mods: {
 		Recap.NoHit: "sin golpe final"
 		Recap.World: "El entorno"
 		Recap.Total: "{0} de daño en los últimos {1} s"
+		Easter.Ascending: El Shimmer tiembla. Algo legendario despierta...
+		Easter.Underwhelmed: ¿Esperabas algo más?
+		Items.RaccoonPetItem.DisplayName: Mapache en una caja
+		Items.RaccoonPetItem.Tooltip: Invoca un mapache que te sigue y no roba nada. Casi nunca.
+		Items.PrismaticRaccoonItem.DisplayName: Mapache prismático
+		Items.PrismaticRaccoonItem.Tooltip: El Shimmer lo intentó con todas sus fuerzas.
+		Buffs.RaccoonPetBuff.DisplayName: Mapache
+		Buffs.RaccoonPetBuff.Description: Vigila tus bolsillos.
+		Buffs.PrismaticRaccoonBuff.DisplayName: Mapache prismático
+		Buffs.PrismaticRaccoonBuff.Description: Brilla. Eso es todo.
+		Projectiles.RaccoonPet.DisplayName: Mapache
+		Projectiles.PrismaticRaccoonPet.DisplayName: Mapache prismático
+		Projectiles.RaccoonAscension.DisplayName: Ascensión del mapache
+		NPCs.Raccoon.DisplayName: Mapache ladrón
+		Bestiary.Raccoon: Sale de noche al bosque y se lleva lo que encuentre tirado en el suelo. Si le pegas se hace el muerto; si le das un peluche de mapache, te deja un regalo. Lava la comida en el agua hasta que no queda nada.
+		Raccoon.Steal: ¡Mío!
+		Raccoon.Bored: Bah, no lo quería.
+		Raccoon.Wash: *lava, lava, lava*
+		Raccoon.Gone: ¿Y la comida?
+		Raccoon.Hug: ¡Un amigo!
+		Raccoon.Gift: Toma, un regalo.
+		Raccoon.Dawn: Fin del turno.
+		Raccoon.Traitor: ¿Con correa? Traidor.
+		Raccoon.Show: Presumido.
+		Raccoon.Dead: *se hace el muerto*
+		Recap.Official: "Causa oficial: {0}"
+		Recap.Fall1: "confiar en la gravedad"
+		Recap.Fall2: "el suelo estaba justo donde lo dejaste"
+		Recap.Fall3: "olvidó que no es un pájaro"
+		Recap.Drown1: "olvidó que no tiene branquias"
+		Recap.Drown2: "hidratación extrema"
+		Recap.Drown3: "intentó beberse el lago entero"
+		Recap.Lava1: "no era jugo de naranja"
+		Recap.Lava2: "probó la sopa del inframundo"
+		Recap.Lava3: "quería un bronceado intenso"
+		Recap.Slime1: "derrotado por gelatina"
+		Recap.Slime2: "un slime lo pondrá en su currículum"
+		Recap.Slime3: "abrazo pegajoso no correspondido"
+		Recap.Self1: "fuego amigo, sin el amigo"
+		Recap.Self2: "el plan era perfecto"
+		Recap.Self3: "se ganó una medalla al valor, póstuma"
+		Recap.Any1: "exceso de confianza"
+		Recap.Any2: "habilidad: sí. Resultado: esto"
+		Recap.Any3: "el mapache lo vio todo"
 		Fishing.Bite: "¡Algo enorme muerde!"
 		Extras.RecipeCondition: "Recetas extra activadas"
 		Well.Treasure: "El pozo entrega un tesoro."

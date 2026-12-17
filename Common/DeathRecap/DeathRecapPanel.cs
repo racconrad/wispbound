@@ -12,14 +12,15 @@ namespace Wispbound.Common.DeathRecap;
 // The death card: drops in from the top, counts up the last blow, fills its bar and fades away.
 public class DeathRecapPanel : ModSystem
 {
-	private const int Length = 420, Drop = 20, Count = 45, Fade = 30, Height = 126;
+	private const int Length = 420, Drop = 20, Count = 45, Fade = 30, Height = 126, JokeRoom = 24;
 	// Under the event title and its bar, which the HUD keeps above this line.
 	private const float BelowHud = 176f;
 
 	private static Blow blow;
 	private static int total, left;
+	private static string joke;
 
-	internal static void Show(Blow struck, int taken) => (blow, total, left) = (struck, taken, Length);
+	internal static void Show(Blow struck, int taken, string cause) => (blow, total, left, joke) = (struck, taken, Length, cause);
 
 	public override void PostUpdateEverything() {
 		if (left > 0) left--;
@@ -39,7 +40,8 @@ public class DeathRecapPanel : ModSystem
 		float u = come - 1f, ease = 1f + 2.7f * u * u * u + 1.7f * u * u;
 		string who = blow.Who, with = blow.With;
 		int width = (int)Math.Max(380f, FontAssets.MouseText.Value.MeasureString(who + "  " + with).X + 140f);
-		var card = new Rectangle((Main.screenWidth - width) / 2, (int)MathHelper.Lerp(-Height, Math.Max(Main.screenHeight * 0.1f, BelowHud), ease), width, Height);
+		int height = joke == null ? Height : Height + JokeRoom;
+		var card = new Rectangle((Main.screenWidth - width) / 2, (int)MathHelper.Lerp(-height, Math.Max(Main.screenHeight * 0.1f, BelowHud), ease), width, height);
 		Utils.DrawInvBG(batch, card, new Color(46, 18, 30) * (0.92f * fade));
 		float middle = card.Center.X;
 		Text(batch, DeathRecapPlayer.Text("Title"), middle, card.Y + 10, new Color(255, 90, 90) * fade, 1.2f);
@@ -53,6 +55,7 @@ public class DeathRecapPanel : ModSystem
 		Fill(batch, bar with { Width = (int)(bar.Width * counted) }, new Color(150, 40, 50) * fade);
 		Fill(batch, bar with { Width = (int)(bar.Width * counted * share) }, new Color(255, 200, 90) * fade);
 		Text(batch, DeathRecapPlayer.Text("Total", total, DeathRecapPlayer.Seconds), middle, card.Y + 103, Color.LightGray * fade, 0.75f);
+		if (joke != null) Text(batch, DeathRecapPlayer.Text("Official", joke), middle, card.Y + Height, new Color(255, 230, 150) * fade, 0.8f);
 		if (blow.Head >= 0) {
 			Texture2D head = TextureAssets.NpcHeadBoss[blow.Head].Value;
 			batch.Draw(head, new Vector2(card.X + 34, card.Y + 56), null, Color.White * fade, 0f, head.Size() / 2f, 1f, SpriteEffects.None, 0f);

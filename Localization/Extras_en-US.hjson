@@ -53,6 +53,50 @@ Mods: {
 		Recap.NoHit: "no final blow"
 		Recap.World: "The world"
 		Recap.Total: "{0} damage in the last {1} s"
+		Easter.Ascending: The shimmer trembles. Something legendary awakens...
+		Easter.Underwhelmed: Were you expecting something more?
+		Items.RaccoonPetItem.DisplayName: Raccoon in a Box
+		Items.RaccoonPetItem.Tooltip: Summons a raccoon that follows you and steals nothing. Almost never.
+		Items.PrismaticRaccoonItem.DisplayName: Prismatic Raccoon
+		Items.PrismaticRaccoonItem.Tooltip: The shimmer tried its very best.
+		Buffs.RaccoonPetBuff.DisplayName: Raccoon
+		Buffs.RaccoonPetBuff.Description: Watch your pockets.
+		Buffs.PrismaticRaccoonBuff.DisplayName: Prismatic Raccoon
+		Buffs.PrismaticRaccoonBuff.Description: It shines. That is all.
+		Projectiles.RaccoonPet.DisplayName: Raccoon
+		Projectiles.PrismaticRaccoonPet.DisplayName: Prismatic Raccoon
+		Projectiles.RaccoonAscension.DisplayName: Raccoon Ascension
+		NPCs.Raccoon.DisplayName: Raccoon Thief
+		Bestiary.Raccoon: Comes out to the forest at night and takes whatever lies on the ground. Hit it and it plays dead; give it a raccoon plush and it leaves a gift. It washes its food in water until nothing is left.
+		Raccoon.Steal: Mine!
+		Raccoon.Bored: Meh, didn't want it.
+		Raccoon.Wash: *wash, wash, wash*
+		Raccoon.Gone: Where did the food go?
+		Raccoon.Hug: A friend!
+		Raccoon.Gift: Here, a gift.
+		Raccoon.Dawn: Shift's over.
+		Raccoon.Traitor: On a leash? Traitor.
+		Raccoon.Show: Show-off.
+		Raccoon.Dead: *plays dead*
+		Recap.Official: "Official cause: {0}"
+		Recap.Fall1: "trusted gravity"
+		Recap.Fall2: "the floor was right where you left it"
+		Recap.Fall3: "forgot they are not a bird"
+		Recap.Drown1: "forgot they have no gills"
+		Recap.Drown2: "extreme hydration"
+		Recap.Drown3: "tried to drink the whole lake"
+		Recap.Lava1: "it was not orange juice"
+		Recap.Lava2: "tasted the underworld soup"
+		Recap.Lava3: "wanted a deep tan"
+		Recap.Slime1: "defeated by jelly"
+		Recap.Slime2: "a slime will put this on its résumé"
+		Recap.Slime3: "sticky hug, not returned"
+		Recap.Self1: "friendly fire, minus the friend"
+		Recap.Self2: "the plan was perfect"
+		Recap.Self3: "earned a medal for bravery, posthumously"
+		Recap.Any1: "overconfidence"
+		Recap.Any2: "skill: yes. Result: this"
+		Recap.Any3: "the raccoon saw everything"
 		Fishing.Bite: "Something huge bites!"
 		Extras.RecipeCondition: "Extra recipes enabled"
 		Well.Treasure: "The well hands over a treasure."

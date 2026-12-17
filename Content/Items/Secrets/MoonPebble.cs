@@ -9,6 +9,7 @@ namespace Wispbound.Content.Items.Secrets;
 public class MoonPebble : ModItem
 {
 	public override void SetDefaults() {
+		Item.value = Item.sellPrice(gold: 1);
 		Item.DefaultToVanitypet(ModContent.ProjectileType<LittleMoon>(), ModContent.BuffType<LittleMoonBuff>());
 		(Item.width, Item.height) = (34, 36);
 		Item.rare = ItemRarityID.Orange;

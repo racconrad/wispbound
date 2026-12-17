@@ -33,7 +33,7 @@ public class DeathRecapPlayer : ModPlayer
 		foreach (var hit in recent) total += hit.Damage;
 		// Falls, lava ticks and debuffs can kill without a blow of their own.
 		Blow blow = last.Who != null && now - lastAt <= 1 ? last : new Blow(Text("World"), Text("NoHit"), 0, -1);
-		if (WispboundClientConfig.Now.DeathRecap) DeathRecapPanel.Show(blow, total);
+		if (WispboundClientConfig.Now.DeathRecap) DeathRecapPanel.Show(blow, total, DeathJokes.Pick(Player, damageSource));
 		recent.Clear();
 		last = default;
 	}

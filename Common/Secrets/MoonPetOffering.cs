@@ -58,10 +58,11 @@ public class MoonPetOffering : GlobalItem
 			if (other.type == ItemID.FallenStar) stars += other.stack;
 			else torches += other.stack;
 		}
-		if (!SecretRules.Offering(stars, torches)) return;
+		if (MoonPetNight.Answered || !SecretRules.Offering(stars, torches)) return;
 		Player giver = thrower >= 0 && Main.player[thrower].active ? Main.player[thrower] : Main.player[Player.FindClosest(item.position, item.width, item.height)];
 		if (!giver.active || giver.dead) return;
 		Take(item, SecretRules.Stars, SecretRules.Torches);
+		MoonPetNight.Answered = true;
 		Item.NewItem(giver.GetSource_FromThis(), giver.Hitbox, ModContent.ItemType<MoonPebble>());
 		SoundEngine.PlaySound(SoundID.Item4, item.Center);
 		WishOutcome.Tell(giver, "Moon");
