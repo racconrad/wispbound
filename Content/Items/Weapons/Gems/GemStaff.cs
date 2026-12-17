@@ -16,9 +16,9 @@ using Wispbound.Content.Projectiles;
 namespace Wispbound.Content.Items.Weapons.Gems;
 
 // A staff with sockets. Which gems sit in them decides how the bolt flies and what it does on hitting.
-public abstract class GemStaffBase : PlaceholderItem, IMarkSource
+public abstract class GemStaffBase : ModItem, IMarkSource, IGemSocketed
 {
-	public int Packed;
+	public int Packed { get; set; }
 
 	public abstract int Sockets { get; }
 

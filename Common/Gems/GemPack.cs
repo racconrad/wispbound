@@ -18,7 +18,7 @@ public static class GemPack
 
 	public static int Distinct(int packed) {
 		int n = 0;
-		for (int gem = 0; gem < 6; gem++)
+		for (int gem = 0; gem < 7; gem++)
 			if (Count(packed, gem) > 0) n++;
 		return n;
 	}

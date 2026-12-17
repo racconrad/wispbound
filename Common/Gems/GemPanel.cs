@@ -14,7 +14,15 @@ using Wispbound.Content.Items.Weapons.Gems;
 
 namespace Wispbound.Common.Gems;
 
-// The staff opened with a right click in the inventory.
+// Any weapon with gem sockets opened by right-clicking in the inventory.
+public interface IGemSocketed
+{
+	int Packed { get; set; }
+	int Sockets { get; }
+	bool Hard { get; }
+}
+
+// The socketed item opened with a right click in the inventory.
 public class GemPanelPlayer : ModPlayer
 {
 	public Item Staff;
@@ -34,7 +42,7 @@ public class GemPanel : ModSystem
 		Player player = Main.LocalPlayer;
 		GemPanelPlayer state = player.GetModPlayer<GemPanelPlayer>();
 		if (state.Staff == null) return true;
-		if (!Main.playerInventory || Main.mapFullscreen || state.Staff.ModItem is not GemStaffBase staff || Array.IndexOf(player.inventory, state.Staff) < 0) {
+		if (!Main.playerInventory || Main.mapFullscreen || state.Staff.ModItem is not IGemSocketed staff || Array.IndexOf(player.inventory, state.Staff) < 0) {
 			state.Staff = null;
 			return true;
 		}
@@ -56,7 +64,7 @@ public class GemPanel : ModSystem
 		return true;
 	}
 
-	private static void Click(Player player, GemStaffBase staff, int slot) {
+	private static void Click(Player player, IGemSocketed staff, int slot) {
 		int current = GemPack.Get(staff.Packed, slot), held = GemTraits.GemOf(Main.mouseItem.type);
 		if (held < 0 && !Main.mouseItem.IsAir) return;
 		if (held >= 0) {

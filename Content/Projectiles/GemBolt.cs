@@ -13,7 +13,7 @@ namespace Wispbound.Content.Projectiles;
 public class GemBolt : ModProjectile, IMarkSource
 {
 	private int Packed => (int)Projectile.ai[0];
-	private static readonly int[] Sprites = [ProjectileID.AmethystBolt, ProjectileID.TopazBolt, ProjectileID.SapphireBolt, ProjectileID.EmeraldBolt, ProjectileID.RubyBolt, ProjectileID.DiamondBolt];
+	private static readonly int[] Sprites = [ProjectileID.AmethystBolt, ProjectileID.TopazBolt, ProjectileID.SapphireBolt, ProjectileID.EmeraldBolt, ProjectileID.RubyBolt, ProjectileID.DiamondBolt, ProjectileID.AmberBolt];
 	public override string Texture => "Terraria/Images/Projectile_0";
 
 	public override void SetStaticDefaults() {

@@ -8,6 +8,7 @@ Mods: {
 		Gems.Effect.3: "envenena; los golpes dejan manchas venenosas y te curan"
 		Gems.Effect.4: "prende fuego; los golpes estallan"
 		Gems.Effect.5: "+12 % de daño, +8 % de probabilidad de crítico; los golpes lanzan ondas por el suelo"
+		Gems.Effect.6: "aplica icor; cada tercer golpe deja una mancha de resina"
 		Items.GemStaff.DisplayName: "Báculo de gemas [Báculo de ámbar]"
 		Items.GemStaff.Tooltip: "Clic derecho en el inventario para abrir sus engastes\nLas gemas que lleva cambian el rayo\nMás gemas iguales refuerzan su efecto"
 		Projectiles.GemBolt.DisplayName: "Rayo de gema"

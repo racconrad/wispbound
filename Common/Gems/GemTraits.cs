@@ -10,15 +10,15 @@ using Wispbound.Content.Projectiles.Reworks;
 
 namespace Wispbound.Common.Gems;
 
-// What each of the six gems does to a staff's bolt. A vanilla gem staff carries one gem's trait; the gem staff carries up to three.
+// What each of the seven gems does to a socketed weapon.
 internal static class GemTraits
 {
-	public const int Count = 6;
+	public const int Count = 7;
 
-	private static readonly int[] Gems = [ItemID.Amethyst, ItemID.Topaz, ItemID.Sapphire, ItemID.Emerald, ItemID.Ruby, ItemID.Diamond];
-	private static readonly int[] Staffs = [ItemID.AmethystStaff, ItemID.TopazStaff, ItemID.SapphireStaff, ItemID.EmeraldStaff, ItemID.RubyStaff, ItemID.DiamondStaff];
-	private static readonly Mark[] Marks = [Mark.Void, Mark.Static, Mark.Shard, Mark.Spore, Mark.Haunt, Mark.Shard];
-	private static readonly Color[] Colors = [new(180, 110, 255), new(255, 215, 70), new(110, 170, 255), new(90, 230, 130), new(255, 70, 80), new(235, 245, 255)];
+	private static readonly int[] Gems = [ItemID.Amethyst, ItemID.Topaz, ItemID.Sapphire, ItemID.Emerald, ItemID.Ruby, ItemID.Diamond, ItemID.Amber];
+	private static readonly int[] Staffs = [ItemID.AmethystStaff, ItemID.TopazStaff, ItemID.SapphireStaff, ItemID.EmeraldStaff, ItemID.RubyStaff, ItemID.DiamondStaff, ItemID.AmberStaff];
+	private static readonly Mark[] Marks = [Mark.Void, Mark.Static, Mark.Shard, Mark.Spore, Mark.Haunt, Mark.Shard, Mark.Spore];
+	private static readonly Color[] Colors = [new(180, 110, 255), new(255, 215, 70), new(110, 170, 255), new(90, 230, 130), new(255, 70, 80), new(235, 245, 255), new(255, 165, 50)];
 
 	public static int GemOf(int itemType) => Array.IndexOf(Gems, itemType);
 
@@ -58,10 +58,18 @@ internal static class GemTraits
 				target.AddBuff(hard ? BuffID.OnFire3 : BuffID.OnFire, 180 * level);
 				if (Nth(hard ? 3 : 4)) Fx(EffectKind.Nova, EffectTone.Blood, target.Center, Vector2.Zero, hard ? strong * 3 / 2 : strong);
 				break;
-			default:
+			case 5:
 				if (Nth(3))
 					for (int side = -1; side <= 1; side += 2) Fx(EffectKind.Wave, EffectTone.Steel, target.Bottom, new Vector2(side * 9f, 0f), strong / 2);
 				if (hard && Nth(6, 1)) Fx(EffectKind.Nova, EffectTone.Steel, target.Center, Vector2.Zero, strong * 2);
+				break;
+			default:
+				target.AddBuff(BuffID.Ichor, (hard ? 180 : 120) * level);
+				if (hard) target.AddBuff(BuffID.Oiled, 180 * level);
+				if (hard && Nth(2))
+					for (int side = -1; side <= 1; side += 2) Fx(EffectKind.Seeker, EffectTone.Peel, target.Center, new Vector2(side * 4.5f, -5f), strong * 2 / 3);
+				else if (!hard && Nth(3))
+					Fx(EffectKind.Zone, EffectTone.Peel, target.Bottom, Vector2.Zero, strong / 2);
 				break;
 		}
 	}
