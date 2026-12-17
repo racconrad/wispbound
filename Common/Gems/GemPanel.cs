@@ -23,7 +23,7 @@ public class GemPanelPlayer : ModPlayer
 // Three sockets under the inventory: click one with a gem on the cursor to set it, click a full one with nothing to take the gem out.
 public class GemPanel : ModSystem
 {
-	private const int Width = 230, Height = 116, Left = 40, Top = 256, Cell = 52;
+	private const int Height = 116, Left = 40, Top = 256, Cell = 52;
 
 	public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers) {
 		int index = layers.FindIndex(l => l.Name == "Vanilla: Inventory");
@@ -34,29 +34,29 @@ public class GemPanel : ModSystem
 		Player player = Main.LocalPlayer;
 		GemPanelPlayer state = player.GetModPlayer<GemPanelPlayer>();
 		if (state.Staff == null) return true;
-		if (!Main.playerInventory || Main.mapFullscreen || state.Staff.ModItem is not GemStaff staff || Array.IndexOf(player.inventory, state.Staff) < 0) {
+		if (!Main.playerInventory || Main.mapFullscreen || state.Staff.ModItem is not GemStaffBase staff || Array.IndexOf(player.inventory, state.Staff) < 0) {
 			state.Staff = null;
 			return true;
 		}
 		SpriteBatch sb = Main.spriteBatch;
-		Rectangle panel = new(Left, Top, Width, Height);
+		Rectangle panel = new(Left, Top, 48 + staff.Sockets * (Cell + 8) - 8, Height);
 		if (panel.Contains(Main.mouseX, Main.mouseY)) player.mouseInterface = true;
 		CrystalPanelArt.Background(sb, panel);
 		Utils.DrawBorderString(sb, Language.GetTextValue("Mods.Wispbound.Gems.Panel"), new Vector2(panel.Center.X, panel.Y + 14), Color.White, 0.9f, 0.5f);
-		for (int i = 0; i < GemPack.Slots; i++) {
+		for (int i = 0; i < staff.Sockets; i++) {
 			Rectangle cell = new(panel.X + 24 + i * (Cell + 8), panel.Y + 44, Cell, Cell);
 			sb.Draw(TextureAssets.InventoryBack.Value, cell, Color.White * 0.85f);
 			int gem = GemPack.Get(staff.Packed, i);
 			if (gem >= 0) ItemSlot.DrawItemIcon(ContentSamples.ItemsByType[GemTraits.ItemOf(gem)], ItemSlot.Context.InventoryItem, sb, cell.Center.ToVector2(), 1f, 36f, Color.White);
 			if (!cell.Contains(Main.mouseX, Main.mouseY)) continue;
 			Main.hoverItemName = gem < 0 ? Language.GetTextValue("Mods.Wispbound.Gems.Empty")
-				: Lang.GetItemNameValue(GemTraits.ItemOf(gem)) + "\n" + Language.GetTextValue("Mods.Wispbound.Gems.Effect." + gem);
+				: Lang.GetItemNameValue(GemTraits.ItemOf(gem)) + "\n" + Language.GetTextValue("Mods.Wispbound.Gems." + (staff.Hard ? "Hard." : "Effect.") + gem);
 			if (Main.mouseLeft && Main.mouseLeftRelease) Click(player, staff, i);
 		}
 		return true;
 	}
 
-	private static void Click(Player player, GemStaff staff, int slot) {
+	private static void Click(Player player, GemStaffBase staff, int slot) {
 		int current = GemPack.Get(staff.Packed, slot), held = GemTraits.GemOf(Main.mouseItem.type);
 		if (held < 0 && !Main.mouseItem.IsAir) return;
 		if (held >= 0) {

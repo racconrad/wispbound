@@ -11,5 +11,13 @@ Mods: {
 		Items.GemStaff.DisplayName: "Báculo de gemas [Báculo de ámbar]"
 		Items.GemStaff.Tooltip: "Clic derecho en el inventario para abrir sus engastes\nLas gemas que lleva cambian el rayo\nMás gemas iguales refuerzan su efecto"
 		Projectiles.GemBolt.DisplayName: "Rayo de gema"
+		Items.PrismGemStaff.DisplayName: "Báculo prismático de gemas [Vara arcoíris]"
+		Items.PrismGemStaff.Tooltip: "Clic derecho en el inventario para abrir sus cinco engastes\nSe fabrica con un báculo de gemas y sus gemas pasan al nuevo\nSus gemas actúan en una forma más fuerte\nCuatro gemas distintas a la vez suman 20 % de daño y hacen que cada cuarto golpe sea una explosión prismática"
+		Gems.Hard.0: "los rayos persiguen con más fuerza; cada segundo golpe suelta tres fragmentos perseguidores"
+		Gems.Hard.1: "un rayo más en el abanico; los golpes electrocutan y las luces en órbita golpean más fuerte"
+		Gems.Hard.2: "los rayos atraviesan un enemigo más; manchas heladas y cada sexto golpe se rompe en hielo"
+		Gems.Hard.3: "veneno fuerte en vez de veneno; las manchas te curan el doble y más a menudo"
+		Gems.Hard.4: "fuego infernal en vez de fuego; cada tercer golpe estalla y con más fuerza"
+		Gems.Hard.5: "+12 % de daño, +8 % de crítico; ondas por el suelo y cada sexto golpe estalla en un gran destello"
 	}
 }

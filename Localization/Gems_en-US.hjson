@@ -11,5 +11,13 @@ Mods: {
 		Items.GemStaff.DisplayName: "Gem Staff [Amber Staff]"
 		Items.GemStaff.Tooltip: "Right-click in the inventory to open its sockets\nThe gems in them change the bolt\nMore of one gem makes its effect stronger"
 		Projectiles.GemBolt.DisplayName: "Gem Bolt"
+		Items.PrismGemStaff.DisplayName: "Prism Gem Staff [Rainbow Rod]"
+		Items.PrismGemStaff.Tooltip: "Right-click in the inventory to open its five sockets\nCraft it from a gem staff and its gems move over\nIts gems act in a stronger form\nFour different gems at once add 20% damage and make every fourth hit a prism burst"
+		Gems.Hard.0: "bolts home in harder; every second hit releases three seeking shards"
+		Gems.Hard.1: "one more bolt in the fan; hits shock, and the circling lights hit harder"
+		Gems.Hard.2: "bolts pass through one more enemy; freezing patches, and every sixth hit shatters in ice"
+		Gems.Hard.3: "venom instead of poison; patches heal you twice as much, twice as often"
+		Gems.Hard.4: "hellfire instead of fire; every third hit bursts, and harder"
+		Gems.Hard.5: "+12% damage, +8% critical chance; waves along the ground, and every sixth hit bursts in a great flash"
 	}
 }

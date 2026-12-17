@@ -5,10 +5,11 @@ using Terraria.ModLoader;
 using Wispbound.Common.Gems;
 using Wispbound.Common.Resonance;
 using Wispbound.Common.Vfx;
+using Wispbound.Content.Projectiles.Reworks;
 
 namespace Wispbound.Content.Projectiles;
 
-// The gem staff's bolt. ai0: the staff's sockets as GemPack holds them.
+// The gem staff's bolt. ai0: the staff's sockets as GemPack holds them; ai1: 1 when the Hard Mode staff shot it.
 public class GemBolt : ModProjectile, IMarkSource
 {
 	private int Packed => (int)Projectile.ai[0];
@@ -39,17 +40,21 @@ public class GemBolt : ModProjectile, IMarkSource
 				Projectile.velocity = Vector2.Lerp(Projectile.velocity, Projectile.DirectionTo(target.Center) * Projectile.velocity.Length(), 0.05f * homing);
 		}
 		Color tint = GemTraits.ColorOf(GemPack.Dominant(Packed));
-		VfxArt.SpawnDust(Projectile.Center, Vector2.Zero, DustID.TintableDustLighted, tint, 1f);
+		WeaponFx.Trail(Projectile, tint, Projectile.ai[1] > 0f ? 1.4f : 1f);
 		Lighting.AddLight(Projectile.Center, tint.ToVector3() * 0.4f);
 	}
 
 	public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
+		WeaponFx.Pop(target.Center, GemTraits.ColorOf(GemPack.Dominant(Packed)), Projectile.ai[1] > 0f ? 1.5f : 1f);
 		var source = Projectile.GetSource_FromThis();
 		Player owner = Main.player[Projectile.owner];
 		for (int gem = 0; gem < GemTraits.Count; gem++) {
 			int level = GemPack.Count(Packed, gem);
-			if (level > 0) GemTraits.Hit(owner, source, target, gem, level, Projectile.damage, Projectile.DamageType);
+			if (level > 0) GemTraits.Hit(owner, source, target, gem, level, Projectile.damage, Projectile.DamageType, Projectile.ai[1] > 0f);
 		}
+		// Four kinds of gem together, in the Hard Mode staff, make every fourth hit a prism burst.
+		if (Projectile.ai[1] > 0f && GemPack.Distinct(Packed) >= 4 && owner.GetModPlayer<Common.Reworks.ReworkPlayer>().Every(1 << 22, 4))
+			ReworkEffect.Spawn(owner, source, EffectKind.Nova, EffectTone.Peel, target.Center, Vector2.Zero, Projectile.damage * 2, Projectile.DamageType);
 	}
 
 	public override bool PreDraw(ref Color lightColor) {

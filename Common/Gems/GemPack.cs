@@ -1,9 +1,9 @@
 namespace Wispbound.Common.Gems;
 
-// The three sockets of a gem staff packed in one int: three bits a socket, 0 for empty and gem index plus one otherwise.
+// The sockets of a gem staff (up to five) packed in one int: three bits a socket, 0 for empty and gem index plus one otherwise.
 public static class GemPack
 {
-	public const int Slots = 3;
+	public const int Slots = 5;
 
 	public static int Get(int packed, int slot) => ((packed >> (slot * 3)) & 7) - 1;
 
@@ -13,6 +13,13 @@ public static class GemPack
 		int n = 0;
 		for (int i = 0; i < Slots; i++)
 			if (Get(packed, i) == gem) n++;
+		return n;
+	}
+
+	public static int Distinct(int packed) {
+		int n = 0;
+		for (int gem = 0; gem < 6; gem++)
+			if (Count(packed, gem) > 0) n++;
 		return n;
 	}
 
