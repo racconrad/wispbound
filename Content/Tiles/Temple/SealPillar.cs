@@ -4,6 +4,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
+using Wispbound.Common.Systems;
 using Wispbound.Common.Systems.Temple;
 using Wispbound.Content.Items.Temple;
 
@@ -13,6 +14,7 @@ namespace Wispbound.Content.Tiles.Temple;
 public abstract class SealPillar : ModTile
 {
 	public const short Shaft = 0;
+	private static uint saidAt;
 
 	protected abstract bool Moon { get; }
 	protected abstract Color Glow { get; }
@@ -44,7 +46,7 @@ public abstract class SealPillar : ModTile
 			return false;
 		if (Main.LocalPlayer.HasItem(Key))
 			TempleSeal.Insert(Main.LocalPlayer, Moon);
-		else
+		else if (ChatNotice.Ready(ref saidAt, 60 * 5))
 			Main.NewText(Language.GetTextValue("Mods.Wispbound.Temple.Sealed"), Glow);
 		return true;
 	}

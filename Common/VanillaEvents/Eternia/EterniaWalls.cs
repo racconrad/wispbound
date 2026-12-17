@@ -5,6 +5,7 @@ using Terraria.DataStructures;
 using Terraria.GameContent.Events;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Wispbound.Common.Systems;
 
 namespace Wispbound.Common.VanillaEvents.Eternia;
 
@@ -43,7 +44,7 @@ public class EterniaWalls : ModPlayer
 			// Said when someone tries to leave, not on every touch.
 			if (Inside(last) && Main.GameUpdateCount - warned > 60 * 3) {
 				warned = Main.GameUpdateCount;
-				Main.NewText(EventHud.Text("Wall"), new Color(255, 140, 90));
+				ChatNotice.Popup(EventHud.Text("Wall"), new Color(255, 140, 90));
 			}
 		}
 		last = Player.Center;

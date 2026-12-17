@@ -1,9 +1,7 @@
 using System.IO;
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.Chat;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Wispbound.Common.Config;
@@ -61,14 +59,11 @@ public class BlueMoon : ModSystem
 	public static void Set(bool active) {
 		if (Main.netMode == NetmodeID.MultiplayerClient || Active == active) return;
 		Active = active;
-		Announce(active ? "Mods.Wispbound.Night.BlueRises" : "Mods.Wispbound.Night.BlueFades", Blue);
+		if (active) Announce("Mods.Wispbound.Night.BlueRises", Blue);
 		if (Main.netMode == NetmodeID.Server) NetMessage.SendData(MessageID.WorldData);
 	}
 
-	internal static void Announce(string key, Color color) {
-		if (Main.netMode == NetmodeID.Server) ChatHelper.BroadcastChatMessage(NetworkText.FromKey(key), color);
-		else Main.NewText(Language.GetTextValue(key), color);
-	}
+	internal static void Announce(string key, Color color) => ChatNotice.Broadcast(key, color);
 
 	private static void TintMoon(On_Main.orig_DrawSunAndMoon orig, Main self, Main.SceneArea sceneArea, Color moonColor, Color sunColor,
 		float tempMushroomInfluence) => orig(self, sceneArea, Active && !Main.gameMenu ? Blue : moonColor, sunColor, tempMushroomInfluence);

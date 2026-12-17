@@ -43,7 +43,6 @@ public class InvasionRounds : ModSystem
 		int now = Math.Min(Rounds, 1 + done * Rounds / Math.Max(1, Main.invasionSizeStart));
 		if (now <= Round) return;
 		Set(now, Breather);
-		EventHud.Announce("Next", Round, Rounds);
 	}
 
 	private static void Set(int round, int rest) {

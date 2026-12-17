@@ -20,7 +20,7 @@ public class PackNPC : GlobalNPC
 	public override bool InstancePerEntity => true;
 
 	public override void OnSpawn(NPC npc, IEntitySource source) {
-		if (source is not EntitySource_SpawnNPC || Main.invasionType > 0 || npc.aiStyle != NPCAIStyleID.Fighter
+		if (Main.netMode == NetmodeID.MultiplayerClient || source is not EntitySource_SpawnNPC || Main.invasionType > 0 || npc.aiStyle != NPCAIStyleID.Fighter
 			|| !Menace.Ordinary(npc) || !Menace.Near(npc) || !Main.rand.NextBool(Main.masterMode ? MasterOdds : ExpertOdds)) return;
 		leader = true;
 		for (int n = Main.rand.Next(2, 4); n > 0; n--) {

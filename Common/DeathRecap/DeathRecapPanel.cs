@@ -13,6 +13,8 @@ namespace Wispbound.Common.DeathRecap;
 public class DeathRecapPanel : ModSystem
 {
 	private const int Length = 420, Drop = 20, Count = 45, Fade = 30, Height = 126;
+	// Under the event title and its bar, which the HUD keeps above this line.
+	private const float BelowHud = 176f;
 
 	private static Blow blow;
 	private static int total, left;
@@ -37,7 +39,7 @@ public class DeathRecapPanel : ModSystem
 		float u = come - 1f, ease = 1f + 2.7f * u * u * u + 1.7f * u * u;
 		string who = blow.Who, with = blow.With;
 		int width = (int)Math.Max(380f, FontAssets.MouseText.Value.MeasureString(who + "  " + with).X + 140f);
-		var card = new Rectangle((Main.screenWidth - width) / 2, (int)MathHelper.Lerp(-Height, Main.screenHeight * 0.1f, ease), width, Height);
+		var card = new Rectangle((Main.screenWidth - width) / 2, (int)MathHelper.Lerp(-Height, Math.Max(Main.screenHeight * 0.1f, BelowHud), ease), width, Height);
 		Utils.DrawInvBG(batch, card, new Color(46, 18, 30) * (0.92f * fade));
 		float middle = card.Center.X;
 		Text(batch, DeathRecapPlayer.Text("Title"), middle, card.Y + 10, new Color(255, 90, 90) * fade, 1.2f);

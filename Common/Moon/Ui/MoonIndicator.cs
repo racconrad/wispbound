@@ -23,7 +23,7 @@ public class MoonIndicator : ModSystem
 
 	private static bool OnBody() {
 		Player player = Main.LocalPlayer;
-		if (player.dead) return true;
+		if (player.dead || Main.mapFullscreen) return true;
 		SpriteBatch sb = Main.spriteBatch;
 		MoonPowers powers = player.GetModPlayer<MoonPowers>();
 		if (Shown(player) is { } moon) {

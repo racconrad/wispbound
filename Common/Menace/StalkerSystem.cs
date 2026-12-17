@@ -15,7 +15,7 @@ public class StalkerSystem : ModSystem
 	public override void ClearWorld() => rest = Rest;
 
 	public override void PostUpdateWorld() {
-		if (Main.GameUpdateCount % 60 != 0 || !Menace.On) return;
+		if (Main.netMode == NetmodeID.MultiplayerClient || Main.GameUpdateCount % 60 != 0 || !Menace.On) return;
 		int type = ModContent.NPCType<Stalker>();
 		if (NPC.AnyNPCs(type)) {
 			rest = Rest;

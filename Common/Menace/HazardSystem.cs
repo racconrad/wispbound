@@ -13,7 +13,7 @@ public class HazardSystem : ModSystem
 	private const int RockEvery = 45, BoltEvery = 12, GeyserEvery = 15;
 
 	public override void PostUpdateWorld() {
-		if (Main.GameUpdateCount % 60 != 0 || !Menace.On) return;
+		if (Main.netMode == NetmodeID.MultiplayerClient || Main.GameUpdateCount % 60 != 0 || !Menace.On) return;
 		foreach (Player player in Main.ActivePlayers) {
 			if (!Menace.At(player)) continue;
 			Point cell = player.Center.ToTileCoordinates();

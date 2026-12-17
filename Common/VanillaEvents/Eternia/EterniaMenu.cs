@@ -57,6 +57,7 @@ public class EterniaMenu : ModSystem
 			open = false;
 			return true;
 		}
+		if (Main.mapFullscreen) return true;
 		SpriteBatch sb = Main.spriteBatch;
 		Taken(sb);
 		int index = NPC.FindFirstNPC(NPCID.DD2EterniaCrystal);

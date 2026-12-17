@@ -24,7 +24,7 @@ public class StarNight : ModSystem
 		if (Main.netMode == NetmodeID.MultiplayerClient || Active == active) return;
 		Active = active;
 		if (!active) Star.starfallBoost = 1f;
-		BlueMoon.Announce(active ? "Mods.Wispbound.Night.StarRises" : "Mods.Wispbound.Night.StarFades", Gold);
+		if (active) BlueMoon.Announce("Mods.Wispbound.Night.StarRises", Gold);
 		if (Main.netMode == NetmodeID.Server) NetMessage.SendData(MessageID.WorldData);
 	}
 

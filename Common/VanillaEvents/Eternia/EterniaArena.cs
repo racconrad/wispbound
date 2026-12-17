@@ -92,6 +92,5 @@ public class EterniaArena : ModSystem
 		bool cramped = DD2Event.WouldFailSpawningHere(x, floor);
 		previewColor = cramped ? new Color(255, 90, 90) : new Color(120, 220, 140);
 		showing = ShowTicks;
-		Main.NewText(EventHud.Text(cramped ? "Cramped" : "Reach", preview.Width / 16), previewColor);
 	}
 }

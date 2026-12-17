@@ -1,9 +1,11 @@
 using System;
 using System.IO;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent.Events;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Wispbound.Common.Systems;
 
 namespace Wispbound.Common.VanillaEvents.Eternia;
 
@@ -20,6 +22,7 @@ public class EterniaPower : ModSystem
 	internal static float Mana;
 	internal static readonly int[] Cooldowns = new int[9];
 	private static bool resting, running;
+	private static int seenPicks;
 
 	// The pool grows with every wave survived.
 	internal static int MaxMana => Math.Min(ManaCap, 100 + 20 * EterniaWaves.Cleared);
@@ -29,6 +32,7 @@ public class EterniaPower : ModSystem
 		Mana = 0f;
 		Array.Clear(Cooldowns);
 		resting = running = false;
+		seenPicks = 0;
 	}
 
 	public override void PostUpdateTime() {
@@ -55,10 +59,18 @@ public class EterniaPower : ModSystem
 		int next = EterniaWaves.Cleared + 1;
 		if (now && !resting && (next % 2 == 0 || next == EterniaWaves.Waves)) {
 			Picks++;
-			EventHud.Announce("Upgrade");
 		}
 		resting = now;
 		if (Main.GameUpdateCount % SyncEvery == 0) Sync();
+	}
+
+	// The stand shows its picks only once opened, so a new one is pointed out where it is spent.
+	public override void PostUpdateEverything() {
+		if (Main.dedServ) return;
+		int crystal = NPC.FindFirstNPC(NPCID.DD2EterniaCrystal);
+		if (Picks > seenPicks && crystal >= 0)
+			ChatNotice.Popup(EventHud.Text("Upgrade"), new Color(255, 214, 130), Main.npc[crystal].getRect());
+		seenPicks = Picks;
 	}
 
 	internal static void Upgrade(EventRequest which) {

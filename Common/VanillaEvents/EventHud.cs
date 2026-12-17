@@ -17,13 +17,6 @@ public class EventHud : ModSystem
 
 	internal static string Text(string key, params object[] args) => Language.GetTextValue("Mods.Wispbound.Rounds." + key, args);
 
-	internal static void Announce(string key, params object[] args) {
-		Color color = new(255, 190, 90);
-		NetworkText text = NetworkText.FromKey("Mods.Wispbound.Rounds." + key, args);
-		if (Main.netMode == Terraria.ID.NetmodeID.Server) Terraria.Chat.ChatHelper.BroadcastChatMessage(text, color);
-		else Main.NewText(text.ToString(), color);
-	}
-
 	public override void ModifyInterfaceLayers(List<GameInterfaceLayer> layers) {
 		int at = layers.FindIndex(layer => layer.Name == "Vanilla: Mouse Text");
 		if (at >= 0) layers.Insert(at, new LegacyGameInterfaceLayer("Wispbound: Event Rounds", Draw, InterfaceScaleType.UI));
@@ -31,7 +24,7 @@ public class EventHud : ModSystem
 
 	private static bool Draw() {
 		EventStatus? status = SlimeRainEvent.Status ?? InvasionRounds.Status ?? Eternia.EterniaWaves.Status;
-		if (status is not { } shown) return true;
+		if (status is not { } shown || Main.mapFullscreen) return true;
 		Vector2 at = new(Main.screenWidth / 2f, Top);
 		Utils.DrawBorderString(Main.spriteBatch, shown.Title, at, new Color(255, 210, 120), 1.1f, 0.5f);
 		Utils.DrawBorderString(Main.spriteBatch, shown.Line, at + new Vector2(0f, 24f), Color.White, 0.9f, 0.5f);

@@ -1,13 +1,13 @@
 using System.IO;
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.Chat;
 using Terraria.GameContent.Events;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Wispbound.Common.Config;
 using Wispbound.Common.Menace;
+using Wispbound.Common.Systems;
 
 namespace Wispbound.Common.BiomeEvents;
 
@@ -20,9 +20,10 @@ public class BiomeEventSystem : ModSystem
 	internal static BiomeEvent Active;
 	private static int left, rest = Rest;
 	private static float depth;
+	private static BiomeEvent seen;
 	private static Color shade;
 
-	public override void ClearWorld() => (Active, left, rest, depth) = (BiomeEvent.None, 0, Rest, 0f);
+	public override void ClearWorld() => (Active, seen, left, rest, depth) = (BiomeEvent.None, BiomeEvent.None, 0, Rest, 0f);
 
 	private static bool Allowed => WispboundWorldConfig.Now.BiomeEvents && !Main.CurrentFrameFlags.AnyActiveBossNPC
 		&& Main.invasionType == 0 && !Main.bloodMoon && !Main.eclipse && !Main.pumpkinMoon && !Main.snowMoon && !DD2Event.Ongoing;
@@ -32,7 +33,7 @@ public class BiomeEventSystem : ModSystem
 		&& !player.GetModPlayer<AgitationPlayer>().Sheltered;
 
 	public override void PostUpdateWorld() {
-		if (Main.GameUpdateCount % 60 != 0) return;
+		if (Main.netMode == NetmodeID.MultiplayerClient || Main.GameUpdateCount % 60 != 0) return;
 		if (Active != BiomeEvent.None) {
 			if (--left <= 0 || !Allowed) Change(BiomeEvent.None);
 			else BiomeEventHazards.Strike(Active);
@@ -52,15 +53,17 @@ public class BiomeEventSystem : ModSystem
 	}
 
 	private static void Change(BiomeEvent next) {
-		string key = "Mods.Wispbound.BiomeEvents." + (next == BiomeEvent.None ? "Ends" : next.ToString());
-		Color color = next == BiomeEvent.None ? new Color(190, 200, 210) : BiomeEventTable.Look(next).Mote;
 		Active = next;
 		if (next == BiomeEvent.None) rest = Rest;
-		if (Main.netMode == NetmodeID.Server) {
-			ChatHelper.BroadcastChatMessage(NetworkText.FromKey(key), color);
-			NetMessage.SendData(MessageID.WorldData);
-		}
-		else Main.NewText(Language.GetTextValue(key), color);
+		if (Main.netMode == NetmodeID.Server) NetMessage.SendData(MessageID.WorldData);
+	}
+
+	// Each client names the event for those standing in its biome, from the synced state.
+	public override void PostUpdateEverything() {
+		if (Main.dedServ) return;
+		if (Active != seen && Active != BiomeEvent.None && !Main.gameMenu && BiomeEventTable.For(Main.LocalPlayer) == Active)
+			ChatNotice.Popup(Language.GetTextValue("Mods.Wispbound.BiomeEvents." + Active), BiomeEventTable.Look(Active).Mote);
+		seen = Active;
 	}
 
 	public override void NetSend(BinaryWriter writer) => writer.Write((byte)Active);

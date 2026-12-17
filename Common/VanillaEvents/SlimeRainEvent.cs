@@ -57,10 +57,7 @@ public class SlimeRainEvent : ModSystem
 			return;
 		}
 		Set(Round + 1);
-		if (!Boss) {
-			EventHud.Announce("Next", Round, Rounds);
-			return;
-		}
+		if (!Boss) return;
 		foreach (Player player in Main.ActivePlayers) {
 			if (player.dead) continue;
 			NPC.SpawnOnPlayer(player.whoAmI, NPCID.KingSlime);
@@ -73,7 +70,6 @@ public class SlimeRainEvent : ModSystem
 		Set(0);
 		Main.StopSlimeRain();
 		aftermath = AftermathTicks;
-		EventHud.Announce("SlimeWon");
 	}
 
 	private static void WatchKing() {

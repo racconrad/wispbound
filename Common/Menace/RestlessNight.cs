@@ -1,10 +1,9 @@
 using System.IO;
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.Chat;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
+using Wispbound.Common.Systems;
 
 namespace Wispbound.Common.Menace;
 
@@ -21,13 +20,13 @@ public class RestlessNight : ModSystem
 	public override void ClearWorld() => (Active, wasDay, depth) = (false, true, 0f);
 
 	public override void PostUpdateWorld() {
-		if (Main.dayTime == wasDay) return;
+		if (Main.netMode == NetmodeID.MultiplayerClient || Main.dayTime == wasDay) return;
 		wasDay = Main.dayTime;
 		bool now = !Main.dayTime && Menace.On && !Main.bloodMoon && !Main.pumpkinMoon && !Main.snowMoon
 			&& Main.rand.NextBool(Main.masterMode ? MasterOdds : ExpertOdds);
 		if (now == Active) return;
 		Active = now;
-		if (now) ChatHelper.BroadcastChatMessage(NetworkText.FromKey("Mods.Wispbound.Menace.Restless"), new Color(220, 120, 120));
+		if (now) ChatNotice.Broadcast("Mods.Wispbound.Menace.Restless", new Color(220, 120, 120));
 		if (Main.netMode == NetmodeID.Server) NetMessage.SendData(MessageID.WorldData);
 	}
 
