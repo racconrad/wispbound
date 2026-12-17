@@ -60,12 +60,13 @@ public class GemPanel : ModSystem
 		int current = GemPack.Get(staff.Packed, slot), held = GemTraits.GemOf(Main.mouseItem.type);
 		if (held < 0 && !Main.mouseItem.IsAir) return;
 		if (held >= 0) {
-			if (current >= 0) {
-				// The gem that was there goes back to the player, never lost.
-				if (Main.mouseItem.stack == 1) Main.mouseItem = new Item(GemTraits.ItemOf(current));
-				else player.QuickSpawnItem(player.GetSource_Misc("GemStaff"), GemTraits.ItemOf(current));
+			// One gem leaves the cursor for the socket; the one that was there goes back to the player, never lost.
+			if (Main.mouseItem.stack > 1) {
+				Main.mouseItem.stack--;
+				if (current >= 0) player.QuickSpawnItem(player.GetSource_Misc("GemStaff"), GemTraits.ItemOf(current));
 			}
-			if (Main.mouseItem.type == GemTraits.ItemOf(held) && --Main.mouseItem.stack <= 0) Main.mouseItem.TurnToAir();
+			else if (current >= 0) Main.mouseItem = new Item(GemTraits.ItemOf(current));
+			else Main.mouseItem.TurnToAir();
 			staff.Packed = GemPack.Put(staff.Packed, slot, held);
 		}
 		else if (current >= 0) {

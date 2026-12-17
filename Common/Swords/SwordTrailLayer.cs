@@ -5,7 +5,6 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.UI;
 using Terraria.ModLoader;
-using Wispbound.Common.Arsenal;
 using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Swords;
@@ -25,7 +24,7 @@ public class SwordTrailLayer : PlayerDrawLayer
 		Player player = drawInfo.drawPlayer;
 		SwordTrailPlayer trail = player.GetModPlayer<SwordTrailPlayer>();
 		if (trail.Count < 2) return;
-		bool heavy = player.GetModPlayer<SwordPlayer>().Finishing || player.GetModPlayer<ArsenalPlayer>().Charged > 0f;
+		bool heavy = player.GetModPlayer<SwordPlayer>().Finishing;
 		int length = System.Math.Min(trail.Count, heavy ? SwordTrailPlayer.Size : Cut);
 		Item item = player.HeldItem;
 		Main.instance.LoadItem(item.type);

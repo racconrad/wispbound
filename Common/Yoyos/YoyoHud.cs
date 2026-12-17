@@ -22,7 +22,7 @@ public class YoyoHud : ModSystem
 	private static bool Draw() {
 		Player player = Main.LocalPlayer;
 		YoyoPlayer loops = player.GetModPlayer<YoyoPlayer>();
-		if (player.dead || !WispboundWorldConfig.Now.YoyoGuard || loops.Loops == 0 && !ItemID.Sets.Yoyo[player.HeldItem.type]) return true;
+		if (player.dead || Main.mapFullscreen || !WispboundWorldConfig.Now.YoyoGuard || loops.Loops == 0 && !ItemID.Sets.Yoyo[player.HeldItem.type]) return true;
 		Vector2 left = (player.Top + new Vector2(-YoyoRules.MaxCharges * 5f, player.gfxOffY - 28f) - Main.screenPosition).Floor();
 		for (int i = 0; i < YoyoRules.MaxCharges; i++) {
 			Vector2 at = left + new Vector2(i * 10f, 0f);

@@ -4,6 +4,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Wispbound.Common.Config;
+using Wispbound.Common.Net;
 using Wispbound.Common.Vfx;
 using Wispbound.Content.Projectiles;
 
@@ -22,6 +23,12 @@ public class YoyoProjectile : GlobalProjectile
 		YoyoPlayer loops = Main.player[projectile.owner].GetModPlayer<YoyoPlayer>();
 		foreach (Projectile shot in Main.ActiveProjectiles) {
 			if (!YoyoRules.Deflectable(shot) || !projectile.Hitbox.Intersects(shot.Hitbox)) continue;
+			if (Main.netMode == NetmodeID.MultiplayerClient) {
+				ModPacket packet = Packets.Begin(PacketType.Deflect);
+				packet.Write((short)shot.identity);
+				packet.Write((byte)shot.owner);
+				packet.Send();
+			}
 			shot.active = false;
 			if (!loops.Full) loops.Loops++;
 			SoundEngine.PlaySound(SoundID.Tink, shot.Center);

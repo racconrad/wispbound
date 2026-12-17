@@ -16,12 +16,11 @@ public partial class ReworkShot : GlobalProjectile
 
 	internal int Weapon;
 	private int age, bounces;
-	private float grown = 1f;
 
 	public override bool InstancePerEntity => true;
 
 	public override void OnSpawn(Projectile projectile, IEntitySource source) {
-		if (source is not EntitySource_ItemUse use || !ReworkRules.Reworked(use.Item) || !ReworkRules.On(use.Item.type)) return;
+		if (projectile.owner != Main.myPlayer || source is not EntitySource_ItemUse use || !ReworkRules.Reworked(use.Item) || !ReworkRules.On(use.Item.type)) return;
 		Weapon = ReworkRules.IsShortsword(use.Item) ? use.Item.type | Short : ReworkRules.Twin(use.Item);
 		Launch(projectile, use.Player);
 	}
@@ -35,13 +34,14 @@ public partial class ReworkShot : GlobalProjectile
 		if (bitReader.ReadBit()) Weapon = binaryReader.ReadInt32();
 	}
 
+	// From the time the shot has flown, which every client counts alike.
+	private static float Grown(Projectile projectile) =>
+		Math.Min(2f, 1f + 0.02f * (ContentSamples.ProjectilesByType[projectile.type].timeLeft - projectile.timeLeft));
+
 	public override void PostAI(Projectile projectile) {
 		if (Weapon == 0) return;
 		age++;
-		if (Weapon is ItemID.SnowballCannon && grown < 2f) {
-			grown = Math.Min(2f, grown + 0.02f);
-			projectile.scale = grown;
-		}
+		if (Weapon is ItemID.SnowballCannon) projectile.scale = Grown(projectile);
 		// The planes come back for a second pass.
 		if (Weapon is ItemID.PaperAirplaneA or ItemID.PaperAirplaneB && age == Turn) {
 			projectile.velocity.X = -projectile.velocity.X;

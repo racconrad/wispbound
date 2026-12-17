@@ -24,7 +24,7 @@ public partial class LegendShot : GlobalProjectile
 		if (projectile.ownerHitCheck || source is not EntitySource_ItemUse use || use.Item.ModItem != null || !LegendRules.Is(use.Item.type)) return;
 		Weapon = use.Item.type;
 		// A minigun run to full heat fires rounds that glow and go through.
-		if (Weapon != ItemID.Minishark || use.Player.GetModPlayer<ArsenalPlayer>().Heat < ArsenalRules.Heat || projectile.penetrate < 1) return;
+		if (Weapon != ItemID.Minishark || use.Player.GetModPlayer<ArsenalPlayer>().Heat < ArsenalRules.Heat / 2 || projectile.penetrate < 1) return;
 		hot = true;
 		projectile.penetrate += 2;
 		projectile.usesLocalNPCImmunity = true;

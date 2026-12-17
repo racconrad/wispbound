@@ -16,10 +16,9 @@ internal static class ReloadPoses
 		Vector2 at = new(12f, 6f);
 		float rotation = 0f;
 		switch (kind) {
-			case ArmKind.Gun or ArmKind.Auto:
+			case ArmKind.Gun:
 				// Muzzle down, the old load drops, the new one comes up, and the weapon snaps level.
 				rotation = 0.6f * Math.Min(1f, (1f - t) / 0.15f);
-				if (kind == ArmKind.Auto && t > 0.85f) at.X += MathF.Sin(t * 90f) * 2f;
 				PoseSprites.Add(ref drawInfo, weapon, at, rotation);
 				if (ammo == null) break;
 				if (t < 0.4f) PoseSprites.Add(ref drawInfo, ammo, at + new Vector2(0f, 6f + 60f * t), t * 6f);
@@ -39,13 +38,6 @@ internal static class ReloadPoses
 				PoseSprites.Add(ref drawInfo, weapon, at + new Vector2(crank * 3f, 0f), 0.3f + 0.3f * crank);
 				if (ammo != null) PoseSprites.Add(ref drawInfo, ammo, at + new Vector2(0f, -18f + 14f * (t * 3f % 1f)), -MathHelper.PiOver2);
 				break;
-			case ArmKind.Bow:
-				// Arrows drawn one at a time from behind the shoulder and laid on the string.
-				PoseSprites.Add(ref drawInfo, weapon, new Vector2(14f, 0f), 0f);
-				if (ammo == null) break;
-				float pull = t * 4f % 1f;
-				PoseSprites.Add(ref drawInfo, ammo, Vector2.Lerp(new Vector2(-12f, -20f), new Vector2(10f, 0f), pull), -MathHelper.PiOver2 * pull);
-				break;
 			case ArmKind.Launcher:
 				// Tipped over the shoulder while the rocket slides in from behind.
 				at = new Vector2(6f, -8f);
@@ -53,11 +45,6 @@ internal static class ReloadPoses
 				if (ammo != null && t is > 0.15f and < 0.75f)
 					PoseSprites.Add(ref drawInfo, ammo, Vector2.Lerp(new Vector2(-38f, 4f), new Vector2(-8f, -5f), (t - 0.15f) / 0.6f), -0.35f);
 				PoseSprites.Add(ref drawInfo, weapon, at, -0.35f);
-				break;
-			case ArmKind.Flamer:
-				// The tank is shaken while fuel goes up into it.
-				PoseSprites.Add(ref drawInfo, weapon, at, 0.3f + MathF.Sin(t * 70f) * 0.1f);
-				if (ammo != null) PoseSprites.Add(ref drawInfo, ammo, at + new Vector2(0f, 24f - 18f * (t * 3f % 1f)), 0f);
 				break;
 			default:
 				PoseSprites.Add(ref drawInfo, weapon, at, 0.6f + 0.2f * MathF.Sin(t * MathHelper.TwoPi * 4f));

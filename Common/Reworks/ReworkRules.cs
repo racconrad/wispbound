@@ -3,6 +3,7 @@ using Terraria.ID;
 using Wispbound.Common.Arsenal;
 using Wispbound.Common.Config;
 using Wispbound.Common.Gems;
+using Wispbound.Common.Systems;
 using Wispbound.Content.Items.Weapons.Ocean;
 
 namespace Wispbound.Common.Reworks;
@@ -16,8 +17,7 @@ internal static class ReworkRules
 		or ItemID.EnchantedBoomerang or ItemID.IceBoomerang or ItemID.Flamarang or ItemID.Blowpipe or ItemID.SpaceGun
 		or ItemID.FlintlockPistol or ItemID.WandofSparking;
 
-	private static bool Blood(int type) => type is ItemID.BloodRainBow or ItemID.VampireFrogStaff or ItemID.DripplerFlail
-		or ItemID.SharpTears or ItemID.SanguineStaff or ItemID.Bananarang;
+	private static bool Blood(int type) => BloodMoonWeapons.Gain(type) > 1f;
 
 	public static bool IsShortsword(Item item) => ArsenalRules.Covered(item) && item.useStyle == ItemUseStyleID.Rapier && item.damage > 0;
 

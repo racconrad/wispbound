@@ -1,9 +1,12 @@
+using System.IO;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.ModLoader.IO;
+using Wispbound.Common.Net;
 
 namespace Wispbound.Common.Reworks;
 
@@ -29,11 +32,39 @@ public class ReworkNPC : GlobalNPC
 {
 	private const float Exposed = 1.15f;
 
+	// Who threw the harpoon; the server learns it from that player and passes it on to the clients.
+	private int harpooner = -1;
+
+	public override bool InstancePerEntity => true;
+
 	private static bool Light(NPC npc) => !npc.boss && npc.knockBackResist > 0f;
 
+	// Called on the owner's game, right after the buff goes on.
+	internal static void Hook(NPC npc) {
+		npc.GetGlobalNPC<ReworkNPC>().harpooner = Main.myPlayer;
+		for (int i = 0; i < 8; i++)
+			Dust.NewDustPerfect(npc.Center, i % 2 == 0 ? DustID.Silver : DustID.Iron, Main.rand.NextVector2Circular(4f, 4f), 0, default, 1.3f).noGravity = true;
+		if (Main.netMode != NetmodeID.MultiplayerClient) return;
+		ModPacket packet = Packets.Begin(PacketType.Harpooned);
+		packet.Write((short)npc.whoAmI);
+		packet.Send();
+	}
+
+	public static void Read(BinaryReader reader, int whoAmI) {
+		int index = reader.ReadInt16();
+		if (index < 0 || index >= Main.maxNPCs || !Main.npc[index].active) return;
+		Main.npc[index].GetGlobalNPC<ReworkNPC>().harpooner = whoAmI;
+		Main.npc[index].netUpdate = true;
+	}
+
+	public override void SendExtraAI(NPC npc, BitWriter bitWriter, BinaryWriter binaryWriter) => binaryWriter.Write((sbyte)harpooner);
+
+	public override void ReceiveExtraAI(NPC npc, BitReader bitReader, BinaryReader binaryReader) => harpooner = binaryReader.ReadSByte();
+
+	private Player Holder => harpooner is >= 0 and < Main.maxPlayers && Main.player[harpooner] is { active: true, dead: false } who ? who : null;
+
 	public override void PostAI(NPC npc) {
-		if (npc.HasBuff<HarpoonedBuff>() && Light(npc)) {
-			Player holder = Main.player[Player.FindClosest(npc.position, npc.width, npc.height)];
+		if (npc.HasBuff<HarpoonedBuff>() && Light(npc) && Holder is { } holder) {
 			if (npc.Distance(holder.Center) > 80f) npc.velocity = Vector2.Lerp(npc.velocity, npc.DirectionTo(holder.Center) * 7f, 0.15f);
 		}
 		if (npc.HasBuff<BubbledBuff>() && Light(npc)) {
@@ -46,8 +77,8 @@ public class ReworkNPC : GlobalNPC
 
 	// The game's harpoon chain, from the wielder to what it hooked.
 	public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor) {
-		if (!npc.HasBuff<HarpoonedBuff>() || !Light(npc)) return true;
-		Vector2 from = Main.player[Player.FindClosest(npc.position, npc.width, npc.height)].MountedCenter, line = npc.Center - from;
+		if (!npc.HasBuff<HarpoonedBuff>() || !Light(npc) || Holder is not { } holder) return true;
+		Vector2 from = holder.MountedCenter, line = npc.Center - from;
 		Texture2D chain = TextureAssets.Chain.Value;
 		float length = line.Length(), angle = line.ToRotation() - MathHelper.PiOver2;
 		for (float at = chain.Height / 2f; at < length; at += chain.Height) {

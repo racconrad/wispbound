@@ -35,7 +35,7 @@ public class UseAnimationItem : GlobalItem
 			? (Main.MouseWorld - player.MountedCenter).SafeNormalize(Vector2.UnitX * player.direction)
 			: player.itemRotation.ToRotationVector2() * player.direction;
 		Color color = ItemRarity.GetColor(item.rare);
-		if (kind is not (ArmKind.None or ArmKind.Blade)) UseFlourish.Arm(kind, player, aim, color);
+		if (kind != ArmKind.None) UseFlourish.Arm(kind, player, aim, color);
 		else UseFlourish.Other(item, player, aim, color);
 	}
 

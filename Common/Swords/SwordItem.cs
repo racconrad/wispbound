@@ -5,7 +5,6 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Wispbound.Common.Arsenal;
 using Wispbound.Common.Config;
 
 namespace Wispbound.Common.Swords;
@@ -30,8 +29,7 @@ public class SwordItem : GlobalItem
 
 	public override void UseItemHitbox(Item item, Player player, ref Rectangle hitbox, ref bool noHitbox) {
 		if (!On) return;
-		if (player.GetModPlayer<ArsenalPlayer>().Charged > 0f) hitbox.Inflate(32, 32);
-		else if (player.GetModPlayer<SwordPlayer>().Finishing) hitbox.Inflate(16, 16);
+		if (player.GetModPlayer<SwordPlayer>().Finishing) hitbox.Inflate(16, 16);
 	}
 
 	public override void ModifyHitNPC(Item item, Player player, NPC target, ref NPC.HitModifiers modifiers) {

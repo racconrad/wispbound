@@ -22,12 +22,12 @@ public partial class ReworkShot
 			projectile.damage = (int)(projectile.damage * (1f + 0.4f * pressure));
 			if (projectile.penetrate > 0 && pressure > 0.5f) projectile.penetrate += 2;
 		}
-		if (Weapon == ItemID.SharpTears && arms.Every(Weapon, 6)) Ring(projectile, player, Main.MouseWorld);
+		if (Weapon == ItemID.SharpTears && arms.Every(Weapon, 6)) Ring(projectile, player, player.Center);
 	}
 
-	// Thorns of blood come up around the cursor.
+	// Thorns of blood come up around the caster.
 	private static void Ring(Projectile projectile, Player player, Vector2 at) {
-		SoundEngine.PlaySound(SoundID.Item103, at);
+		SoundEngine.PlaySound(SoundID.Item103, projectile.Center);
 		for (int i = 0; i < 6; i++)
 			ReworkEffect.Spawn(player, projectile.GetSource_FromThis(), EffectKind.Nova, EffectTone.Blood,
 				at + (i * MathHelper.TwoPi / 6f).ToRotationVector2() * 70f, Vector2.Zero, projectile.damage / 2, projectile.DamageType);
@@ -35,7 +35,7 @@ public partial class ReworkShot
 
 	public override void ModifyHitNPC(Projectile projectile, NPC target, ref NPC.HitModifiers modifiers) {
 		if (Weapon == 0) return;
-		if (Weapon == ItemID.SnowballCannon) modifiers.SourceDamage *= 1f + 0.6f * (grown - 1f);
+		if (Weapon == ItemID.SnowballCannon) modifiers.SourceDamage *= 1f + 0.6f * (Grown(projectile) - 1f);
 		if (Weapon == ItemID.RedRyder && bounces > 0) {
 			modifiers.SourceDamage *= 1f + 0.25f * bounces;
 			if (Main.rand.NextFloat() < 0.15f * bounces) modifiers.SetCrit();
@@ -91,13 +91,14 @@ public partial class ReworkShot
 				break;
 			case ItemID.Harpoon:
 				target.AddBuff(ModContent.BuffType<HarpoonedBuff>(), 180);
+				ReworkNPC.Hook(target);
 				break;
 			case ItemID.ChainKnife:
 				target.AddBuff(ModContent.BuffType<LaceratedBuff>(), 240);
 				Nth(2, () => Effect(EffectKind.Seeker, EffectTone.Steel, target.Center, -Vector2.UnitY * 6f, damage * 2 / 3));
 				break;
 			case ItemID.Anchor or ItemID.KOCannon:
-				Nth(Weapon == ItemID.Anchor ? 1 : 3, () => {
+				Nth(3, () => {
 					for (int side = -1; side <= 1; side += 2) Effect(EffectKind.Wave, EffectTone.Steel, target.Bottom, new Vector2(side * 9f, 0f), damage / 2);
 				});
 				break;

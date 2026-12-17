@@ -20,9 +20,8 @@ public class LegendItem : GlobalItem
 	public override bool AppliesToEntity(Item entity, bool lateInstantiation) =>
 		lateInstantiation && entity.ModItem == null && LegendRules.Light(entity.type) != null;
 
-	// The finisher of the combo, or a cut charged with the right button.
-	private static bool Heavy(Player player) =>
-		player.GetModPlayer<SwordPlayer>().Finishing || player.GetModPlayer<ArsenalPlayer>().Charged > 0f;
+	// The finisher of the combo.
+	private static bool Heavy(Player player) => player.GetModPlayer<SwordPlayer>().Finishing;
 
 	public override void UseStyle(Item item, Player player, Rectangle heldItemFrame) {
 		if (player.whoAmI != Main.myPlayer || !player.ItemAnimationJustStarted || !LegendRules.Is(item.type)) return;
@@ -34,7 +33,7 @@ public class LegendItem : GlobalItem
 				if (!LegendEffect.Hovering(player, i))
 					LegendEffect.Spawn(source, player, LegendEffect.Kind.Sword, player.Center, Vector2.Zero, damage * 2 / 3, i);
 		}
-		else if (item.type == ItemID.Starfury && player.GetModPlayer<ArsenalPlayer>().Charged > 0f) Rain(player, source, legend, damage);
+		else if (item.type == ItemID.Starfury && Heavy(player)) Rain(player, source, legend, damage);
 		else if (item.type == ItemID.NightsEdge && legend.ThirdSwing()) {
 			Vector2 aim = (Main.MouseWorld - player.MountedCenter).SafeNormalize(Vector2.UnitX * player.direction);
 			SoundEngine.PlaySound(SoundID.Item71 with { Pitch = -0.4f }, player.Center);
@@ -86,7 +85,7 @@ public class LegendItem : GlobalItem
 			case ItemID.Boomstick when last:
 				Blast(player, aim);
 				break;
-			case ItemID.WaterBolt when charged:
+			case ItemID.WaterBolt when arms.Echo:
 				for (int side = -1; side <= 1; side += 2)
 					Projectile.NewProjectile(source, position, velocity.RotatedBy(side * 0.22f), type, damage * 2 / 3, knockback, player.whoAmI);
 				break;
