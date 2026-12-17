@@ -6,6 +6,10 @@ Mods: {
 					Label: "Combo en espadas de arco"
 					Tooltip: "Night's Edge, Excalibur y Terra Blade con combo y carga."
 				}
+				YoyoGuard: {
+					Label: "Parada de cuerda"
+					Tooltip: "Los yoyos desvían proyectiles enemigos pequeños; con cinco vueltas el siguiente golpe estalla."
+				}
 				ForgottenAccessories: {
 					Label: "Accesorios olvidados"
 					Tooltip: "Efectos nuevos para accesorios que casi nadie usa."

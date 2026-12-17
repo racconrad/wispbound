@@ -6,6 +6,10 @@ Mods: {
 					Label: "Arc sword combo"
 					Tooltip: "Night's Edge, Excalibur and Terra Blade gain combo and charge."
 				}
+				YoyoGuard: {
+					Label: "Yoyo guard"
+					Tooltip: "Yoyos swat small enemy shots away; five loops make the next hit burst."
+				}
 				ForgottenAccessories: {
 					Label: "Forgotten accessories"
 					Tooltip: "New effects for accessories hardly anyone wears."

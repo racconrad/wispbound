@@ -103,6 +103,9 @@ public class WispboundWorldConfig : ModConfig
 	public bool ArcSwords;
 
 	[DefaultValue(true)]
+	public bool YoyoGuard;
+
+	[DefaultValue(true)]
 	public bool ForgottenAccessories;
 
 	[DefaultValue(true)]
