@@ -21,7 +21,8 @@ Mods: {
 				DisplayName: Cántaro de niebla
 				Tooltip:
 					'''
-					Coloca hasta 3 bancos de niebla dañinos de 12 s en el cursor; aplica Espora
+					Vierte un banco de niebla desde ti hacia donde apuntas (hasta 3, 12 s); aplica Espora
+					Cada tercer vertido suelta además un abanico de 5 ráfagas de esporas que envenenan
 					Tus disparos mágicos que cruzan la niebla se duplican una vez con 50% de daño
 					'''
 			}
@@ -40,6 +41,7 @@ Mods: {
 			ReedDart.DisplayName: Dardo de junco
 			ReedSporeBud.DisplayName: Brote de esporas
 			FogBank.DisplayName: Banco de niebla
+			FogGust.DisplayName: Ráfaga de esporas
 			MillwheelSentry.DisplayName: Molino centinela
 			MillwheelPod.DisplayName: Vaina de esporas del molino
 		}

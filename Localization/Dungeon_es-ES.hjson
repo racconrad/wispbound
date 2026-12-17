@@ -2,6 +2,8 @@ Mods: {
 	Wispbound: {
 		NPCs.Gashadokuro.DisplayName: Gashadokuro
 		Bestiary.Gashadokuro: Un cráneo colosal y famélico que flota por la Mazmorra. Cuando sus dientes castañetean, salta o déjate caer antes de que dos mandíbulas óseas se cierren desde ambos lados.
+		NPCs.ArchiveScribe.DisplayName: Escriba del Archivo
+		Bestiary.ArchiveScribe: Un escriba encapuchado olvidado entre las estanterías de la Mazmorra. Alza su báculo de pluma y un instante después una pluma vuela recta hacia donde estabas.
 		Items: {
 			OssuaryCleaver: {
 				DisplayName: Hendedora de osario
@@ -39,6 +41,7 @@ Mods: {
 		Projectiles: {
 			GashadokuroSkull.DisplayName: Cráneo de gashadokuro
 			BoneJawClap.DisplayName: Mandíbula ósea
+			QuillBolt.DisplayName: Pluma del escriba
 			ReassembledBoneAlly.DisplayName: Aliado óseo reensamblado
 			AllyBoneShard.DisplayName: Esquirla ósea
 			MarrowSlash.DisplayName: Onda de médula

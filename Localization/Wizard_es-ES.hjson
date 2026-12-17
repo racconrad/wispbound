@@ -1,10 +1,11 @@
 Mods: {
 	Wispbound: {
 		Wizard: {
-			Boast: I'M THE WIZARD!|Miren mi sombrero|Aprendí magia en un sótano|Apunto torcido a propósito|Soy el mago. El único. Bueno, no.
-			Cry: *snif*|No estoy llorando, es magia líquida|Mamá...|Me entró un hechizo en el ojo
-			Chatter: No, I'M the wizard|Abracadabra|Mi sombrero es más grande|¿Tú también eres mago?|Fui a la escuela de magos. Un día.
-			LastWords: Yo era... el mago|Se me cayó el sombrero|Volveré en otra partida|Esto no estaba en el grimorio
+			Boast: I'M THE WIZARD!|Miren mi sombrero|Aprendí magia en un sótano|Apunto torcido a propósito|Soy el mago. El único. Bueno, no.|Mis hechizos son 15% más legendarios|Leí el manual. Una vez.|Teman a mi túnica|Primero mago, después hambriento|Se rieron de mi sombrero. El sombrero se rió de vuelta
+			Cry: *snif*|No estoy llorando, es magia líquida|Mamá...|Me entró un hechizo en el ojo|Mi varita también tiene sentimientos|Duele, pero de forma mágica
+			Chatter: No, I'M the wizard|Abracadabra|Mi sombrero es más grande|¿Tú también eres mago?|Fui a la escuela de magos. Un día.|Yo soy el mago, tú eres el aprendiz|Deja de copiar mi sombrero|Wingardium Levi-o-nanay
+			LastWords: Yo era... el mago|Se me cayó el sombrero|Volveré en otra partida|Esto no estaba en el grimorio|Díganle a mi familiar que lo quería|Debí estudiar|La magia estuvo dentro de mí todo el tiempo. Ay
+			DidIt: ¡Lo hizo el mago!|¡Fue el mago!|Fui yo. Siempre yo.|¡Tachán!|Eso estaba planeado
 			Generation: ¡Por las barbas de Merlín, que me las pisé otra vez!|¡He aquí que conjuro cavernas con suma caverna-sión!|Abracadabra, pata de cabra: la cabra presentó queja|Invoco montañas, pues ellas no quisieron venir a mí|¡Varita sea la hora, y cuán varita la faena!|Yo, Gandalfonso el Grisáceo, tiño mis canas de bosque|¡Conjuro océanos mar-avillosos, mar-ciales y mar-eados!|Por el grimorio sagrado, que no hallo la página|Encantado de encantaros, dijo el encantador encantado|Destilo pociones con lógica poción-al|¡Oh runas ancestrales! ¡Oh ruinas! Casi lo mismo|Excavo la mazmorra, que pide más morro que maza|Mi bola de cristal augura, sin duda alguna... una bola|Siembro setas arcanas con gran seta-sfacción|¡El báculo no bacula! ¡Báculpable es el aprendiz!|Pergamino, per-camino, por el camino y no llego|El astrólogo fue astropellado por un meteorito|Alquimia: al que mima el plomo, plomo le queda|¡Maná del cielo! Literalmente, se me ha caído|¡Tiembla, oh tierra, que el archimago estornudó!|Elixir o no elixir: he ahí la elixión|Hechizo el desierto, pues no hay mago que por bien no venga
 			Pill: {
 				SpeedUp: ¡Píldora: más velocidad!

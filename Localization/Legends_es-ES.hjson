@@ -7,13 +7,26 @@ Mods: {
 			FieryGreatsword: El remate y el tajo cargado levantan una columna de fuego
 			NightsEdge: Cada tercer tajo lanza un corte de sombra; cada muerte alarga el siguiente
 			Boomstick: El último cartucho te empuja hacia atrás y prende lo que tienes delante
-			Minishark: Al máximo calor las balas arden y perforan
+			Minishark: Con más de medio calor las balas arden y perforan
 			BeesKnees: El disparo cargado suelta un enjambre
 			PhoenixBlaster: La última bala del cargador suelta un fénix
 			WaterBolt: Cada rebote pega más; cargado, se divide en tres
 			DemonScythe: La hoz que acierta se queda girando alrededor del enemigo
 			SpaceGun: El tercer disparo seguido salta a otro enemigo
+			Muramasa: Cada quinto golpe deja un tajo de eco azul sobre el enemigo
+			Megashark: Cada décima bala es un trazador brillante que perfora a un enemigo más
+			BeeGun: Cada quinta abeja estalla en un pequeño enjambre al golpear
+			FlowerofFire: Los impactos esparcen pétalos de brasa que prenden fuego a los enemigos
+			FlowerofFrost: Los impactos esparcen pétalos de escarcha que congelan a los enemigos
+			MagicMissile: Al terminar se divide en tres misiles pequeños que buscan enemigos
+			Vilethorn: La espina florece en espinas laterales al terminar de crecer
+			CrystalStorm: Los fragmentos que chocan con un muro se rompen en prismas que rebotan
+			GoldenShower: Las gotas que tocan el suelo dejan un charco corto de icor
+			NimbusRod: La nube suelta un rayo cada 3 segundos sobre un enemigo debajo
+			RainbowRod: Se divide en dos al chocar con un bloque
+			BubbleGun: Al reventar, una burbuja revienta también las cercanas
 		}
 		Projectiles.LegendEffect.DisplayName: Eco legendario
+		Projectiles.PerkEffect.DisplayName: Eco legendario
 	}
 }

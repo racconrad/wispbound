@@ -7,13 +7,26 @@ Mods: {
 			FieryGreatsword: The finisher and the charged cut raise a pillar of fire
 			NightsEdge: Every third cut throws a shadow slash; each kill lengthens the next
 			Boomstick: The last shell throws you back and sets what is ahead on fire
-			Minishark: At full heat the rounds burn and pierce
+			Minishark: Past half heat the rounds burn and pierce
 			BeesKnees: The charged shot releases a swarm
 			PhoenixBlaster: The last round of the magazine releases a phoenix
 			WaterBolt: Each bounce hits harder; charged, it splits in three
 			DemonScythe: A scythe that lands stays circling the enemy
 			SpaceGun: The third shot in a row leaps to another enemy
+			Muramasa: Every fifth hit leaves a blue echo slash on the enemy
+			Megashark: Every tenth bullet is a bright tracer that pierces one more enemy
+			BeeGun: Every fifth bee bursts into a small swarm on hit
+			FlowerofFire: Impacts scatter ember petals that set enemies on fire
+			FlowerofFrost: Impacts scatter frost petals that give enemies frostburn
+			MagicMissile: When it ends it splits into three small seeking missiles
+			Vilethorn: The thorn blooms into side thorns at the end of its growth
+			CrystalStorm: Shards that hit a wall shatter into bouncing prisms
+			GoldenShower: Drops that hit the ground leave a short ichor puddle
+			NimbusRod: The cloud drops a lightning bolt every 3 seconds on an enemy below
+			RainbowRod: Splits in two when it hits a tile
+			BubbleGun: A popping bubble pops the bubbles around it
 		}
 		Projectiles.LegendEffect.DisplayName: Legendary echo
+		Projectiles.PerkEffect.DisplayName: Legendary echo
 	}
 }

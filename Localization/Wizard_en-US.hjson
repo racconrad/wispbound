@@ -1,10 +1,11 @@
 Mods: {
 	Wispbound: {
 		Wizard: {
-			Boast: I'M THE WIZARD!|Behold my hat|Learned magic in a basement|I aim crooked on purpose|I am the wizard. The only one. Well, no.
-			Cry: *sniff*|Not crying, it is liquid magic|Mom...|Got a spell in my eye
-			Chatter: No, I'M the wizard|Abracadabra|My hat is bigger|Are you a wizard too?|I went to wizard school. For a day.
-			LastWords: I was... the wizard|My hat fell off|See you next run|This was not in the grimoire
+			Boast: I'M THE WIZARD!|Behold my hat|Learned magic in a basement|I aim crooked on purpose|I am the wizard. The only one. Well, no.|My spells are 15% more legendary|I have read the manual. Once.|Fear my robe|Wizard first, hungry second|They laughed at my hat. The hat laughed back
+			Cry: *sniff*|Not crying, it is liquid magic|Mom...|Got a spell in my eye|My wand has feelings too|It hurts, but in a wizardly way
+			Chatter: No, I'M the wizard|Abracadabra|My hat is bigger|Are you a wizard too?|I went to wizard school. For a day.|I am the wizard, you are the apprentice|Stop copying my hat|Wingardium Levi-o-nope
+			LastWords: I was... the wizard|My hat fell off|See you next run|This was not in the grimoire|Tell my familiar I loved him|I should have studied|The magic was inside me all along. Ouch
+			DidIt: The wizard did it!|Wizard Did It!|It was me. Always me.|Ta-da!|That was supposed to happen
 			Generation: By Merlin's beard! I have trodden upon it again|Behold, I conjure caverns with great cavern-sternation|Abracadabra, alakazam, alas, a kazoo|I summon mountains, for they would not come to me|Wand-er ye caverns, most wand-rously|I, Gandalf the Greyish, dye my grey hairs forest|O oceans, be ye commo-tion and ocean-tion!|By the sacred grimoire, I have lost the page|Enchanted to enchant thee, quoth the enchanted enchanter|Brewing potions most potion-ately|O ancient runes! O ancient ruins! Close enough|I delve the dungeon, ever so dun-gently|My crystal ball foretelleth, without doubt... a ball|I sow arcane shrooms: so mush room for magic|The staff meeting: I have met my staff|Elixir? I hardly knew her|The astrologer was smitten by a meteor-ologist|Alchemy: all-chemistry and no gold|Mana from heaven! Verily, I dropped it|Tremble, O earth, for the archmage hath sneezed|To elixir or not to elixir, that is the potion|I hex the desert, for every cloud hath a silver spell
 			Pill: {
 				SpeedUp: Pill: speed up!

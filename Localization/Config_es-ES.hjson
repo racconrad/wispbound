@@ -4,7 +4,7 @@ Mods: {
 			WispboundWorldConfig: {
 				ArcSwords: {
 					Label: "Combo en espadas de arco"
-					Tooltip: "Night's Edge, Excalibur y Terra Blade con combo y carga."
+					Tooltip: "Night's Edge, Excalibur y Terra Blade con combo."
 				}
 				YoyoGuard: {
 					Label: "Parada de cuerda"
@@ -59,11 +59,11 @@ Mods: {
 				}
 				Ranged: {
 					Label: "Extras a distancia"
-					Tooltip: "Recarga automática, disparos cargados y calor."
+					Tooltip: "Cargadores en armas de fuego y lanzadores, tensado del arco y calor en armas automáticas."
 				}
 				Magic: {
 					Label: "Extras de magia"
-					Tooltip: "Hechizos cargados, tomos más pesados y calor al lanzar."
+					Tooltip: "Los báculos potencian el hechizo con maná lleno, los tomos repiten cada cuarto hechizo y los demás lanzan gratis tras acertar."
 				}
 				Whips: {
 					Label: "Latigazo concentrado"
@@ -220,7 +220,7 @@ Mods: {
 				}
 				AmmoAtCursor: {
 					Label: "Munición junto al cursor"
-					Tooltip: "Muestra la munición y las barras de carga y recarga junto al cursor."
+					Tooltip: "Muestra la munición, el tensado del arco y la recarga junto al cursor."
 				}
 				AmbientEffects: {
 					Label: "Efectos ambientales"

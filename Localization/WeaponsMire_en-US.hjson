@@ -21,7 +21,8 @@ Mods: {
 				DisplayName: Fog Pitcher
 				Tooltip:
 					'''
-					Places up to 3 damaging 12s fog banks at the cursor; applies Spore
+					Pours a fog bank from you toward your aim (up to 3, 12s); applies Spore
+					Every third pour also breathes a fan of 5 spore gusts that poison
 					Your magic shots passing through fog duplicate once for 50% damage
 					'''
 			}
@@ -40,6 +41,7 @@ Mods: {
 			ReedDart.DisplayName: Reed Dart
 			ReedSporeBud.DisplayName: Spore Bud
 			FogBank.DisplayName: Fog Bank
+			FogGust.DisplayName: Spore Gust
 			MillwheelSentry.DisplayName: Millwheel Sentry
 			MillwheelPod.DisplayName: Millwheel Spore Pod
 		}

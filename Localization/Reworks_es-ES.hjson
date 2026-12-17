@@ -33,7 +33,7 @@ Mods: {
 			BloodRainBow: "Cada quinto impacto estalla"
 			VampireFrogStaff: "Cada sexto mordisco estalla y te cura"
 			DripplerFlail: "Cada tercer golpe lanza sangre que persigue"
-			SharpTears: "Desangra; cada sexto lanzamiento alza un anillo de sangre en el cursor"
+			SharpTears: "Desangra; cada sexto lanzamiento alza un anillo de sangre a tu alrededor"
 			SanguineStaff: "Cada octavo mordisco estalla"
 			Bananarang: "Cada cuarto golpe deja una cáscara resbaladiza"
 		}

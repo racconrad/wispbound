@@ -5,7 +5,7 @@ Mods: {
 			Name.Ranger: Ranger
 			Name.Mage: Mage
 			Name.Summoner: Summoner
-			Confirm: {0} forever? Right click again
+			Confirm: "{0} forever? Right click again"
 			Chosen: You are a real {0} now. You forgot everything else.
 			Undecided: I don't know who I am yet
 			Clueless: I don't know how to use this thing
@@ -26,15 +26,16 @@ Mods: {
 			Kill.Ranger: Calculated shot|Was not even looking|I aimed at the other one
 			Kill.Mage: Magic! The good kind|That was on purpose|For the record, I read the spell
 			Kill.Summoner: Good boy|I helped by watching|Team effort, meaning mine
+			Critical: CRITICAL ROLEPLAY!|By the power of imagination!|My character sheet says yes|Plot armor engaged|THIS IS MY MOMENT
 			Excuse: That was lag|My armor is a prop|Distracted by being amazing|It does not hurt in character
 			LevelUp: Level up! (not really)|Achievement unlocked: nothing|+1 imaginary charisma
 			Trip: I tripped epically|The floor attacked me|Combat roll
 			Relic: A sacred relic!|Destiny hands me this|Legendary loot, no doubt
-			Death.Self: {0} defeated themselves.
-			Death.Warrior: {0} learned that cardboard does not block.
-			Death.Ranger: {0} ran out of excuses and of life.
-			Death.Mage: {0} forgot the spell for not dying.
-			Death.Summoner: {0} was abandoned by their imaginary friends.
+			Death.Self: "{0} defeated themselves."
+			Death.Warrior: "{0} learned that cardboard does not block."
+			Death.Ranger: "{0} ran out of excuses and of life."
+			Death.Mage: "{0} forgot the spell for not dying."
+			Death.Summoner: "{0} was abandoned by their imaginary friends."
 		}
 	}
 }

@@ -26,15 +26,16 @@ Mods: {
 			Kill.Ranger: Disparo calculado|Ni estaba mirando|Apunté al de al lado
 			Kill.Mage: ¡Magia! De la buena|Eso fue a propósito|Que conste que leí el hechizo
 			Kill.Summoner: Buen chico|Yo lo ayudé mirando|El mérito es del equipo, o sea mío
+			Critical: ¡ROL CRÍTICO!|¡Por el poder de la imaginación!|Mi hoja de personaje dice que sí|Armadura de guion activada|¡ESTE ES MI MOMENTO!
 			Excuse: Eso fue lag|Mi armadura es de utilería|Me distraje siendo increíble|No duele si estás en personaje
 			LevelUp: ¡Subiste de nivel! (mentira)|Logro desbloqueado: nada|+1 de carisma imaginario
 			Trip: Me tropecé épicamente|El suelo me atacó|Voltereta de combate
 			Relic: ¡Una reliquia sagrada!|El destino me entrega esto|Botín legendario, sin duda
-			Death.Self: {0} se venció a sí mismo.
-			Death.Warrior: {0} descubrió que la espada de cartón no bloquea.
-			Death.Ranger: {0} se quedó sin excusas y sin vida.
-			Death.Mage: {0} olvidó el hechizo de no morirse.
-			Death.Summoner: {0} fue abandonado por sus amigos imaginarios.
+			Death.Self: "{0} se venció a sí mismo."
+			Death.Warrior: "{0} descubrió que la espada de cartón no bloquea."
+			Death.Ranger: "{0} se quedó sin excusas y sin vida."
+			Death.Mage: "{0} olvidó el hechizo de no morirse."
+			Death.Summoner: "{0} fue abandonado por sus amigos imaginarios."
 		}
 	}
 }

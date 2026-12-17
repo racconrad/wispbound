@@ -1,18 +1,17 @@
 Mods: {
 	Wispbound: {
 		Arsenal: {
-			Bow: "Recarga solo. Mantén el clic derecho para tensar y suelta para un disparo más fuerte"
-			Staff: "Opcional: mantén el clic derecho para cargar y suelta para un hechizo más fuerte"
-			Gun: Recarga sola; el clic derecho recarga antes o la termina en la marca
+			Bow: Mantén el clic derecho para tensar. Tensar del todo atraviesa uno más y vuela más rápido; soltar en el destello siempre es crítico. Los carcajs ensanchan el destello
+			Staff: Lanza con al menos el 90% de maná (80% con una Flor de maná) para un proyectil más fuerte y brillante
+			Gun: Recarga sola; el clic derecho recarga antes; pulsar a mitad de la recarga la termina. La caja de munición recarga más rápido. La última bala siempre es crítica
 			Repeater: Recarga sola; el último virote pega más
 			Shotgun: Recarga sola; a quemarropa pega más
 			Launcher: Recarga sola; el primer cohete pega más
-			Auto: Gana fuerza al disparar; recarga sola
-			Flamer: El fuego sostenido pega más; recarga solo
-			Caster: "El lanzamiento sostenido pega más. Mantén el clic derecho para cargar y suelta para un hechizo más fuerte"
-			Tome: "Cada cuarto lanzamiento es más fuerte. Mantén el clic derecho para cargar y suelta para un hechizo más fuerte"
-			Blade: "Mantén el clic derecho para alzar la hoja y suelta para un tajo cargado"
-			Charger: "Recarga solo. Mantén el clic derecho para cargar y suelta para un disparo más fuerte"
+			Auto: Pega más al calentarse; se sobrecalienta si se dispara demasiado. El calentador de manos lo calienta menos
+			Flamer: Pega más al calentarse; se sobrecalienta si se dispara demasiado. El calentador de manos lo calienta menos
+			Caster: Un lanzamiento tras acertar en menos de un segundo no gasta maná
+			Tome: Cada cuarto lanzamiento envía un eco de sí mismo; con Puños mágicos o celestiales el eco restaura 5 de maná
+			Charger: Recarga sola; el clic derecho recarga antes; pulsar a mitad de la recarga la termina
 			Spear: "La punta pega más; cada tercera atraviesa la armadura. Opcional: mantén el clic derecho para embestir"
 			Whip: "Clic derecho: un latigazo único y más fuerte que marca al objetivo"
 		}

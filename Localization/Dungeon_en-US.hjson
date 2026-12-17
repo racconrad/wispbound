@@ -2,6 +2,8 @@ Mods: {
 	Wispbound: {
 		NPCs.Gashadokuro.DisplayName: Gashadokuro
 		Bestiary.Gashadokuro: A colossal starving skull drifting through the Dungeon. When its teeth clatter, jump or drop before twin bone jaws clap shut from either side.
+		NPCs.ArchiveScribe.DisplayName: Archive Scribe
+		Bestiary.ArchiveScribe: A hooded scribe left among the Dungeon shelves. It raises its quill staff, and a moment later a feather flies straight at where you stood.
 		Items: {
 			OssuaryCleaver: {
 				DisplayName: Ossuary Cleaver
@@ -39,6 +41,7 @@ Mods: {
 		Projectiles: {
 			GashadokuroSkull.DisplayName: Gashadokuro Skull
 			BoneJawClap.DisplayName: Clapping Bone Jaw
+			QuillBolt.DisplayName: Scribe Quill
 			ReassembledBoneAlly.DisplayName: Reassembled Bone Ally
 			AllyBoneShard.DisplayName: Bone Shard
 			MarrowSlash.DisplayName: Marrow Wave

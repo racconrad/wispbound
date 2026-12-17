@@ -4,7 +4,7 @@ Mods: {
 			WispboundWorldConfig: {
 				ArcSwords: {
 					Label: "Arc sword combo"
-					Tooltip: "Night's Edge, Excalibur and Terra Blade gain combo and charge."
+					Tooltip: "Night's Edge, Excalibur and Terra Blade gain a combo."
 				}
 				YoyoGuard: {
 					Label: "Yoyo guard"
@@ -59,11 +59,11 @@ Mods: {
 				}
 				Ranged: {
 					Label: "Ranged extras"
-					Tooltip: "Automatic reload, charged shots and heat."
+					Tooltip: "Magazines for guns and launchers, drawn bow shots and heat for automatic weapons."
 				}
 				Magic: {
 					Label: "Magic extras"
-					Tooltip: "Charged casts, heavier tomes and casting heat."
+					Tooltip: "Staffs empower casts at full mana, tomes echo every fourth cast, other casters cast free right after a hit."
 				}
 				Whips: {
 					Label: "Focused lash"
@@ -220,7 +220,7 @@ Mods: {
 				}
 				AmmoAtCursor: {
 					Label: "Ammunition at the cursor"
-					Tooltip: "Shows rounds, charge and reload by the cursor."
+					Tooltip: "Shows rounds, bow draw and reload by the cursor."
 				}
 				AmbientEffects: {
 					Label: "Ambient effects"

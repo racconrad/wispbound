@@ -1,18 +1,17 @@
 Mods: {
 	Wispbound: {
 		Arsenal: {
-			Bow: "Reloads by itself. Hold right button to draw, release for a stronger shot"
-			Staff: "Optional: hold right button to charge, release for a stronger cast"
-			Gun: Reloads by itself; right button reloads early or finishes on the mark
+			Bow: Hold right button to draw. A full draw pierces once more and flies faster; releasing in the flash always crits. Quivers widen the flash
+			Staff: Cast with at least 90% mana (80% with a Mana Flower) for a stronger, brighter bolt
+			Gun: Reloads by itself; right button reloads early; pressing in the middle of the reload finishes it. Ammo Box reloads faster. The last round always crits
 			Repeater: Reloads by itself; the last bolt hits harder
 			Shotgun: Reloads by itself; hits harder up close
 			Launcher: Reloads by itself; the first rocket hits harder
-			Auto: Hits harder while firing; reloads by itself
-			Flamer: Sustained fire hits harder; reloads by itself
-			Caster: "Sustained casting hits harder. Hold right button to charge, release for a stronger cast"
-			Tome: "Every fourth cast is stronger. Hold right button to charge, release for a stronger cast"
-			Blade: "Hold right button to raise the blade, release for a heavy cut"
-			Charger: "Reloads by itself. Hold right button to charge, release for a stronger shot"
+			Auto: Hits harder as it heats up; overheats if fired too long. Hand Warmer heats it less
+			Flamer: Hits harder as it heats up; overheats if fired too long. Hand Warmer heats it less
+			Caster: A cast that follows a hit within a second costs no mana
+			Tome: Every fourth cast sends an echo of itself; with Magic or Celestial Cuffs the echo restores 5 mana
+			Charger: Reloads by itself; right button reloads early; pressing in the middle of the reload finishes it
 			Spear: "The point hits harder; every third one pierces armour. Optional: hold right button to lunge"
 			Whip: "Right button: a single, harder lash that marks its target"
 		}

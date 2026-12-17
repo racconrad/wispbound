@@ -33,7 +33,7 @@ Mods: {
 			BloodRainBow: "Every fifth hit bursts"
 			VampireFrogStaff: "Every sixth bite bursts and heals you"
 			DripplerFlail: "Every third hit throws homing blood"
-			SharpTears: "Lacerates; every sixth cast raises a ring of blood at the cursor"
+			SharpTears: "Lacerates; every sixth cast raises a ring of blood around you"
 			SanguineStaff: "Every eighth bite bursts"
 			Bananarang: "Every fourth hit drops a slippery peel"
 		}
