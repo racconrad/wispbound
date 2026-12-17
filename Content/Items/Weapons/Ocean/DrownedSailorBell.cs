@@ -16,7 +16,7 @@ public class DrownedSailorBell : MinionStaff
 
 	public override void SetDefaults() {
 		base.SetDefaults();
-		Item.width = Item.height = 32;
+		(Item.width, Item.height) = (20, 32);
 		Item.damage = 9;
 		Item.knockBack = 2.5f;
 		Item.UseSound = SoundID.Item35;

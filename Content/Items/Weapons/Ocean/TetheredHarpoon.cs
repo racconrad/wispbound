@@ -13,8 +13,8 @@ public class TetheredHarpoon : ModItem, IMarkSource
 	public Mark Mark => Mark.Static;
 
 	public override void SetDefaults() {
-		Item.width = 44;
-		Item.height = 20;
+		Item.width = 48;
+		Item.height = 24;
 		Item.DamageType = DamageClass.Ranged;
 		Item.damage = 24;
 		Item.knockBack = 4f;
